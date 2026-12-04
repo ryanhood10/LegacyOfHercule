@@ -107,8 +107,8 @@ tools (counted Nov 24), 24 story scripts, 33 new maps, 104 automatic tests, 9 pa
 4. The regression running in a terminal.
 5. One cutscene from an old backup ROM and the same one now.
 6. A Claude session on screen.
-7. Generated stills: ROM bar drawing, Super Saiyan Hercule four vs twelve frames, pose sheet, Buu's Fury sheet, a test
-   screenshot sheet, a map render.
+7. Generated stills: done 2026-12-04 in `F:\DBZYoutube\FirstRun\making-of\stills` (7 cards at 1920 x 1080 and the
+   power-up as a GIF; full-size map renders in `..aw\maps`; remade by `make_stills.py` and `make_maps.py` there).
 
 ---
 
