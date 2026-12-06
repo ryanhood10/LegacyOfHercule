@@ -4,6 +4,7 @@ usage: python -I tools/headless/dropins_showcase.py PLAY_ROM DEBUG_ROM MENU_SS O
              summit as Android 16, F3 the
              tournament's waiting room with the whole roster unlocked; only its keys are written
   --story    the second set: F1-F7 the other showcases (STORY below); F8 and F9 the same
+  --review   the cutscene pass's open review items on F1-F7 (REVIEW below)
   PLAY_ROM   the play ROM (`make`); DEBUG_ROM the same source with DEBUG_MENU=1, MENU_SS its debug-menu state
   OUTDIR     gets legacy-of-hercule.gba (a copy of PLAY_ROM), coop.sym and legacy-of-hercule.ss1-.ss9
   --film     afterwards load each state on the copied ROM, answer the question, do Ryan's action, press A once a second
@@ -30,6 +31,9 @@ if film:
 story = "--story" in args
 if story:
     args.remove("--story")
+review = "--review" in args
+if review:
+    args.remove("--review")
 video = "--video" in args
 if video:
     args.remove("--video")
@@ -171,8 +175,15 @@ VIDEO = dict(
         + "flags +85 +127 +136 +146 +191 +301 +402 +421 +382 +441\n" + warp(15, 15, 168, 306), ""),   # just above the director (168, 328)
 )
 NOASK = {"f1"} if video else set()
+# --review (Ryan, 2026-12-05: "load the game up with f key states for me to check them out"): the cutscene pass's open review items in
+# story order (docs/making-of.md 2.4): F1 the clone duel's end (the yell, Big Bang or Final Flash), F2 Gingertown's end (the Solar
+# Flare), F3 Perfect Cell (Vegeta's Final Flash), F4 Broly's entrance (Vegeta's knee), F5 16's head (the Super Saiyan 2 scream before
+# the white), F6 "I give up" (Gohan's form at the start), F7 the beam struggle (Goku's spirit)
+REVIEW = dict(f1=STORY["f1"], f2=STORY["f2"], f3=STATES["f6"], f4=STATES["f7"], f5=STATES["f8"], f6=STORY["f4"], f7=STORY["f6"])
 if story:
     STATES = STORY
+if review:
+    STATES = REVIEW
 if video:
     STATES = VIDEO
 keys = [k for k in STATES if only is None or k in only]
