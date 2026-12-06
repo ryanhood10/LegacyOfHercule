@@ -108,7 +108,8 @@ tools (counted Nov 24), 24 story scripts, 33 new maps, 104 automatic tests, 9 pa
 5. One cutscene from an old backup ROM and the same one now.
 6. A Claude session on screen.
 7. Generated stills: done 2026-12-04 in `F:\DBZYoutube\FirstRun\making-of\stills` (7 cards at 1920 x 1080 and the
-   power-up as a GIF; full-size map renders in `..aw\maps`; remade by `make_stills.py` and `make_maps.py` there).
+   power-up as a GIF; full-size map renders in `..
+aw\maps`; remade by `make_stills.py` and `make_maps.py` there).
 
 ---
 
@@ -329,10 +330,9 @@ cutscene toolkit and the re-staged scenes, the three portraits.
 ### 2.4 Built but waiting on Ryan
 
 - His look at F5-F9 of the second showcase set.
-- Five review items from the cutscene pass: Cell's Solar Flare at Gingertown, Vegeta's Final Flash on Perfect Cell,
-  Vegeta's knee before Broly, the Super Saiyan 2 scream order, Goku's spirit.
-- "BIG BANG!" or "FINAL FLASH!" as Vegeta's yell at the clone duel's end (the attack is the Big Bang, the line says Final Flash).
-- Whether Gohan starts the "I give up" fight already Super Saiyan.
+- ~~Five review items from the cutscene pass, the clone duel's yell, Gohan's form at "I give up"~~: Ryan watched them on
+  `dropins_showcase.py --review` (F1-F7) on 2026-12-06: "theyre good". All kept as built (the Solar Flare, the Final Flash, Vegeta's
+  knee, the scream before the white, Goku's spirit; "FINAL FLASH!" stays; Gohan as now).
 - The dialogue trim on the remaining cutscenes ("Not yet").
 - Android 13's white hair blends into the icy background of his new portrait.
 
