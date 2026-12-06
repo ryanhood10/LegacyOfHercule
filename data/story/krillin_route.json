@@ -1,0 +1,41 @@
+{
+ "_": "Master Roshi's island (zone 11 area 1): a fly pad on the east beach (Ryan 2026-12-05: 'add a flypad there so we fly over to krillins cave'; the game's own: the prologue's pad Future Trunks takes off from, zone 1 area 5's decoration 0, tools/wmlandmark.py 'flypad'; decoration 7 here) and a press trigger like the island's own flight spot (trigger 0) whose script (kr_fly) flies player 1 straight up off the screen as the prologue's pad does and flies him in at Krillin's barrier (data/maps/krillin_cliff.json, docs/time-chamber.md 14). Always there.",
+ "sources": [
+  "data/story/trophy.lscript"
+ ],
+ "maps": [
+  {
+   "map": {
+    "zone": 11,
+    "area": 1
+   },
+   "add_decorations": [
+    {
+     "index": 7,
+     "rect": [
+      856,
+      336,
+      888,
+      368
+     ],
+     "like": 5,
+     "visible": 1,
+     "art": "flypad"
+    }
+   ],
+   "add_triggers": [
+    {
+     "like": 0,
+     "rect": [
+      843,
+      329,
+      890,
+      384
+     ],
+     "payload": "script:kr_fly",
+     "condition": "always"
+    }
+   ]
+  }
+ ]
+}

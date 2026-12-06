@@ -1,0 +1,164 @@
+{
+ "_": "Krillin's cave behind his barrier (docs/time-chamber.md 14): the Mushroom Cavern's last room (zone 4 area 62) whole, strong enemies (the Time Chamber's top tiers' stats and bodies, the stock wander and random drop of 8/28's record), and on the ledge at the back his stone statue (tools/statueart.py, decoration 0): A facing it, 'You found the Krillin Trophy!' (kr_trophy: the cut to the trophy hall where it now stands, flag 383); gone once taken (kr_cave_onload). The left door leads back out to the barrier.",
+ "name": "krillin_cave",
+ "zone": 15,
+ "area": 33,
+ "base": [
+  4,
+  62
+ ],
+ "tileset": "base",
+ "layout": "base",
+ "keep": [],
+ "sources": [
+  "data/story/trophy.lscript"
+ ],
+ "objects": {
+  "parts": [
+   {
+    "draw": "statueart",
+    "arg": "krillin"
+   }
+  ],
+  "list": [
+   {
+    "part": 0,
+    "frame": 0,
+    "x": 176,
+    "y": 150,
+    "shape": "16x32",
+    "visible": 1
+   }
+  ]
+ },
+ "records": [
+  {
+   "kind": "enemy",
+   "like": [
+    8,
+    28,
+    0
+   ],
+   "stat": 86,
+   "sprite": 98,
+   "x": 120,
+   "y": 250,
+   "action": "like",
+   "_": "stronger ninja"
+  },
+  {
+   "kind": "enemy",
+   "like": [
+    8,
+    28,
+    0
+   ],
+   "stat": 89,
+   "sprite": 110,
+   "x": 200,
+   "y": 280,
+   "action": "like",
+   "_": "stronger tiger"
+  },
+  {
+   "kind": "enemy",
+   "like": [
+    8,
+    28,
+    0
+   ],
+   "stat": 47,
+   "sprite": 112,
+   "x": 280,
+   "y": 250,
+   "action": "like",
+   "_": "scorpion"
+  },
+  {
+   "kind": "enemy",
+   "like": [
+    8,
+    28,
+    0
+   ],
+   "stat": 48,
+   "sprite": 117,
+   "x": 160,
+   "y": 215,
+   "action": "like",
+   "_": "top snake"
+  },
+  {
+   "kind": "enemy",
+   "like": [
+    8,
+    28,
+    0
+   ],
+   "stat": 50,
+   "sprite": 147,
+   "x": 300,
+   "y": 290,
+   "action": "like",
+   "_": "top wolf"
+  },
+  {
+   "kind": "enemy",
+   "like": [
+    8,
+    28,
+    0
+   ],
+   "stat": 86,
+   "sprite": 98,
+   "x": 240,
+   "y": 215,
+   "action": "like",
+   "_": "stronger ninja"
+  }
+ ],
+ "triggers": [
+  {
+   "type": "dialogue",
+   "rect": [
+    160,
+    150,
+    208,
+    232
+   ],
+   "payload": "seq:kr_trophy",
+   "activation": "facing",
+   "condition": "noflag:383"
+  }
+ ],
+ "exits": [
+  {
+   "type": "door",
+   "rect": [
+    0,
+    264,
+    9,
+    297
+   ],
+   "dir": "left",
+   "to": [
+    15,
+    32,
+    1
+   ],
+   "at": [
+    224,
+    100
+   ],
+   "facing": 0
+  }
+ ],
+ "onload": "script:kr_cave_onload",
+ "spawn": [
+  24,
+  280
+ ],
+ "name_id": 360,
+ "music": 38,
+ "flags": 1
+}

@@ -50,6 +50,8 @@ keys 0x40
 frames 20
 keys 0
 key 1 6
+frames 90
+key 1 6
 waitmap 15 18 600
 frames 260
 echo a new run: the opening starts once player 1 is free (kind 1, running), flag 510 set, the void's bodies gone
@@ -257,6 +259,8 @@ keys 0x40
 frames 20
 keys 0
 key 1 6
+frames 90
+key 1 6
 waitmap 15 18 600
 frames 260
 echo a new run: the opening starts once player 1 is free (kind 1, running), flag 510 set, the void's bodies gone
@@ -439,6 +443,8 @@ keys 0x40
 frames 20
 keys 0
 key 1 6
+frames 90
+key 1 6
 waitmap 15 18 600
 frames 260
 waitnz 0x03001FDC 300
@@ -477,6 +483,8 @@ frames 150
 keys 0x40
 frames 20
 keys 0
+key 1 6
+frames 90
 key 1 6
 waitmap 15 18 600
 frames 260

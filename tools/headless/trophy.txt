@@ -1,0 +1,173 @@
+# Krillin's trophy and the trophy hall (docs/time-chamber.md 14): Krillin at level 50 walks off Master Roshi's island's
+# east shore to his barrier (15/32), breaks it (flag 384), clears his cave (15/33), takes his statue (the cut to the hall,
+# flag 383), then in the hall (15/34, by the Time Chamber's door on Kami's Lookout: its question, B) every statue stands (their trophies set)
+# and Krillin's comes alive: the fight, his last line, the statue back, the first win's +3 capsule (flag 387).
+# python tools/headless/st_expect.py tools/headless/trophy.txt build/<dir>/log2-coop.gba build/<dir>/hl/menu.ss --out build/<dir>/hl
+# Flags: 383 at 0x0203F137 bit 7; 384 / 387 at 0x0203F138 bits 0 / 3.
+p2 off
+maptest 13
+frames 300
+flags -383 -384 -387
+echo --- Krillin plays, level 50
+poke32 0x0203FD0C 4
+poke32 0x0203FD54 6
+poke32 0x0203FD08 51
+frames 30
+poke32 0x0203FD0C 3
+poke32 0x0203FD54 0x3206
+poke32 0x0203FD08 51
+frames 2
+echo Krillin's level before (cmd_arg)
+peek 0x0203FD0C
+echo --- the level-up boxes
+mash 12 30
+frames 60
+echo --- Master Roshi's island, the east beach's flight pad: A, he flies off to Krillin's barrier
+poke32 0x0203FD0C 0x010B
+poke32 0x0203FD54 0x017C0362
+poke32 0x0203FD08 5
+frames 300
+map
+key 0x40 4
+frames 10
+shot kr1_island
+key 1 6
+frames 40
+shot kr1b_flying
+frames 300
+map
+shot kr2_cliff
+echo --- the barrier: right to it, up to it, A
+key 0x40 100
+key 0x10 72
+key 0x40 60
+frames 20
+map
+shot kr3_barrier
+key 1 6
+frames 150
+shot kr4_open
+echo flag 384 (0x0203F138 bit 0): the barrier open
+echo EXPECT 0203f137: [0-9a-f]{2} [0-9a-f][13579bdf]
+peek8 0x0203F137 2
+echo --- through the cave mouth
+key 0x40 90
+frames 200
+map
+shot kr5_cave
+echo --- the statue at the back: stand below it, face up, A
+poke32 0x0203FD0C 0x210F
+poke32 0x0203FD54 0x00CC00B8
+poke32 0x0203FD08 5
+frames 300
+poke32 0x0203FD08 13
+frames 60
+key 0x40 4
+frames 20
+shot kr7_statue
+key 1 6
+frames 60
+shot kr8_found
+key 1 6
+frames 150
+shot kr9_hall_cut
+frames 200
+shot kr10_back
+mash 3 40
+frames 60
+echo flag 383 (0x0203F137 bit 7): the Krillin Trophy
+echo EXPECT 0203f137: [89a-f][0-9a-f] 
+peek8 0x0203F137 2
+echo --- Kami's Lookout, the Time Chamber's door: A, the question, A: the Time Chamber as before
+flags +157 +510
+poke32 0x0203FD0C 0x0309
+poke32 0x0203FD54 0x00860060
+poke32 0x0203FD08 5
+frames 300
+key 0x40 6
+frames 10
+key 1 6
+frames 90
+key 1 6
+frames 260
+map
+echo EXPECT map zone 15 area 18
+map
+frames 120
+echo still there, no second warp
+echo EXPECT map zone 15 area 18
+map
+echo --- Kami's Lookout, the Time Chamber's door, every trophy found: A, the question, B: the trophy hall
+flags +302 +303 +305 +306 +195 +385 +386 +510 +157
+poke32 0x0203FD0C 0x0309
+poke32 0x0203FD54 0x00860060
+poke32 0x0203FD08 5
+frames 300
+map
+key 0x40 6
+frames 10
+key 1 6
+frames 90
+shot th1_lookout
+key 2 6
+frames 200
+map
+echo EXPECT map zone 15 area 34
+map
+frames 120
+shot th2_hall
+echo every statue standing
+echo EXPECT 0203fd0c: 000000ff
+poke32 0x0203FD0C 2
+poke32 0x0203FD08 51
+frames 2
+peek 0x0203FD0C
+echo --- Krillin's statue (row 2, the second pedestal, (56, 96)): A
+poke32 0x0203FD0C 0x220F
+poke32 0x0203FD54 0x008E0048
+poke32 0x0203FD08 5
+frames 300
+key 0x40 4
+frames 20
+key 1 6
+frames 40
+shot th3_line
+mash 2 40
+frames 120
+shot th4_fight
+poke32 0x0203FD0C 0
+poke32 0x0203FD08 51
+frames 2
+echo the fight: state 2, statue 5, his HP
+echo EXPECT 0203fd0c: (?!0000)[0-9a-f]{4}0502
+peek 0x0203FD0C
+frames 300
+shot th5_fighting
+echo --- his HP to 1, punch him
+poke32 0x0203FD0C 1
+poke32 0x0203FD54 1
+poke32 0x0203FD08 51
+frames 2
+poke32 0x0203FD0C 0x06000001
+poke32 0x0203FD08 27
+frames 30
+poke32 0x0203FD0C 0x06000000
+poke32 0x0203FD08 27
+frames 30
+frames 120
+shot th6_down
+mash 6 40
+frames 200
+shot th7_prize
+mash 4 40
+frames 120
+shot th8_after
+poke32 0x0203FD0C 0
+poke32 0x0203FD08 51
+frames 2
+echo idle again, the fighter gone
+echo EXPECT 0203fd0c: 00000500
+peek 0x0203FD0C
+echo flag 387 (0x0203F138 bit 3): the first win paid
+echo EXPECT 0203f137: [0-9a-f]{2} [0-9a-f][89a-f]
+peek8 0x0203F137 2

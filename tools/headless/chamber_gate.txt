@@ -21,6 +21,8 @@ keys 0x40
 frames 20
 keys 0
 key 1 6
+frames 90
+key 1 6
 waitmap 15 18 600
 frames 260
 echo EXPECT map zone 15 area 18 var 1 player 1016,12\d\d

@@ -102,6 +102,7 @@ SECTIONS
         KEEP(*(.combo.ch))     /* chamber.c: the Time Chamber's state (<= 0x30) */
         KEEP(*(.combo.po))     /* popo.c: the hidden room and Mr. Popo (<= 0x30) */
         KEEP(*(.combo.st))     /* tny_engine.c: the ring's staging counts for the tests (8; docs/tournament.md 27) */
+        KEEP(*(.combo.th))     /* trophy.c: the Time Chamber's trophy hall (0xC: comboram's last bytes) */
     } > comboram
 
     .cineram (NOLOAD) : {

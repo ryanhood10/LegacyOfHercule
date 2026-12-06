@@ -2,6 +2,19 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-05
+
+- **Krillin's trophy and the Time Chamber's trophy hall (Ryan, built on camera for the making-of video).** A fly pad (the
+  prologue's own) on Master Roshi's island's east beach flies Krillin to a cliff whose cave mouth only Krillin at level 50 can
+  open (the stock "Only Vegeta" barrier made his, orange 50); his cave of strong enemies, his stone statue at the back ("You
+  found the Krillin Trophy!", the cut to the hall); a pad back. The hall (one screen, behind the Time Chamber door's new
+  question, B): a statue per playable character, standing once its trophy is found (Hercule's and 16's have no quest yet);
+  A at one and that character comes alive and fights you (his kit, a boss bar, a +3 capsule the first time). New: `trophy.c`
+  (CoopCall 38, test command 51, stat 157), `tools/statueart.py`, three maps, `trophy.lscript`, `tools/headless/trophy.txt`.
+  Found on the way: `mapbuild.py`'s `"like"` enemy records read the stock behaviours wrong (the arctic route's and Broly's
+  arena's enemies lost their behaviour arguments; a two-behaviour record crashed): fixed; and the chamber's open area is at the
+  engine's 32 trigger boxes, so nothing more may be added there. `docs/time-chamber.md` 14.
+
 ## 2026-11-25
 
 - **The video set's F3: the tournament with the whole roster (Ryan: "lets do the tournament rumble one next").** The waiting room

@@ -287,6 +287,18 @@ const TKitDef tny_kits[TF_COUNT] = {
     [TF_GOTENKS]  = { 0, 0, 0, 0, { HOMING(0x300, 3, 1, 0, 540), STUNP(0x180, 20, MF_PROJ, 480), XFORM(40, TS_GOTENKS_SSJ3, 10, 6) } },   // ghosts, Galactic Donut
     [TF_UUB]      = { 0, 0, 0, 0, { VOLLEY(0x1C0, 6, 6, MF_KI, 420), RUSH(0x300, 80, 3, 0, 300) } },
     [TF_VEGITO]   = { KF_POISE, 0, 0, 0, { BEAMC(0x600, 64, 40, 0, 480), RUSH(0x480, 32, 2, 0, 300), BALL(0x500, 1, 38, 0, 420), TELE(0x380, 0, 480) } },
+    // ---- the story's playables: never tournament opponents; the Time Chamber's trophy hall stands them up as fighters
+    // (trophy.c, tny_moves_statue_spawn; docs/time-chamber.md 14)
+    [TF_GOHAN]    = { 0, 0, 0, 0, { BEAM(0x400, 24, 0, 300), BEAM(0x480, 48, 0, 420), XFORM(50, 59, 8, 4) } },   // Masenko, Kamehameha, SSJ
+    [TF_KRILLIN]  = { 0, 0, 0, 0, { BALL(0x480, 1, 30, 0, 420), VOLLEY(0x180, 6, 6, MF_KI, 420),   // Destructo Disc, Scatter Shot,
+                                    TELE(0x300, 0, 480) } },                                          // afterimage
+    [TF_PICCOLO]  = { 0, 0, 0, 0, { BEAM(0x480, 40, MF_THIN, 420), VOLLEY(0x1A0, 8, 4, MF_HOME, 480) } },   // SBC, Hellzone Grenade
+    [TF_VEGETA]   = { 0, 0, 0, 0, { BALL(0x480, 1, 32, 0, 360), BEAMC(0x480, 48, 36, 0, 420), XFORM(50, 139, 8, 4) } },   // Big Bang, Galick Gun, SSJ
+    [TF_TRUNKS]   = { 0, 0, 0, 0, { BALL(0x400, 1, 32, 0, 360), RUSH(0x480, 48, 1, MF_STUN, 420), XFORM(50, 134, 8, 4) } },   // Burning Attack, the sword, SSJ
+    [TF_GOKU]     = { 0, 0, 0, 0, { BEAM(0x480, 56, 0, 420), TELE(0x380, 0, 420), XFORM(50, 61, 8, 4) } },   // Kamehameha, Instant Transmission, SSJ
+    [TF_P_HERCULE] = { 0, 0, 90, 0, { RUSH(0x380, 64, 1, 0, 300), RUSH(0x400, 16, 1, MF_STUN, 420) } },   // Dynamite Kick, Megaton Punch
+    [TF_P_A16]    = { KF_POISE, 0, 0, 0, { HOMING(0x300, 3, 0, 0, 480), RUSH(0x400, 32, 1, MF_STUN, 420),   // missiles, rocket punch,
+                                           BEAM(0x480, 48, 0, 540) } },                                       // Hell's Flash
 };
 
 // Library defaults (test command 27 forcing a kind on any fighter).
@@ -1971,6 +1983,41 @@ Entity *tny_moves_popo_spawn(s32 x, s32 y, int stat, int sprite, const s16 *aren
     if (arena) for (int i = 0; i < 4; i++) k->arena[i] = arena[i];
     return e;
 }
+// The trophy hall's statues come alive (trophy.c): a story playable (never a tournament opponent) at (x, y) on `stat` (the
+// hall's TH_STAT), his roster body, else his play body, for that stat's AI set; his row of tny_kits[]; never twinned; the
+// caller adds his bar. 0 when the stat, a body or the heap is missing (mv.spawn_fail).
+Entity *tny_moves_statue_spawn(int id, s32 x, s32 y, int stat) {
+    static const u32 face_wait[2] = { 0x0800CB0Fu, 0x00027D00u };   // NpcBehavior_FaceAndWait
+    static const u32 no_action[2] = { ENEMY_ACTION_NONE, 0 };
+    mv_init();
+    if (id < 0 || id >= TF_COUNT) { mv.spawn_fail = 2; return 0; }
+    EnemyStat st;
+    if (!resolve_stat(stat, &st)) { mv.spawn_fail = 3; return 0; }
+    int sprite = tny_fighters[id].sprite;
+    if (!tny_moves_body_fits(sprite, st.ai_set)) {
+        sprite = tny_fighters[id].play_sprite;
+        if (!tny_moves_body_fits(sprite, st.ai_set)) { mv.spawn_fail = 4; return 0; }
+    }
+    struct { EnemyRecord r; const void *beh[1]; } rec;
+    memset(&rec, 0, sizeof rec);
+    rec.r.handler = (void *)0x0800E77Fu;
+    rec.r.stat_index = stat;
+    rec.r.x = (s16)x;
+    rec.r.y = (s16)y;
+    rec.r.sprite_id = sprite;
+    rec.r.action = (void *)no_action;
+    rec.r.behaviour_count = 1;
+    rec.beh[0] = face_wait;
+    u16 off = coop2.off;
+    coop2.off |= COOP_OFF_TWINS;
+    Entity *e = enemy_spawn_hook(&rec.r);
+    coop2.off = off;
+    if (!e) { mv.spawn_fail = 3; return 0; }
+    EntityList_Add(g_SceneTable[1], e);
+    attach_def(e, id, &tny_kits[id]);
+    return e;
+}
+
 // Tests: a kit's MF_FAR hops | KF_DODGE dodges << 16 (0 for anyone else)
 u32 tny_moves_popo_counts(const Entity *e) {
     TKit *k = kit_of(e);

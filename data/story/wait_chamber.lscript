@@ -8,7 +8,7 @@
 ; ---- the door -------------------------------------------------------------------------------------
 
 sequence lk_tc_door
-  script                                 ; after Cell's announcement -> 3 (in), else 1 (stock refusal)
+  [0] script                             ; after Cell's announcement -> 3 (in), else 1 (stock refusal)
         PlayAudio 50
         StackTestStoryFlag 157
         JumpIfFalse L1
@@ -17,14 +17,34 @@ sequence lk_tc_door
       L1:
         PushByte 1
         END
-  stock @083dd604                        ; "You cannot enter the Hyperbolic Time Chamber."
-  stop
-  script
+  [1] stock @083dd604                    ; "You cannot enter the Hyperbolic Time Chamber."
+  [2] stop
+  [3] script                             ; the trophy hall's door is this one (docs/time-chamber.md 14; Ryan 2026-12-05): A the
+        CoopCall 18, 1, 0, 0             ; Time Chamber as before, B the trophy hall (B answers the question's no)
+  [4] text 0 "@^Where to?\x0a(A: Time Chamber  B: Trophy Hall)"
+  [5] script
+        CoopCall 18, 0, 0, 0
+        PushByte 1
+        CmpEq
+        JumpIfFalse L2
+        PushByte 6
+        END
+      L2:
+        PushByte 8
+        END
+  [6] script                             ; A: the Time Chamber
         PlayAudio 10
         FadeOut 60
         WaitFrames 20
         WarpToMapWithEntities 15, 18, 1, 1016, 1272
         FadeFromWhite 60
+  [7] stop 0x0
+  [8] script                             ; B: the trophy hall (data/maps/trophy_hall.json)
+        PlayAudio 10
+        FadeOut 60
+        WaitFrames 20
+        WarpToMapWithEntities 15, 34, 1, 120, 140
+  [9] stop 0x0                           ; no FadeFromWhite after this warp: on the hall (two BG layers) it crashed 12 frames in
 end
 
 ; ---- Mr. Popo in the wait -------------------------------------------------------------------------

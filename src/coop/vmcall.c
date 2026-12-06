@@ -48,6 +48,7 @@
 //                                       3 gone: wait for 3 after his defeat before the scene goes on); op 2 spawns him
 //                                       beside player 1 with a boss bar
 //  35 Chamber (op, a, b) [-> value]     the Time Chamber's rooms and drops (chamber.c `chamber_call`, data/story/chamber.lscript)
+//  38 Trophy (op, a, b) [-> value]     the Time Chamber's trophy hall (trophy.c `trophy_call`, data/story/trophy.lscript)
 //  36 Popo (op, a, b) [-> value]        the Time Chamber's hidden room, Mr. Popo, the loop, the rooms' prizes (popo.c `popo_call`,
 //                                       data/story/chamber_popo.lscript)
 //  37 Cine (op, b, c) [-> value]      the cinematic helpers (cine.c, cine.h's ops; docs/cutscenes.md section 5 "Cine"): the cast,
@@ -65,6 +66,7 @@
 #include "chamber.h"
 #include "popo.h"
 #include "cine.h"
+#include "trophy.h"
 
 extern const char *const ui_strings[];   // relocated UI strings (krillin.c): UI_NAME + slot = a character's name
 
@@ -217,6 +219,7 @@ void vm_coop_call(s32 *st) {
     case 35: { s32 v; if (chamber_call(a, b, c, &v)) vm_push(st, v); break; }   // the Time Chamber (chamber.c)
     case 36: { s32 v; if (popo_call(a, b, c, &v)) vm_push(st, v); break; }      // its hidden room and Mr. Popo (popo.c)
     case 37: { s32 v = 0; if (cine_call(a, b, c, &v)) vm_push(st, v); break; }  // the cinematic helpers (cine.c)
+    case 38: { s32 v; if (trophy_call(a, b, c, &v)) vm_push(st, v); break; }   // the trophy hall (trophy.c)
     case 17:
         if (a == 1) vm_push(st, s13_call(1, 0, 0));
         else s13_call(a, b, c);
@@ -257,5 +260,6 @@ void coop_call_tick(void) {
     }
     waves_tick();
     chamber_tick();
+    trophy_tick();
     cine_tick();
 }

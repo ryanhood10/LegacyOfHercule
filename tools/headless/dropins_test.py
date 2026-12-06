@@ -49,7 +49,7 @@ def chamber(lights, spot=None):
     if lights:
         t += f"poke8 FLAGS+0x3F {lights:#x}\n"
     # through the Lookout's door: a real load of the open area
-    t += warp(0x0309, 96, 160, 150) + "keys 0x40\nframes 20\nkeys 0\nkey 1 6\nwaitmap 15 18 600\nframes 260\n"
+    t += warp(0x0309, 96, 160, 150) + "keys 0x40\nframes 20\nkeys 0\nkey 1 6\nframes 90\nkey 1 6\nwaitmap 15 18 600\nframes 260\n"
     if spot:
         t += warp(0x120F, *spot)
     return t

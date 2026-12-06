@@ -1,0 +1,121 @@
+{
+ "_": "Krillin's barrier (docs/time-chamber.md 14; Ryan 2026-12-05: 'Krillin breaking a level 50 barrier and entering into his space'): Northern Mountains zone 8 area 28 whole (the cliff wall, the cave mouth, the stock barrier: decoration 0, its gate), the barrier Krillin's (party slot 6) at level 50 with its own flag 384, the kept 'Only Vegeta' trigger saying 'Only Krillin' (kr_barrier_msg). Reached from Master Roshi's island's east shore (data/story/krillin_route.json); the cave mouth leads into his cave (15/33), the bottom edge back to the island. A fly pad (the prologue's, 1/5's sheet joined to the barrier's) where the flight from the island lands: A on it flies back to the island's pad (kr_fly_back).",
+ "name": "krillin_cliff",
+ "zone": 15,
+ "area": 32,
+ "base": [
+  8,
+  28
+ ],
+ "tileset": "base",
+ "layout": "base",
+ "keep": [
+  "decorations",
+  "gates",
+  "triggers"
+ ],
+ "sources": [
+  "data/story/trophy.lscript"
+ ],
+ "gate_edit": {
+  "0": {
+   "char": 6,
+   "color": 39,
+   "level": 50
+  }
+ },
+ "barrier": {
+  "char": 6,
+  "level": 50,
+  "flag": 384,
+  "rect": [
+   208,
+   40,
+   240,
+   72
+  ],
+  "decoration": 0,
+  "dialogue_trigger": 0,
+  "message": "seq:kr_barrier_msg"
+ },
+ "exits": [
+  {
+   "type": "door",
+   "rect": [
+    208,
+    0,
+    232,
+    57
+   ],
+   "dir": "up",
+   "to": [
+    15,
+    33,
+    1
+   ],
+   "at": [
+    24,
+    280
+   ],
+   "facing": 3,
+   "_": "the cave mouth: Krillin's cave"
+  },
+  {
+   "type": "edge",
+   "rect": [
+    104,
+    248,
+    169,
+    265
+   ],
+   "dir": "down",
+   "to": [
+    11,
+    1,
+    1
+   ],
+   "at": [
+    872,
+    370
+   ],
+   "facing": 2,
+   "_": "back to Master Roshi's island's east shore"
+  }
+ ],
+ "spawn": [
+  136,
+  236
+ ],
+ "name_id": 360,
+ "music": 19,
+ "flags": 1,
+ "decorations": {
+  "sheet": [
+   1,
+   5
+  ],
+  "list": [
+   {
+    "x": 120,
+    "y": 196,
+    "frame": 0,
+    "priority": 56,
+    "_": "the prologue's fly pad (1/5 decoration 0), under the characters: back to Master Roshi's island"
+   }
+  ]
+ },
+ "triggers": [
+  {
+   "type": "script",
+   "rect": [
+    107,
+    189,
+    154,
+    228
+   ],
+   "payload": "script:kr_fly_back",
+   "activation": "press",
+   "_": "A on the fly pad"
+  }
+ ]
+}

@@ -26,6 +26,8 @@ keys 0x40
 frames 20
 keys 0
 key 1 6
+frames 90
+key 1 6
 waitmap 15 18 600
 frames 260
 poke16 0x203f00c 999
@@ -199,6 +201,8 @@ frames 150
 keys 0x40
 frames 20
 keys 0
+key 1 6
+frames 90
 key 1 6
 waitmap 15 18 600
 frames 260
@@ -375,6 +379,8 @@ keys 0x40
 frames 20
 keys 0
 key 1 6
+frames 90
+key 1 6
 waitmap 15 18 600
 frames 260
 poke16 0x203f00c 999
@@ -550,6 +556,8 @@ frames 150
 keys 0x40
 frames 20
 keys 0
+key 1 6
+frames 90
 key 1 6
 waitmap 15 18 600
 frames 260
@@ -728,6 +736,8 @@ keys 0x40
 frames 20
 keys 0
 key 1 6
+frames 90
+key 1 6
 waitmap 15 18 600
 frames 260
 poke16 0x203f00c 999
@@ -901,6 +911,8 @@ frames 150
 keys 0x40
 frames 20
 keys 0
+key 1 6
+frames 90
 key 1 6
 waitmap 15 18 600
 frames 260
@@ -1077,6 +1089,8 @@ keys 0x40
 frames 20
 keys 0
 key 1 6
+frames 90
+key 1 6
 waitmap 15 18 600
 frames 260
 poke16 0x203f00c 999
@@ -1252,6 +1266,8 @@ frames 150
 keys 0x40
 frames 20
 keys 0
+key 1 6
+frames 90
 key 1 6
 waitmap 15 18 600
 frames 260
@@ -1430,6 +1446,8 @@ keys 0x40
 frames 20
 keys 0
 key 1 6
+frames 90
+key 1 6
 waitmap 15 18 600
 frames 260
 poke16 0x203f00c 999
@@ -1605,6 +1623,8 @@ frames 150
 keys 0x40
 frames 20
 keys 0
+key 1 6
+frames 90
 key 1 6
 waitmap 15 18 600
 frames 260
@@ -1783,6 +1803,8 @@ keys 0x40
 frames 20
 keys 0
 key 1 6
+frames 90
+key 1 6
 waitmap 15 18 600
 frames 260
 poke16 0x203f00c 999
@@ -1958,6 +1980,8 @@ frames 150
 keys 0x40
 frames 20
 keys 0
+key 1 6
+frames 90
 key 1 6
 waitmap 15 18 600
 frames 260
@@ -2136,6 +2160,8 @@ keys 0x40
 frames 20
 keys 0
 key 1 6
+frames 90
+key 1 6
 waitmap 15 18 600
 frames 260
 poke16 0x203f00c 999
@@ -2311,6 +2337,8 @@ frames 150
 keys 0x40
 frames 20
 keys 0
+key 1 6
+frames 90
 key 1 6
 waitmap 15 18 600
 frames 260

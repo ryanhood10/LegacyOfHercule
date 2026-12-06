@@ -40,7 +40,8 @@ Spec (coordinates: "c, r" in 8-px tiles for layout and collision ops, pixels for
                                      behaviours ("action": "like" also its defeat action, e.g. the random item drop)
   "exits": [{"type": "edge"|"door", "rect": [...], "dir": "down|up|left|right", "to": [z, a, v], "at": [x, y]}],
   "barrier": {"char": 2, "level": 50, "flag": 380, "rect": [x1,y1,x2,y2], "decoration": 0, "dialogue_trigger": 0},
-                                     a working level barrier on a kept decoration + gate (item, on-load, dialogue condition)
+                                     a working level barrier on a kept decoration + gate (item, on-load, dialogue condition);
+                                     "message": "seq:NAME" replaces the kept dialogue trigger's text (krillin_cliff.json)
   "onload": {"barrier_flag": 280, "rect": [x1,y1,x2,y2]} | "script:NAME" | null,
   a "script" trigger takes "payload": "script:NAME" (or raw "bytes"); script and dialogue triggers take
   "activation": "press" (A inside the rect) | "enter" | "facing" (defaults: script press, dialogue enter)
@@ -51,6 +52,8 @@ Spec (coordinates: "c, r" in 8-px tiles for layout and collision ops, pixels for
                                      every load. Stock drops: 0x083ED894 small (1 hit), 0x083ED6CC medium (2), 0x083EE6A8 large (3)
   "decorations": {"sheet": [Z, A], "list": [{"x":, "y":, "frame": 0}, ...]},
                                      plain 32x32 decorations on a stock map's sheet (OBJ VRAM: the whole sheet; after "rocks" on
+                                     another sheet, or kept decorations, the two are joined); "priority": 0x38 draws it under
+                                     the characters, as a pad on the ground (the prologue's fly pad), 0x28 (default) a sign;
                                      another sheet the two are joined, and "frame" counts in this one); the flight
                                      sign is frame 0 of zone 7 area 1's 1 KB sheet (docs/maps.md "Flight spot to the world map")
   "objects": {"parts": [{"map": [8, 16], "from": 0, "bytes": 2176}, ...],
@@ -808,8 +811,11 @@ def emit_records(b, pk, refs):
                 continue
             z, a, n = r["like"]
             src = rom.u32(L.find_entry(rom, z, a).scripts + 4 * n)
-            cnt, beh_arr = rom.u32(src + 0x18), rom.u32(src + 0x1C)
-            beh = pk.put(rom.read(beh_arr, 4 * cnt), "enemy behaviours") if cnt else 0
+            # the stock record's behaviours are inline pointers at +0x1C (count at +0x18), as the "behaviours" path writes
+            # them (until 2026-12-05 the first pointer was read as an array and 4 * count bytes of that behaviour object
+            # copied: one behaviour kept its function and lost its argument, a second read past the record: a crash)
+            cnt = rom.u32(src + 0x18)
+            beh = [rom.u32(src + 0x1C + 4 * i) for i in range(cnt)]
             act = r.get("action", "none")
             if act == "like":       # the stock record's own action (e.g. its random item drop)
                 action = rom.u32(src + 0x14)
@@ -818,8 +824,8 @@ def emit_records(b, pk, refs):
             else:
                 fn = ACTION_SCRIPT if refs.kind(act) == "script" else ACTION_DIALOG
                 action = pk.put(struct.pack("<II", fn, refs.ref(act)), "enemy action")
-            ptrs.append(pk.put(struct.pack("<IIIhhIIII", HANDLER_ENEMY, cond, r["stat"], x, y, sprite, action, cnt, beh),
-                               f"{b.spec['name']} enemy record"))
+            ptrs.append(pk.put(struct.pack("<IIIhhIII", HANDLER_ENEMY, cond, r["stat"], x, y, sprite, action, cnt)
+                               + b"".join(struct.pack("<I", v) for v in beh), f"{b.spec['name']} enemy record"))
         else:
             raise SpecError(f"record kind {r['kind']!r} (actor, npc, enemy)")
     if not ptrs:
@@ -1010,7 +1016,7 @@ def emit(b, pk):
         b.sheet = sheet
         for r in deco["list"]:
             b.decos.append(struct.pack("<iiiiHHHBB", r["x"], r["y"], r["x"] + 32, r["y"] + 32, 0x2000, 0x8000,
-                                       first + r.get("frame", 0), 0x28, 1))
+                                       first + r.get("frame", 0), r.get("priority", 0x28), 1))
     # decorations, gates
     deco_ptr = pk.put(b"".join(b.decos)) if b.decos else 0
     for g in spec.get("gates", []):
@@ -1044,6 +1050,8 @@ def emit(b, pk):
         k = bar.get("dialogue_trigger")
         if k is not None:
             b.triggers[k][0] = talk
+            if "message" in bar:    # the kept trigger's "Only X is allowed..." replaced by a sequence of the spec's sources
+                struct.pack_into("<I", b.triggers[k][1], 0x10, refs.ref(bar["message"]))
     for k, r in rock_items:
         items.append(pk.put(struct.pack("<IBBBBII", 0, k, r.get("hits", 3), 3, 0, ITEM_SCRIPT_HANDLER,
                                         int(r.get("drop", "0x083EE6A8"), 0)), "rock item"))

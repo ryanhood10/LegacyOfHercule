@@ -70,7 +70,7 @@ class S:
     def door(self):
         """from the chamber room through the door: a real load of the open area"""
         self.warp(0x0309, 96, 160)
-        self.out("keys 0x40", "frames 20", "keys 0", "key 1 6", "waitmap 15 18 600", "frames 260")
+        self.out("keys 0x40", "frames 20", "keys 0", "key 1 6", "frames 90", "key 1 6", "waitmap 15 18 600", "frames 260")
 
     def place(self, x, y, p2=True):
         self.out("deref P1 0x03001FA8", f"poke32 P1+0x158 {x << 8:#x}", f"poke32 P1+0x15C {y << 8:#x}")

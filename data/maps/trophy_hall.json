@@ -1,0 +1,387 @@
+{
+ "_": "The Time Chamber's trophy hall (docs/time-chamber.md 14; Ryan 2026-12-05): exactly one screen (240 x 160: every statue always in view, Ryan 2026-12-05: the cut was 'way too zoomed in'), a warm white room, the red carpet from the door to the back, eight pedestals (tools/statueart.py draw('hall'), BG2) in two rows of four. Decorations 0-7 the statues, all hidden at load: trophy.c's on-load (th_onload) shows each whose trophy is found (Gohan 302, Piccolo 303, Vegeta 306, Trunks 305, Goku 195 the Cell Games, Krillin 383, Hercule 385, Android 16 386). The first five are the stock stone figures of Capsule Corp's sheet (6/3), the last three tools/statueart.py's. A facing a statue (its trigger): that character comes alive and fights you (trophy.c). Reached by the Time Chamber's door on Kami's Lookout (its question, B: the trophy hall); the door leads back there.",
+ "name": "trophy_hall",
+ "zone": 15,
+ "area": 34,
+ "base": [
+  9,
+  1
+ ],
+ "tileset": "fresh",
+ "layout": [
+  240,
+  160
+ ],
+ "priorities": [
+  1,
+  2,
+  3,
+  3
+ ],
+ "ops": [
+  {
+   "op": "texture",
+   "bg": 3,
+   "rect": [
+    0,
+    0,
+    30,
+    20
+   ],
+   "color": [
+    248,
+    244,
+    236
+   ],
+   "variants": 8,
+   "seed": 34,
+   "speckle": [
+    {
+     "color": [
+      232,
+      226,
+      214
+     ],
+     "density": 0.04
+    },
+    {
+     "color": [
+      214,
+      206,
+      190
+     ],
+     "density": 0.01
+    }
+   ]
+  },
+  {
+   "op": "walk",
+   "rect": [
+    0,
+    0,
+    30,
+    20
+   ],
+   "mask": "both"
+  },
+  {
+   "op": "png",
+   "bg": 2,
+   "draw": "statueart",
+   "arg": "hall",
+   "at": [
+    0,
+    0
+   ],
+   "_": "the carpet and the eight pedestals"
+  },
+  {
+   "op": "block",
+   "rect": [
+    1,
+    4,
+    4,
+    3
+   ],
+   "mask": "both"
+  },
+  {
+   "op": "block",
+   "rect": [
+    7,
+    4,
+    4,
+    3
+   ],
+   "mask": "both"
+  },
+  {
+   "op": "block",
+   "rect": [
+    19,
+    4,
+    4,
+    3
+   ],
+   "mask": "both"
+  },
+  {
+   "op": "block",
+   "rect": [
+    25,
+    4,
+    4,
+    3
+   ],
+   "mask": "both"
+  },
+  {
+   "op": "block",
+   "rect": [
+    1,
+    13,
+    4,
+    3
+   ],
+   "mask": "both"
+  },
+  {
+   "op": "block",
+   "rect": [
+    7,
+    13,
+    4,
+    3
+   ],
+   "mask": "both"
+  },
+  {
+   "op": "block",
+   "rect": [
+    19,
+    13,
+    4,
+    3
+   ],
+   "mask": "both"
+  },
+  {
+   "op": "block",
+   "rect": [
+    25,
+    13,
+    4,
+    3
+   ],
+   "mask": "both"
+  },
+  {
+   "op": "border",
+   "width": 1,
+   "mask": "both"
+  }
+ ],
+ "sources": [
+  "data/story/trophy.lscript"
+ ],
+ "objects": {
+  "parts": [
+   {
+    "map": [
+     6,
+     3
+    ],
+    "from": 2048,
+    "bytes": 4096,
+    "_": "the Capsule Corp pedestals' stone figures (decorations 1-5 of 6/3)"
+   },
+   {
+    "draw": "statueart",
+    "arg": "krillin"
+   },
+   {
+    "draw": "statueart",
+    "arg": "hercule"
+   },
+   {
+    "draw": "statueart",
+    "arg": "a16"
+   }
+  ],
+  "list": [
+   {
+    "part": 0,
+    "frame": 64,
+    "x": 8,
+    "y": 0,
+    "shape": "32x32",
+    "visible": 0,
+    "_": "0 Gohan"
+   },
+   {
+    "part": 0,
+    "frame": 16,
+    "x": 56,
+    "y": 0,
+    "shape": "32x32",
+    "visible": 0,
+    "_": "1 Piccolo"
+   },
+   {
+    "part": 0,
+    "frame": 0,
+    "x": 160,
+    "y": 0,
+    "shape": "16x32",
+    "visible": 0,
+    "_": "2 Vegeta"
+   },
+   {
+    "part": 0,
+    "frame": 48,
+    "x": 208,
+    "y": 0,
+    "shape": "16x32",
+    "visible": 0,
+    "_": "3 Trunks"
+   },
+   {
+    "part": 0,
+    "frame": 96,
+    "x": 8,
+    "y": 72,
+    "shape": "32x32",
+    "visible": 0,
+    "_": "4 Goku (the stock Super Saiyan statue)"
+   },
+   {
+    "part": 1,
+    "frame": 0,
+    "x": 64,
+    "y": 72,
+    "shape": "16x32",
+    "visible": 0,
+    "_": "5 Krillin"
+   },
+   {
+    "part": 2,
+    "frame": 0,
+    "x": 160,
+    "y": 72,
+    "shape": "16x32",
+    "visible": 0,
+    "_": "6 Hercule"
+   },
+   {
+    "part": 3,
+    "frame": 0,
+    "x": 208,
+    "y": 72,
+    "shape": "16x32",
+    "visible": 0,
+    "_": "7 Android 16"
+   }
+  ]
+ },
+ "triggers": [
+  {
+   "type": "dialogue",
+   "rect": [
+    0,
+    24,
+    48,
+    84
+   ],
+   "payload": "seq:th_statue0",
+   "activation": "facing"
+  },
+  {
+   "type": "dialogue",
+   "rect": [
+    48,
+    24,
+    96,
+    84
+   ],
+   "payload": "seq:th_statue1",
+   "activation": "facing"
+  },
+  {
+   "type": "dialogue",
+   "rect": [
+    144,
+    24,
+    192,
+    84
+   ],
+   "payload": "seq:th_statue2",
+   "activation": "facing"
+  },
+  {
+   "type": "dialogue",
+   "rect": [
+    192,
+    24,
+    240,
+    84
+   ],
+   "payload": "seq:th_statue3",
+   "activation": "facing"
+  },
+  {
+   "type": "dialogue",
+   "rect": [
+    0,
+    96,
+    48,
+    156
+   ],
+   "payload": "seq:th_statue4",
+   "activation": "facing"
+  },
+  {
+   "type": "dialogue",
+   "rect": [
+    48,
+    96,
+    96,
+    156
+   ],
+   "payload": "seq:th_statue5",
+   "activation": "facing"
+  },
+  {
+   "type": "dialogue",
+   "rect": [
+    144,
+    96,
+    192,
+    156
+   ],
+   "payload": "seq:th_statue6",
+   "activation": "facing"
+  },
+  {
+   "type": "dialogue",
+   "rect": [
+    192,
+    96,
+    240,
+    156
+   ],
+   "payload": "seq:th_statue7",
+   "activation": "facing"
+  }
+ ],
+ "exits": [
+  {
+   "type": "door",
+   "rect": [
+    104,
+    148,
+    136,
+    160
+   ],
+   "dir": "down",
+   "to": [
+    9,
+    3,
+    1
+   ],
+   "at": [
+    96,
+    152
+   ],
+   "facing": 0,
+   "_": "back to Kami's Lookout's Time Chamber room, in front of the Time Chamber's door (its question: B the trophy hall, data/story/wait_chamber.lscript lk_tc_door)"
+  }
+ ],
+ "onload": "script:th_onload",
+ "spawn": [
+  120,
+  140
+ ],
+ "name_id": 361,
+ "music": 39,
+ "flags": 1
+}

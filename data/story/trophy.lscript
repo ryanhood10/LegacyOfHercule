@@ -1,0 +1,133 @@
+; Krillin's trophy and the Time Chamber's trophy hall (docs/time-chamber.md 14; Ryan 2026-12-05). The maps:
+; data/maps/krillin_cliff.json (zone 15 area 32: the stock "Only Vegeta" cave mouth, Krillin's level-50 barrier, flag 384),
+; data/maps/krillin_cave.json (area 33: the cave of strong enemies, his statue at the back, flag 383 once taken) and
+; data/maps/trophy_hall.json (area 34). The C is src/coop/trophy.c (CoopCall 38: its op numbers are trophy.c's enum).
+; Every line here is Claude's draft (DRAFT), not dictated.
+
+; ---- Krillin's barrier (krillin_cliff.json: the kept "Only Vegeta" trigger, its text replaced) ------------------------
+sequence kr_barrier_msg
+  [0] script
+        PlayAudio 28
+  [1] text 0 "@^Only Krillin is allowed to pass through this barrier."
+end
+
+; ---- the fly pad on Master Roshi's island's east beach (data/story/krillin_route.json): the prologue's own pad script
+; (zone 1 area 5's trigger 1, 0x083ED848): player 1 flies straight up off the screen, the map changes, he flies in at the cliff's
+; foot (inside the map: the prologue's arrival is below its map) up towards Krillin's barrier
+script kr_fly
+        SetActiveEntity 0
+        PlayAudio 26
+        PushMulti 0, 872, 8
+        Negate
+        FlyToPosition
+        WarpToMapWithEntities 15, 32, 1, 136, 236
+        FlyToPosition 0, 136, 214
+        END
+end
+
+; the fly pad where he lands (krillin_cliff.json): the same flight back, onto the island's pad
+script kr_fly_back
+        SetActiveEntity 0
+        PlayAudio 26
+        PushMulti 0, 136, 8
+        Negate
+        FlyToPosition
+        WarpToMapWithEntities 11, 1, 1, 872, 300
+        FlyToPosition 0, 872, 356
+        END
+end
+
+; ---- the cave: his statue at the back ---------------------------------------------------------------------------------
+; once taken (flag 383) the statue (decoration 0) is gone at every load
+script kr_cave_onload
+        StackTestStoryFlag 383
+        JumpIfFalse K1
+        FindEntityByType 0
+      K1:
+        END
+end
+
+; A facing the statue: the stock trophies' pattern (zone 4 area 63's Trunks Trophy, 0x083C9CEC): the line, a cut to where
+; the statue now stands (the trophy hall, decoration 5 shown), back to the cave
+sequence kr_trophy
+  [0] text 0 "@^Congratulations!  You found the Krillin Trophy!"
+  [1] script
+        WaitFrames 60
+        SetMapRestoreFlag
+        LoadMapWithEntities 15, 34, 1, 120, 140
+        WaitFrames 60
+        PlayAudio 47
+        FindCharacterEntity 5
+        WaitFrames 80
+        SetStoryFlag 383
+        RestoreMap
+        END
+end
+
+; ---- the trophy hall --------------------------------------------------------------------------------------------------
+script th_onload
+        CoopCall 38, 0, 0, 0
+end
+
+; A facing statue n (its trigger): trophy.c says his line and stands him up; th_won runs after the fight
+sequence th_statue0
+  [0] script
+        CoopCall 38, 1, 0, seq:th_won
+  [1] stop 0x0
+end
+sequence th_statue1
+  [0] script
+        CoopCall 38, 1, 1, seq:th_won
+  [1] stop 0x0
+end
+sequence th_statue2
+  [0] script
+        CoopCall 38, 1, 2, seq:th_won
+  [1] stop 0x0
+end
+sequence th_statue3
+  [0] script
+        CoopCall 38, 1, 3, seq:th_won
+  [1] stop 0x0
+end
+sequence th_statue4
+  [0] script
+        CoopCall 38, 1, 4, seq:th_won
+  [1] stop 0x0
+end
+sequence th_statue5
+  [0] script
+        CoopCall 38, 1, 5, seq:th_won
+  [1] stop 0x0
+end
+sequence th_statue6
+  [0] script
+        CoopCall 38, 1, 6, seq:th_won
+  [1] stop 0x0
+end
+sequence th_statue7
+  [0] script
+        CoopCall 38, 1, 7, seq:th_won
+  [1] stop 0x0
+end
+
+; After a statue's fighter is down and gone: the first win against him pays a +3 capsule (flags 525-529, 387-389), later
+; wins nothing. Absolute indexes: trophy.c TH_ROUTE answers 1 / 3 / 5 / 7.
+sequence th_won
+  [0] script
+        CoopCall 38, 2, 0, 0
+        END
+  [1] script
+        CoopCall 38, 3, 0, 0
+        Step PickUpItem
+  [2] text 0 "@^You received a +3 Strength Capsule!" -> 7
+  [3] script
+        CoopCall 38, 3, 0, 0
+        Step PickUpItem
+  [4] text 0 "@^You received a +3 Power Capsule!" -> 7
+  [5] script
+        CoopCall 38, 3, 0, 0
+        Step PickUpItem
+  [6] text 0 "@^You received a +3 Endurance Capsule!" -> 7
+  [7] stop 0x0
+end

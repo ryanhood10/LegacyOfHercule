@@ -47,7 +47,7 @@ class S:
         only when flag 510 is clear (test command 48 op 7 sets it here unless `opening`; op 0, the lights, sets it too)"""
         self.out(f"poke32 {ARG} 7", f"poke32 {ARG2} {0 if opening else 1}", f"poke32 {CMD} 48", "frames 2")
         self.warp(0x0309, 96, 160)
-        self.out("keys 0x40", "frames 20", "keys 0", "key 1 6", "waitmap 15 18 600", "frames 260")
+        self.out("keys 0x40", "frames 20", "keys 0", "key 1 6", "frames 90", "key 1 6", "waitmap 15 18 600", "frames 260")
 
     def chs(self, regex):
         """chamber.c ChState +0x30: the open area's scene | bits << 8 | the portal's frames << 16 | the scene's wait << 24 (read from

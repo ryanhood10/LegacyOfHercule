@@ -1164,3 +1164,81 @@ vibe. a control room would be cool".
   shut before the lever, then each side room's find and look, the control room through the crystal room (`side_room`'s `next`).
 - **Full regression** (`regfull.sh build/t`, the branch's final build, 2026-11-06): 95 blocks, no FAIL, TIMEOUT or CRASH
   (`chamber_gate` 118 checks, `chamber_rooms` 443, `chamber_run` 77). On a `BUU=0` build: `chamber_rooms_plain` 376, `chamber_run_plain` 73.
+
+## 14. The trophy hall and Krillin's trophy (2026-12-05)
+
+Ryan, 2026-12-05: the trophy hall, "only the trophies you found ... in our video lets show all of them - all the playable
+characters there", and "Krillin breaking a level 50 barrier and entering into his space where you fight a bunch of strong
+enemies and get his trophy", Krillin played. His answers: the barrier on Master Roshi's island; statues for Goku, Hercule and
+Android 16 now; later the same day: "add a flypad there so we fly over to krillins cave" (the game's own, the prologue's), one
+back at the cave, the hall all on one screen, and its door a question at the Time Chamber's door. Defaults taken where he did
+not answer: a +3 capsule for each statue's first win, the statues' fighters in their statues' look (the LoG2-era bodies).
+Every line is Claude's (DRAFT).
+
+### 14.1 What a player sees
+
+- **The fly pads.** On Master Roshi's island's east beach (11/1, (856, 336)) the game's own fly pad, the prologue's (zone 1
+  area 5's decoration 0: the round pad with Capsule Corp's emblem Future Trunks takes off from), drawn under the characters. A
+  on it: the prologue's flight (straight up off the screen), and he flies in at Krillin's barrier onto a second pad
+  ((120, 196) on 15/32), which flies him back the same way onto the island's.
+- **Krillin's barrier.** The cliff with a
+  cave mouth (15/32: Northern Mountains 8/28, the stock "Only Vegeta" barrier) sealed by a stone door with an orange 50. Only
+  Krillin at level 50 opens it (A at the door; anyone else gets "Only Krillin is allowed to pass through this barrier."). It
+  stays open (flag 384).
+- **His cave.** Behind it (15/33: the Mushroom Cavern's last room, 4/62) six strong enemies (the chamber's top tiers' stats and
+  bodies: two stronger ninjas, a stronger tiger, a scorpion, the top snake, the top wolf; the stock wander and random drop) and on
+  the ledge at the back his stone statue. A facing it: "Congratulations! You found the Krillin Trophy!", the cut to the trophy
+  hall where it now stands (as the stock trophies cut to Capsule Corp's pedestals), back in the cave; gone from the ledge (flag 383).
+- **The trophy hall.** Kami's Lookout's Time Chamber door now asks "Where to? (A: Time Chamber  B: Trophy Hall)": A as
+  before, B the hall (15/34): exactly one screen (240 x 160, every statue always in view), a warm white room, the carpet,
+  eight pedestals in two rows; its door leads back in front of the Time Chamber's. A statue stands only
+  once its trophy is found: Gohan (302), Piccolo (303), Vegeta (306), Trunks (305) the stock four from their chests, Goku the
+  stock Super Saiyan statue after the Cell Games (195, as at Capsule Corp), Krillin (383), Hercule (385) and Android 16 (386):
+  **these two have no quest yet** (no way to set the flags in play; the video's drop-ins set them).
+- **A statue comes alive.** A facing it: the character's line in a box, the statue goes, the character stands beside the
+  pedestal (the side away from player 1) as a fighter with a boss bar and his signature moves; down, his last line, he blinks
+  out, the statue is back. The first win against each pays a +3 capsule (Strength, Power or Endurance by statue); later wins
+  nothing. Leaving the hall ends a fight. Re-fight any time.
+
+### 14.2 How it is built
+
+| piece | where |
+|---|---|
+| the hall's states (line, fight, fall, last line, blink, the prize), CoopCall 38, test command 51, stat 157 | `src/coop/trophy.c`, `trophy.h`; RAM `.combo.th` (0xC, comboram's last bytes) |
+| the statues' fighters: the story playables' kits (never tournament opponents before), the spawn | `src/coop/tny_moves.c` `tny_kits[TF_GOHAN..TF_P_A16]`, `tny_moves_statue_spawn` |
+| ratings (the opponents' curve): Gohan 360, Piccolo 370, Vegeta 380, Trunks 370, Goku 400, Krillin 360, Hercule 330, 16 390 | `trophy.c` `statues[]` |
+| scripts: the barrier's line, the cave's on-load and the trophy, the hall's on-load, the eight statue triggers, the prize | `data/story/trophy.lscript` |
+| maps | `data/maps/krillin_cliff.json` (its pad: the 1/5 sheet joined to the barrier's, `"priority": 56`), `krillin_cave.json`, `trophy_hall.json`; the island's pad `data/story/krillin_route.json` (`tools/wmlandmark.py` `flypad`: 1/5's frame from the stock ROM; `"like": 5` for the ground priority); the door's question `data/story/wait_chamber.lscript` `lk_tc_door` |
+| art: the Krillin, Hercule and Android 16 statues (stone from their stock sprites 76, 72, 8), the hall's carpet and pedestals | `tools/statueart.py` (preview: `python -I tools/statueart.py roms/log2.gba out.png`) |
+
+The barrier is the `barrier` block of `mapbuild.py` (character 6, level 50, flag 384) on the kept 8/28 decoration and gate (gate
+colour 39, the orange of Goku's and Krillin's gi), plus a new `"message"` key that replaces the kept "Only Vegeta" trigger's text.
+
+**Not in the open area: the engine's 32 trigger boxes.** The hall's door was first a dome on the chamber's open area (6/3's
+dome stamped, an exit). The full regression failed `chamber_room` and `chamber_popo` (the training's end scene never ran, the
+portal stayed shut) and passed again with the open area as it was. The open area's doors, portal and its drops' touch boxes
+fill the list at 0x03001FE0 (`docs/engine.md` "Trigger boxes": `[1..0x20]` the boxes, `[0x21..0x23]` the scan's counters right
+after); one more overflows into the counters. **Do not add a door, pad or trigger to `chamber_open.json`.** A second lesson:
+`FadeFromWhite` after the warp into the hall crashed 12 frames in (a virtual call into freed memory); the hall's branch warps
+without it. And the question's two warps are split by `stop` entries, as `ch_open_scenes` 34-35: an `END` with nothing pushed
+goes on to the next entry (a second warp).
+
+**A map builder fix on the way:** an enemy record copied with `"like"` took the stock record's first behaviour pointer as an
+array and copied 4 x count bytes of that behaviour object. A stock record with two behaviours (8/28's) crashed the cave on load
+(the second pointer read garbage); with one behaviour (the arctic route's wolves, lions and birds, Broly's arena) the function
+was kept and its argument lost. `like` now copies the inline pointers as they are; the arctic route and the arena get their
+stock behaviour arguments back.
+
+### 14.3 Tests
+
+`tools/headless/trophy.txt` (`st_expect.py`, in the parallel regression list): Krillin at level 50 off the island, the barrier
+(384), the cave, the statue (383), the hall with every statue (0xff), Krillin's statue's fight, its end and the first win's
+capsule (387); the Time Chamber door's question both ways (A into the open area and staying there, B into the hall); nine checks. Every test that enters the chamber by the Lookout's door (`chamber_*.txt`, `gohan_ssj1.txt`, `chamber_gen.py`, `popo_gen.py`, `dropins_test.py`) now presses A a second time for the question (`frames 90`, `key 1 6` before `waitmap 15 18 600`). Test command 51: op 0 the hall's state | statue | the fighter's HP, 1 his HP, 2 the statues standing,
+3 a slot to a level (one Party_AddExp), 4 player 1 plays a slot. Test command 13 (wave clear) on 15/32 crashed the runner while the cave's records were broken (before the fix above); the
+test no longer uses it there.
+
+### 14.4 Not verified, open
+
+- Played only headless and in the video drop-ins; two players not tried (the hall spawns one fighter whatever the count).
+- Hercule's and Android 16's trophies have no quest; the statues' ratings are guesses, untuned.
+- The fights' moves are first numbers (`tny_kits` rows), not tuned in play.

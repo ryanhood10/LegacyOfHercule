@@ -101,7 +101,19 @@ def papaya(sheet):
     return bytes(out)
 
 
-ART = {"papaya": papaya}
+def flypad(sheet):
+    """The game's own fly pad (Ryan 2026-12-05: the round pad with Capsule Corp's emblem Future Trunks takes off from in the
+    prologue, zone 1 area 5's decoration 0, frame 0 of its sheet) for a field map's decoration (32 x 32: the frame's first
+    1024 bytes); read from the stock ROM, so nothing of the ROM is in the repo. data/story/krillin_route.json."""
+    import os
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import maplib as L
+    rom = L.Rom(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "roms", "log2.gba"), "rb").read())
+    pad = rom.resource(L.find_entry(rom, 1, 5).variation(1).sheet)[:1024]
+    return bytes(pad) + bytes(FRAME - len(pad))
+
+
+ART = {"papaya": papaya, "flypad": flypad}
 
 
 def palette(rom):

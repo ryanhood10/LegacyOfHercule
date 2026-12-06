@@ -55,6 +55,8 @@ keys 0x40
 frames 20
 keys 0
 key 1 6
+frames 90
+key 1 6
 waitmap 15 18 600
 frames 260
 deref P1 0x03001FA8
@@ -556,6 +558,8 @@ frames 150
 keys 0x40
 frames 20
 keys 0
+key 1 6
+frames 90
 key 1 6
 waitmap 15 18 600
 frames 260
@@ -1071,6 +1075,8 @@ frames 150
 keys 0x40
 frames 20
 keys 0
+key 1 6
+frames 90
 key 1 6
 waitmap 15 18 600
 frames 260
@@ -1624,6 +1630,8 @@ frames 150
 keys 0x40
 frames 20
 keys 0
+key 1 6
+frames 90
 key 1 6
 waitmap 15 18 600
 frames 260
@@ -2179,6 +2187,8 @@ keys 0x40
 frames 20
 keys 0
 key 1 6
+frames 90
+key 1 6
 waitmap 15 18 600
 frames 260
 deref P1 0x03001FA8
@@ -2604,6 +2614,8 @@ frames 150
 keys 0x40
 frames 20
 keys 0
+key 1 6
+frames 90
 key 1 6
 waitmap 15 18 600
 frames 260
@@ -3036,6 +3048,8 @@ keys 0x40
 frames 20
 keys 0
 key 1 6
+frames 90
+key 1 6
 waitmap 15 18 600
 frames 260
 deref P1 0x03001FA8
@@ -3452,6 +3466,8 @@ frames 150
 keys 0x40
 frames 20
 keys 0
+key 1 6
+frames 90
 key 1 6
 waitmap 15 18 600
 frames 260
@@ -3892,6 +3908,8 @@ frames 150
 keys 0x40
 frames 20
 keys 0
+key 1 6
+frames 90
 key 1 6
 waitmap 15 18 600
 frames 260
@@ -4482,6 +4500,8 @@ frames 150
 keys 0x40
 frames 20
 keys 0
+key 1 6
+frames 90
 key 1 6
 waitmap 15 18 600
 frames 260
@@ -5129,6 +5149,8 @@ frames 150
 keys 0x40
 frames 20
 keys 0
+key 1 6
+frames 90
 key 1 6
 waitmap 15 18 600
 frames 260

@@ -95,7 +95,8 @@ NEW_STRINGS = {   # slot -> block -> text (ours, not ROM data)
 # place names after the per-slot blocks (index UI_STOCK + len(UI_BLOCKS) * SLOTS + n = UI_PLACES + n in
 # src/coop/krillin.h): map name ids for the new maps, used as a MapEntry name, a world-map banner payload and
 # the save menu's location (docs/maps.md 9c)
-PLACE_NAMES = ["The Arctic", "Papaya Island", "World Tournament", "Hidden Arena"]   # 356, 357 / 358 / 359 (grounds)
+PLACE_NAMES = ["The Arctic", "Papaya Island", "World Tournament", "Hidden Arena",   # 356, 357 / 358 / 359 (grounds)
+               "Krillin's Cave", "Trophy Hall"]                                # 360, 361 (docs/time-chamber.md 14)
 PLACES_AT = 356                     # UI_PLACES; data/maps/arctic*.json and data/story/arctic_route.json use 356
 
 
