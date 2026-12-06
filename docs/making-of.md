@@ -334,7 +334,7 @@ cutscene toolkit and the re-staged scenes, the three portraits.
   `dropins_showcase.py --review` (F1-F7) on 2026-12-06: "theyre good". All kept as built (the Solar Flare, the Final Flash, Vegeta's
   knee, the scream before the white, Goku's spirit; "FINAL FLASH!" stays; Gohan as now).
 - The dialogue trim on the remaining cutscenes ("Not yet").
-- Android 13's white hair blends into the icy background of his new portrait.
+- ~~Android 13's white hair blends into the icy background of his new portrait~~: left as it is (Ryan, 2026-12-06).
 
 ### 2.5 Not built
 
