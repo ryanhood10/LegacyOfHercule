@@ -3,6 +3,8 @@ usage: python -I tools/headless/dropins_showcase.py PLAY_ROM DEBUG_ROM MENU_SS O
   --video    the feature videos' set (VIDEO below): F1 Super Saiyan Hercule against Cell Jr. in the tournament ring, F2 the Super 13
              summit as Android 16, F3 the
              tournament's waiting room with the whole roster unlocked; only its keys are written
+  --coop     the two-player set (COOP below): the twin rule's fights and the tournament, saved in two-player mode
+  --unlock   Super Saiyan Hercule's unlock (UNLOCK below): F1 the Shenron wish scene below Dende, F2 after it (B transforms)
   --story    the second set: F1-F7 the other showcases (STORY below); F8 and F9 the same
   --review   the cutscene pass's open review items on F1-F7 (REVIEW below)
   PLAY_ROM   the play ROM (`make`); DEBUG_ROM the same source with DEBUG_MENU=1, MENU_SS its debug-menu state
@@ -157,8 +159,8 @@ STORY = dict(STATES,
 )
 # --video (Ryan, 2026-11-25: one-player feature videos). F1: Hercule alone, a Champion 1 v 1 whose first opponent is Cell Jr. (TF 22;
 # test commands 24, 21, 25 as tny_engine.txt), saved as the ring loads: the announcer, then the fight. Super Hercule (ability 18) is in
-# his third slot and selected, with every move's bit (flags 0x78): the game itself keeps it locked (ssj.c SSJ_HERCULE_UNLOCK 0), and a
-# savestate is not a save, so hercule_lock does not take it back. B transforms; a hit interrupts it (the stock rule, Ryan: "Keep it
+# his third slot and selected, with every move's bit (flags 0x78): before the game gave it to him, and a
+# savestate is not a save, so hercule_lock does not take it back. (Earned in the game since 2026-12-07: --unlock.) B transforms; a hit interrupts it (the stock rule, Ryan: "Keep it
 # interruptible"): after a punch combo's knock-back Cell Jr. leaves about 2.7 s free one time in two (measured, six combos).
 # No "How many players?" on load (NOASK): it would come up in the fight.
 VIDEO = dict(
@@ -225,17 +227,16 @@ COOP = dict(
 if coop:
     STATES = COOP
     NOASK = set(COOP)
-# --unlock (Ryan, 2026-12-06: "we can turn the unlock on and record it"): Super Saiyan Hercule is earned when Super 13 falls
-# (ssj.c hercule_awaken, arctic_summit.lscript). Hercule alone at the summit, the post-game party (--story's F9).
-# F1 walk up: the scene, the fight, the ending and "Hercule has learned Super Saiyan!"; F2 the scene pressed through and the
-# fight won as it loads: the explosion, the cheer, the notice; F3 after it, standing on the summit with it selected (B).
-SUMMIT = begin(HERCULE, 261, "+195 +191 +480 +381") + SS2 + warp(15, 8, 336, 464)
-SUMMIT_WON = SUMMIT + UP + f"waitnz {SCENE} 900\nstepz {SCENE} 400\nframes 60\npoke32 {CMD} 7\n"
+# --unlock (Ryan, 2026-12-06: "we can turn the unlock on and record it"; 2026-12-07: "hercule was supposed to unlock super sayain
+# after the shenron wish scene"): Super Saiyan Hercule is earned at the end of the wish scene after Cell (ssj.c hercule_awaken,
+# gen_postgame.py). Hercule alone on the Lookout below Dende, the post-game party, as postgame.txt starts.
+# F1 below Dende: up and A, the whole wish scene, Hercule's grumble, "Hercule has learned Super Saiyan!"; F2 after it, back on the
+# Lookout with it selected (B transforms).
+WISH = begin(HERCULE, 261, "+195 +191") + SS2 + warp(9, 1, 760, 448, 200)
+TALK = "key 0x40 12\nframes 30\nkey 1 6\n"
 UNLOCK = dict(
-    f1=(SUMMIT, UP),
-    f2=(SUMMIT_WON, ""),
-    f3=(SUMMIT_WON + f"frames 30\nwaitnz {SCENE} 900\nstepz {SCENE} 400\nframes 120\nstepz {SCENE} 100\nframes 120\n"
-        + "poke8 0x0203F0A1 2\n", ""),
+    f1=(WISH, TALK),
+    f2=(WISH + TALK + f"waitnz {SCENE} 900\n" + SCENE_DONE + f"stepz {SCENE} 150\nframes 120\n" + "poke8 0x0203F0A1 2\n", ""),
 )
 unlock = "--unlock" in sys.argv
 if unlock:

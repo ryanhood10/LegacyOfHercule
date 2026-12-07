@@ -257,6 +257,7 @@ punctuation only); owner in brackets.
   `corn_maze_single`). The King (sprite 127), the other triceratops maps (zone 6 area 3, zone 8 areas 15 / 19 / 21)
   and one-player play are unchanged. Test: `tools/headless/corn_maze.txt` (self-checking, in `regfull.sh`). Full regression on that build clean (60 blocks).
 
+- **Unlocked again (2026-12-06, moved 2026-12-07):** earned at the end of the post-game's Shenron wish scene (`docs/hercule.md` 3b "How he gets it").
 - **Ryan, 2026-11-02 (two players): Super Saiyan Hercule locked off.** "Hercule's Super Saiyan mode should NOT be an
   option yet in the game (don't even bother looking to when to unlock it, it's MUCH later in development). Fix this
   so player 2 can actually use Hercule's ki moves again." `ssj.c` `SSJ_HERCULE_UNLOCK` 0: CoopCall 4 (`hercule_awaken`)

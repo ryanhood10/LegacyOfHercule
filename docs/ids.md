@@ -280,7 +280,7 @@ entries moves); `partyram` holds 0x9B0 of 0xB00 bytes at 9 slots, and a 16-slot 
 | 1 | DuelStart (slot, flags, end_seq) | duels |
 | 2 | DuelClear () | duels |
 | 3 | DuelWinner () -> 1 / 2 | duels |
-| 4 | HerculeAwaken () | Buu phase |
+| 4 | HerculeAwaken () | the post-game's Shenron wish scene (`postgame.lscript`; flag 480 at the load) |
 | 5 | P2Present () -> 0 / 1 | story |
 | 6 | P2Bind (slot) | story |
 | 7 | PadSwap () | duels |

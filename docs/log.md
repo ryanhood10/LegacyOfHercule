@@ -9,7 +9,7 @@ Newest first. One entry per landed piece or decision; details live in the linked
   `postgame.lscript`; its later entries renumber by two), and `hercule_lock` grants it at the load from flag 480 (the wishes)
   instead of 382. The summit's ending is back to what it was before 2026-12-06. Ryan saw the screen stick after the Super 13
   win; not reproduced headless (a lethal hit and the test win both end with control back, as Hercule too, on both ROMs), and
-  the summit code that changed that day is gone again. `postgame.txt` checks the unlock (flags 0x6B, abilities 14 15 18 25).
+  the summit code that changed that day is gone again. `postgame.txt` checks the unlock (flags 0x6B, abilities 14 15 18 25). The filming keys (`dropins_showcase.py --unlock`) are re-keyed to the wish scene (F1 the scene, F2 after it), filmed headless: the notice shows, no bad vtables; not installed in `build/play` (Ryan not playing). Docs: `scripts.md` and `ids.md` CoopCall 4, `hercule.md`, `perfect-pass.md`, `INDEX.md`, `making-of.md`.
 
 ## 2026-12-06
 

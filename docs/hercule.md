@@ -99,7 +99,7 @@ Hercule (158) fires the Gun in his own drawing of it. `docs/sprites.md` "Hercule
 **Numbers:** 70 HP (Krillin's; 50 before: 19 and 13 put him down in about 4 s, and he is player 2's only choice there); start str 2.0 / pow 4.0 / end 1.5; growth str 200..340, pow 240..380, end 360..520 per level (Gohan 318..518 / 302..502 / 256..456; end was 240..400 for a day: at level 17 the androids put him down in 6 hits, and Ryan's note was his punches; `hercule_lock` raises a save's at the load). Pow was 0.5: the combat byte is `pow >> 8`, and a shot from a byte of 0 did no damage.
 
 (Before 2026-11-02 the list was 14, 15, 16, 17 and the flags the stock row's 0x40: L could never leave the Taunt.) Super Hercule (18)
-is kept out of it by Ryan's no-reveal rule (2026-10-18): the late-story script calls
+is kept out of it by Ryan's no-reveal rule (2026-10-18): the post-game's wish scene calls (section 3b "How he gets it")
 `hercule_awaken()` (src/coop/ssj.c), which puts 18 into the third slot in place of the Megaton
 Punch. (It was 14, 15, 18, 17 until then.) Verified as player 2 from `log2-run.ss1`: row 21 ->
 22, EP 100 -> 50, the entity's sprite record moved to the cloned sprite (`build/hc10_ssj.png`). (Superseded by
@@ -145,7 +145,7 @@ runs them, as player 1 or player 2:
   edge (cooling: dark browns). Ryan has not picked a design: to swap, edit `ICON_READY` / `ICON_COOLING` in
   `tools/ssjhercule.py` (palette index -> palette index of the shared OBJ palette) or give ability 18 another pair in
   `data/hercule.json` (`"icons": 12` is the stock Transformation icon, 17's too; two `"sym:"` names for new art).
-- **When he gets it** is unchanged: `hercule_awaken` (CoopCall 4) late in the story.
+- **When he gets it:** `hercule_awaken` (CoopCall 4) at the end of the post-game's Shenron wish scene ("How he gets it" above).
 
 - **In a scene** (2026-11-06, `nb-ssjfix`): `ssj_turn_back` (a Cine strike's flag 8) turns any transformed player back the same way, his
   too; nothing in his rules changed.

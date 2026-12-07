@@ -167,8 +167,9 @@ Still to do:
 3. *Optional:* a retake of F4 (17 + 18) if the road's fight is wanted; the clip has only the talk.
 4. *Optional:* Krillin picked at character select in one player (the tournament with the whole roster).
 5. **Super Saiyan Hercule's unlock is on (2026-12-07):** earned at the end of the Shenron wish scene after Cell ("Hercule
-   has learned Super Saiyan!"). *Capture:* not yet re-keyed for the wish scene (the F1-F3 in `build/play` are the old summit
-   version and an older ROM).
+   has learned Super Saiyan!"). *Capture:* `dropins_showcase.py --unlock` makes F1 (below Dende: up and A, the whole
+   scene to the notice) and F2 (after it: B transforms); not yet installed in `build/play`, where F1-F3 are still the old
+   summit version on an older ROM.
 6. *Capture:* the West City meeting (Hercule's offer to Piccolo) and Hercule's pose freezing the screen in two players.
 7. Shorts from the session are handed to the Shorts session (7 planned: Cell splits, Hercule negotiates, the Gotenks
    challenger, the revive, the dinosaur, Broly in co-op, the Legend Rumble challenger).
