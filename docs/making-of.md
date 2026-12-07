@@ -155,7 +155,7 @@ Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 comm
   for the channel. Follow.
 - **Show:** two players walking off (the end of `coop11`); the Eldrin end card.
 
-### Capture status (2026-12-06)
+### Capture status (2026-12-07)
 Done: Ghidra (`LF\Ghidra-Screenrecording.mp4`), character select with the roster (`LF\run01.mp4`), the regression and
 its time-lapse, the cutscene before / after, a Claude session (`LF\WorkingWithClaude-KrillinCave.mp4`), the stills
 (`F:\DBZYoutube\FirstRun\making-of\stills`: 7 cards and the power-up GIF; map renders in `..\raw\maps`), the
@@ -166,10 +166,9 @@ Still to do:
 2. *Optional:* a face cam for the cold open and the outro.
 3. *Optional:* a retake of F4 (17 + 18) if the road's fight is wanted; the clip has only the talk.
 4. *Optional:* Krillin picked at character select in one player (the tournament with the whole roster).
-5. **Super Saiyan Hercule's unlock is on (2026-12-07):** earned at the end of the Shenron wish scene after Cell ("Hercule
-   has learned Super Saiyan!"). *Capture:* `dropins_showcase.py --unlock` makes F1 (below Dende: up and A, the whole
-   scene to the notice) and F2 (after it: B transforms); not yet installed in `build/play`, where F1-F3 are still the old
-   summit version on an older ROM.
+5. **Super Saiyan Hercule's unlock: filmed (2026-12-07).** Earned at the end of the Shenron wish scene after Cell. Clips:
+   `LF\ssj-hercule-wish.mp4` (the whole wish scene to "Hercule has learned Super Saiyan!") and `LF\ssj-hercule-transform.mp4`
+   (B: he turns gold). Keys: `dropins_showcase.py --unlock`.
 6. *Capture:* the West City meeting (Hercule's offer to Piccolo) and Hercule's pose freezing the screen in two players.
 7. Shorts from the session are handed to the Shorts session (7 planned: Cell splits, Hercule negotiates, the Gotenks
    challenger, the revive, the dinosaur, Broly in co-op, the Legend Rumble challenger).
