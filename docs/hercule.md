@@ -115,6 +115,10 @@ Icons: 18 has its own pair since 2026-11-01 (section 3b); the others still borro
 
 ## 3b. Super Saiyan Hercule: the stock Super Saiyans' rules (2026-11-01, `src/coop/ssj.c`)
 
+**How he gets it (2026-12-06):** in the post-game, when Super 13 falls (flag 382): `arctic_summit.lscript` calls CoopCall 4
+(`hercule_awaken`: ability 18 in his third slot, learned bit 0x20) and says "Hercule has learned Super Saiyan!"; a save that
+already has the flag gets it at the load (`hercule_lock`). Locked off from 2026-11-02 until then.
+
 Ryan: "same super saiyan rules". The stock rules are in `docs/engine.md` "Super Saiyan transformation"; Hercule now
 runs them, as player 1 or player 2:
 

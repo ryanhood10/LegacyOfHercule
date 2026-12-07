@@ -225,6 +225,21 @@ COOP = dict(
 if coop:
     STATES = COOP
     NOASK = set(COOP)
+# --unlock (Ryan, 2026-12-06: "we can turn the unlock on and record it"): Super Saiyan Hercule is earned when Super 13 falls
+# (ssj.c hercule_awaken, arctic_summit.lscript). Hercule alone at the summit, the post-game party (--story's F9).
+# F1 walk up: the scene, the fight, the ending and "Hercule has learned Super Saiyan!"; F2 the scene pressed through and the
+# fight won as it loads: the explosion, the cheer, the notice; F3 after it, standing on the summit with it selected (B).
+SUMMIT = begin(HERCULE, 261, "+195 +191 +480 +381") + SS2 + warp(15, 8, 336, 464)
+SUMMIT_WON = SUMMIT + UP + f"waitnz {SCENE} 900\nstepz {SCENE} 400\nframes 60\npoke32 {CMD} 7\n"
+UNLOCK = dict(
+    f1=(SUMMIT, UP),
+    f2=(SUMMIT_WON, ""),
+    f3=(SUMMIT_WON + f"frames 30\nwaitnz {SCENE} 900\nstepz {SCENE} 400\nframes 120\nstepz {SCENE} 100\nframes 120\n"
+        + "poke8 0x0203F0A1 2\n", ""),
+)
+unlock = "--unlock" in sys.argv
+if unlock:
+    STATES = UNLOCK
 keys =[k for k in STATES if only is None or k in only]
 
 shutil.copy(menu, os.path.join(work, "menu.ss"))

@@ -296,16 +296,17 @@ void ssj_use(CharacterEntry *c, Entity *e) {
 // Megaton Punch (16).
 #define HERCULE_SLOT_INDEX 5
 #define SSJ_ABILITY 18
-// Locked off (Ryan, 2026-11-02, two players: "Hercule's Super Saiyan mode should NOT be an option yet in the game;
-// it's MUCH later in development. Fix this so player 2 can actually use Hercule's ki moves again"): CoopCall 4 does
-// nothing until SSJ_HERCULE_UNLOCK is 1, and a save that already holds the ability gets Megaton Punch back at the
-// load (party_save.c hercule_lock). The transformation itself (ssj_hercule.txt pokes ability 18 in) stays built.
-#define SSJ_HERCULE_UNLOCK 0
+// Locked off 2026-11-02 (Ryan: "MUCH later in development"), turned on 2026-12-06 (Ryan: "we can turn the unlock on"): Super
+// Saiyan Hercule is his in the post-game, once Super 13 falls (flag 382; Cell is beaten by then). arctic_summit.lscript calls
+// CoopCall 4 right after setting the flag, and hercule_lock grants it at the load to a save that already has the flag. The
+// ability takes his third slot (the Megaton Punch's, unreachable before) and its learned bit, 8 << 2 (Ability_Cycle stops only
+// on learned moves); that bit is also the charged A attack.
+#define S13_BEATEN_FLAG 382
+#define HERCULE_CHARGE_BIT 0x20u
 void hercule_awaken(void) {
-#if SSJ_HERCULE_UNLOCK
     CharacterEntry *c = &g_Party->chars[HERCULE_SLOT_INDEX];
     c->ability_list[2] = SSJ_ABILITY;
-#endif
+    c->flags |= HERCULE_CHARGE_BIT;
 }
 // A save from the days the ability was granted: Megaton Punch back in slot 2, and his base row if he was transformed.
 // A save from before his kit was settled (Ryan, 2026-11-02: the Flash and the Gun, the Ki Blast after the three years, nothing
@@ -314,7 +315,6 @@ void hercule_awaken(void) {
 // flags say whether that has run (a new game's are 0x48).
 #define HERCULE_FLASH_BIT 0x08u
 #define HERCULE_KI_BIT 0x10u
-#define HERCULE_CHARGE_BIT 0x20u
 #define THREE_YEARS_FLAG 68       // set by the stock skip, as the two of them learn their moves
 #define HERCULE_STR(l) (0x200 + ((l) - 1) * 270)   // data/hercule.json: start + the growth's middle per level
 #define HERCULE_POW(l) (0x400 + ((l) - 1) * 310)
@@ -322,23 +322,30 @@ void hercule_awaken(void) {
 int flag_test_hook(PartyState *p, u32 id);   // party.c
 void hercule_lock(PartyState *p) {
     CharacterEntry *c = &p->chars[HERCULE_SLOT_INDEX];
-#if !SSJ_HERCULE_UNLOCK
-    if (c->ability_list[2] == SSJ_ABILITY) c->ability_list[2] = 16;
+    int ssj = flag_test_hook(p, S13_BEATEN_FLAG);
+    // not earned yet (a save from a test that poked it in): Megaton Punch back; a load is never transformed
+    if (!ssj && c->ability_list[2] == SSJ_ABILITY) c->ability_list[2] = 16;
     if (c->display_row == 0x16) c->display_row = 0x15;
-#endif
     // His endurance came back up (Ryan, 2026-11-02: his punches were the problem, and with 320 a level the androids took 6 hits to
     // put him down): a save that had it cut is raised at the load
     int lv = Character_GetLevel(c);
     if (c->end < HERCULE_END(lv)) c->end = (u16)HERCULE_END(lv);
-    if ((c->flags & (HERCULE_FLASH_BIT | HERCULE_CHARGE_BIT)) == HERCULE_FLASH_BIT) return;
-    c->flags = (c->flags | HERCULE_FLASH_BIT) & ~(HERCULE_CHARGE_BIT | HERCULE_KI_BIT);
-    if (flag_test_hook(p, THREE_YEARS_FLAG)) c->flags |= HERCULE_KI_BIT;
-    if (c->ability_list[3] == 17) c->ability_list[3] = HERCULE_GUN_ABILITY;
-    c->ability_index = 0;
-    int level = Character_GetLevel(c);
-    if (c->str > HERCULE_STR(level)) c->str = (u16)HERCULE_STR(level);
-    if (c->end > HERCULE_END(level)) c->end = (u16)HERCULE_END(level);
-    c->pow = (u16)HERCULE_POW(level);
-    c->max_hp = (u16)(c->max_hp * 7 / 5);          // a new game's 70 HP against the old 50
-    c->hp = (u16)(c->hp * 7 / 5);
+    // a kit from before 2026-11-02 is settled once (an earned Super Saiyan's slot and bit mean it was settled long ago)
+    if (c->ability_list[2] != SSJ_ABILITY && (c->flags & (HERCULE_FLASH_BIT | HERCULE_CHARGE_BIT)) != HERCULE_FLASH_BIT) {
+        c->flags = (c->flags | HERCULE_FLASH_BIT) & ~(HERCULE_CHARGE_BIT | HERCULE_KI_BIT);
+        if (flag_test_hook(p, THREE_YEARS_FLAG)) c->flags |= HERCULE_KI_BIT;
+        if (c->ability_list[3] == 17) c->ability_list[3] = HERCULE_GUN_ABILITY;
+        c->ability_index = 0;
+        int level = Character_GetLevel(c);
+        if (c->str > HERCULE_STR(level)) c->str = (u16)HERCULE_STR(level);
+        if (c->end > HERCULE_END(level)) c->end = (u16)HERCULE_END(level);
+        c->pow = (u16)HERCULE_POW(level);
+        c->max_hp = (u16)(c->max_hp * 7 / 5);          // a new game's 70 HP against the old 50
+        c->hp = (u16)(c->hp * 7 / 5);
+    }
+    // earned (Super 13 beaten): the third slot and its learned bit
+    if (ssj) {
+        c->ability_list[2] = SSJ_ABILITY;
+        c->flags |= HERCULE_CHARGE_BIT;
+    }
 }

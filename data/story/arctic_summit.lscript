@@ -505,6 +505,10 @@ sequence summit_13_end
         PlayMusic 5                      ; the summit's own music again
         PlayAudio 62
   text 0 "@^Journal Updated!"
+  script                                 ; Super Saiyan Hercule, his from here on (Ryan, 2026-12-06; ssj.c hercule_awaken)
+        CoopCall 4, 0, 0, 0
+        PlayAudio 62
+  text 0 "@^Hercule has learned Super Saiyan!\x0b(L picks it, B transforms.)"
   script                                 ; and that is it: the players stay here, the summit's sign (world map) is open again
         DespawnEntity 180
 end

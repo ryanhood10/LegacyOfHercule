@@ -2,6 +2,21 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-06
+
+- **Super Saiyan Hercule unlocked in the post-game (Ryan: "we can turn the unlock on and record it").** When Super 13 falls
+  (flag 382, the post-game's last fight, so Cell is beaten too), `arctic_summit.lscript` calls CoopCall 4 after "Journal
+  Updated!" and shows "Hercule has learned Super Saiyan!" / "(L picks it, B transforms.)". `ssj.c`: `SSJ_HERCULE_UNLOCK` is
+  gone; `hercule_awaken` puts ability 18 in his third slot with its learned bit (0x20, also the charged A attack);
+  `hercule_lock` grants it at the load to a save that has flag 382 and still takes it from a save without it. Test:
+  `arctic_summit.txt` now ends on the notice and peeks his abilities (14, 15, 18, 25; flags 0x6B). Full regression clean.
+  Filming keys: `dropins_showcase.py --unlock` (F1 the summit as Hercule, F2 the fight won as it loads, F3 after it, B to
+  transform).
+- **Two-player keys for the making-of video** (`dropins_showcase.py --coop`, F1-F8): made with player 2 present so the twins
+  are in the states, saved in two-player mode. Ryan and a friend filmed them; the clips are in
+  `F:\DBZYoutube\LongFormVideo\coop` and listed in `docs/making-of.md` Part 0, which now carries his story notes (the West
+  City offer, the pose that freezes the screen, why Android 13 joined the story).
+
 ## 2026-12-05
 
 - **Krillin's trophy and the Time Chamber's trophy hall (Ryan, built on camera for the making-of video).** A fly pad (the
