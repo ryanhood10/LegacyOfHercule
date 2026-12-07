@@ -162,15 +162,15 @@ its time-lapse, the cutscene before / after, a Claude session (`LF\WorkingWithCl
 two-player session (`LF\coop\`, table above), Time Chamber and Popo (raw runs 10 and 11).
 
 Still to do:
-1. **The voiceover**, recorded last, read from the "Say" lines above.
+1. **The voiceover**, recorded last: the read-aloud draft is `docs/voiceover.md` (2026-12-07), every segment above in Ryan's voice with its picture cues.
 2. *Optional:* a face cam for the cold open and the outro.
 3. *Optional:* a retake of F4 (17 + 18) if the road's fight is wanted; the clip has only the talk.
 4. *Optional:* Krillin picked at character select in one player (the tournament with the whole roster). **Filmed 2026-12-07:** `LF\krillin-select.mp4` (`dropins_showcase.py --extra` F4).
 5. **Super Saiyan Hercule's unlock: filmed (2026-12-07).** Earned at the end of the Shenron wish scene after Cell. Clips:
    `LF\ssj-hercule-wish.mp4` (the whole wish scene to "Hercule has learned Super Saiyan!") and `LF\ssj-hercule-transform.mp4`
    (B: he turns gold). Keys: `dropins_showcase.py --unlock`.
-6. *Capture:* the West City meeting (Hercule's offer to Piccolo: filmed 2026-12-07, `LF\west-city-mansion-deal.mp4`, `--extra` F3) and Hercule's pose
-   freezing the screen in two players.
+6. *Capture:* the West City meeting (Hercule's offer to Piccolo: filmed 2026-12-07, `LF\west-city-mansion-deal.mp4`, `--extra` F3) ; Hercule's pose freezing the screen in two players
+   is already in the two-player footage (Ryan, 2026-12-07). **Footage is complete.**
 7. Shorts from the session are handed to the Shorts session (7 planned: Cell splits, Hercule negotiates, the Gotenks
    challenger, the revive, the dinosaur, Broly in co-op, the Legend Rumble challenger).
 

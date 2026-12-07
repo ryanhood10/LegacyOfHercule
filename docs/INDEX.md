@@ -11,6 +11,7 @@ taken (flags, stats, sprites, rows, portraits, abilities, CoopCall, test command
 |---|---|---|
 | `PLAYING.md` | the players' guide: build, connecting player 2, controls, difficulty, co-op rules, the story in short | before playing |
 | `CLAUDE.md` | rules, current phase, build and test commands, key addresses, where to start per task | every session |
+| `docs/voiceover.md` | the making-of video's read-aloud voiceover (draft for Ryan), segment by segment with picture cues | recording the voiceover |
 | `docs/making-of.md` | how the game was made, as an outline for Ryan's video (17 chapters in the order it happened, what to show for each) and the audit of 2026-11-24 (counts, what is finished, waiting, not built, where docs disagreed) | the video; a quick overall status |
 | `docs/ids.md` | registry: every flag, stat, sprite, row, portrait, ability, CoopCall, test command, zone-15 area and RAM region the mod uses, and what is free | before taking any new number |
 | `docs/review-2026-11-06-cutscenes.md` | the cutscene and art pass for Ryan: what changed per chapter, the five review items, the best Shorts, what is not built | the next session with him |

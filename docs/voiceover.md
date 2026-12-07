@@ -1,0 +1,242 @@
+# The Legacy of Hercule: the making-of voiceover (draft, 2026-12-07)
+
+The read-aloud script for the long video, in Ryan's voice, following `docs/making-of.md` Part 0 (segment times, the
+"Show" lists and the clip table are there). This is a draft for Ryan to change freely: it is his voice, so any line
+can be cut or reworded. Lines in quotes inside the text are the game's own dialogue.
+
+How to read it: one paragraph per take; pause at each `//` (a cut point for the edit). `[SHOW: ...]` is what the picture
+is doing under the line, not something to read. About 1,800 words, about 12 minutes of speech at an easy pace; the
+footage carries the rest of the ~19 minutes. `LF\` is `F:\DBZYoutube\LongFormVideo`, `EX\` is
+`F:\DBZYoutube\FirstRun\exports`.
+
+Numbers used (from `docs/making-of.md`, counted 2026-12-06): 52 days, about 700 commits, about 25,000 lines of C and
+25,000 of Python tools, 36 new maps, 105 automatic tests, 9 party slots where the game had 6.
+
+---
+
+## 0:00 Cold open
+
+[SHOW: `EX\hercule_super_saiyan_short_FINAL.mp4` the twelve-frame power-up]
+
+This is a Game Boy Advance game from 2003. Dragon Ball Z: The Legacy of Goku Two. One player. Hercule was never
+playable. //
+
+[SHOW: `EX\super13_unleashed_ANNOUNCEMENT_STYLE.mp4` the explosion, then `LF\coop\coop05-cell-split` 0:47]
+
+Seven weeks later, it looks like this. Two players. Cell splitting himself in two because there are two of you.
+Super Saiyan Hercule. // And I didn't write a single line of the code.
+
+[SHOW: hard cut to the title]
+
+## 0:45 What it is now
+
+[SHOW: the montage: `coop10` Champion banner 4:06, `coop09` bracket 1:27, `EX\hyperbolic_time_chamber_short_FINAL.mp4`,
+`EX\mr_popo_trial_short_FINAL.mp4`, `EX\legendary_super_saiyan_short_FINAL.mp4`, Krillin's trophy]
+
+So here's what's in it now. Two-player co-op, all the way through the story. Bosses double when there are two of you,
+and if your partner goes down, you can bring them back. // Hercule as a real hero, with a gun, ki attacks, and a Super
+Saiyan form. Krillin playable. New bosses the game never had: Android 16, Android 13, Super 13, Broly, Cooler. // A
+World Tournament on Papaya Island with dozens of fighters. The Hyperbolic Time Chamber as its own game mode, with Mr.
+Popo waiting at the end. And a post-game after Cell. //
+
+It took 52 days. About 700 commits. Around 25,000 lines of new game code, and as much again in tools just to build and
+test it. 36 new maps. // And one rule from day one: nothing from the original game is shared. This is a patch. You put
+it on your own copy.
+
+## 2:00 Act 1: getting inside a game with no source code
+
+[SHOW: `LF\Ghidra-Screenrecording.mp4`]
+
+The first problem: there is no source code. All you have is the cartridge, and the cartridge is machine code, millions
+of bytes of it. // So the first step is a decompiler. It's called Ghidra, and it turns that machine code back into
+something a person can read. Not with names, though. Every function is just a number. So we named them, one at a
+time. This one reads the buttons. This one is the player's dash. This one spawns an enemy. //
+
+[SHOW: the ROM-as-a-bar card from the stills]
+
+And here's the idea that made everything else possible. The cartridge has empty space at the end. So all the new code
+goes there, and the game's own tables get rewired to call it. // Every feature you'll see in this video is new code
+living in that empty space, with the original game calling into it.
+
+## 4:00 Act 2: player 2
+
+[SHOW: `F:\DBZYoutube\FirstRun\run01.mp4` "where it started", then `LF\coop\coop01-twin-field`]
+
+The game was built for one player, and it assumed that everywhere. Every one of those assumptions turned into a bug.
+// Enemies only chased player one. The camera followed one person. Experience went to one person. Player two couldn't
+pick anything up or walk through a door. //
+
+The very first crash was player two dashing. Every character has a list of functions, the things it knows how to do.
+That list had 48 entries, and we'd only copied some of them. So the moment player two dashed, the game jumped into
+nothing. //
+
+[SHOW: `coop01` pairs on screen from 0:02]
+
+Then there was a bigger problem: two players made the game too easy. So we made the twin rule. When two people play,
+most common enemies come in pairs, and each one is tougher. // Except the Eggbots. Doubled, they were just
+overwhelming and annoying, so they stay single. //
+
+[SHOW: `coop05-cell-split` 0:47-0:55, then `coop06-semi-perfect-split` 0:57-1:02]
+
+Bosses double too, and the story knows it. Fight Cell with two players and he says, "Two of you? Then two of me!" and
+splits himself in half. // Semi-Perfect Cell does it too: "Two Saiyans against me? Then I'll even the odds." //
+
+[SHOW: `coop02-gero-13` 0:08, the fight 0:18-1:13]
+
+But we didn't want every boss fight to be two copies of the same guy. That gets old fast. So some bosses come with a
+partner instead. // Dr. Gero needed one, so Android 13, a character from the movies who was never in this game, got
+written into the main story right beside him. // And having him there is what let him come back in the post-game, as
+Super 13. //
+
+[SHOW: `coop07-broly` "KAKAROOOOOT!" about 1:42]
+
+Broly comes with Paragus. Take Paragus down first, and Broly goes into a rage. //
+
+[SHOW: `coop11-revive` 1:30-1:45]
+
+And if your partner goes down, you can run over and revive them. //
+
+I played most of this with my brother, him on a controller over Parsec. Tests can catch a lot, but the things that
+only show up when two real people play, like picking up items, resting to heal, using the exits, came out of those
+sessions.
+
+## 7:00 Act 3: Hercule becomes a hero
+
+[SHOW: `LF\west-city-mansion-deal.mp4`]
+
+Now, why is it called The Legacy of Hercule? // It actually started as a co-op problem. In two-player, there always has
+to be a companion beside you, wherever the story goes. Player two needs somebody to play. //
+
+So we wrote a new first meeting in West City. Hercule sees Piccolo fly and wants to learn the trick, and offers him a
+place to live: "Tell you what: you can stay at my mansion while you train. Forty rooms, a pool, room service!" //
+Piccolo needs a roof for the next three years, so he takes the deal. And that's why Hercule follows Piccolo
+everywhere. //
+
+[SHOW: the pose freezing a screen of doubled enemies, from the two-player footage]
+
+Then we started playtesting, and found something nobody expected. Hercule was the most overpowered character in the
+game. // His move where he strikes a pose freezes every enemy on screen for a couple of seconds. And with a partner
+beating on frozen enemies, it wins fights. // That's when it became The Legacy of Hercule. //
+
+[SHOW: the gun, the first ki blast]
+
+So we kept writing him in. He got a gun. After the three-year time skip he has ki attacks, because he's been training
+with Piccolo the whole time. //
+
+[SHOW: `LF\ssj-hercule-wish.mp4`: Yamcha's wish, Hercule's stomach at the TV station, then the notice]
+
+And in the post-game, after Cell, Yamcha makes a wish to Shenron: "I wish we always had someone strong like Goku
+around." // Cut to Hercule at the TV station. His stomach growls. "Huh? Must've been something I ate!" // And then:
+"Hercule has learned Super Saiyan!" //
+
+[SHOW: `LF\ssj-hercule-transform.mp4`]
+
+The rule for the whole story was canon plus Hercule. The real story stays. Hercule is in it. //
+
+[SHOW: the four-frame power-up next to the twelve-frame one, the pose sheet, the portrait]
+
+Getting him to look right took three tries. The first Super Saiyan power-up was four frames, drawn by code: a recolour
+and some rings. Then twelve frames, his own poses over flames. Then his own portrait, from a still I picked, with the
+gold moustache and the blue eyes carried onto his sprite. // His Kamehameha pose was put together from his punch
+stance and Goku's beam arms.
+
+## 9:30 Act 4: new story and new bodies
+
+[SHOW: a `.lscript` file beside its scene]
+
+Scenes in this game are actually a tiny programming language. So we built a tool that turns them into text and back,
+which means the story can be edited like a script. // When I dictate a line, it goes in word for word. And scenes
+change depending on who you're playing, and on whether there's one player or two. //
+
+[SHOW: `LF\coop\coop03-dinosaur`]
+
+My favourite story edit: the worst part of the original game was carrying a dinosaur egg from a generator all the way
+down to another area. // Now, you fight the mother dinosaur, right there by the generator. //
+
+[SHOW: `LF\krillin-select.mp4`, then `LF\WorkingWithClaude-KrillinCave.mp4`]
+
+Krillin is playable now. His sprites, his moves and his portrait all had to be wired in, and once we knew how, we did
+the same for a whole roster of tournament fighters. // He even has his own quest: a level-50 barrier on Kame House
+island, a fly pad out to Krillin's Cave, strong enemies, and a trophy at the end. //
+
+[SHOW: the Buu's Fury sheet]
+
+Characters this game never had got borrowed from the sequel, Buu's Fury. We decoded its sprite format and translated
+it over. // That's also where one of my favourite bugs came from: the tournament's Majin Vegeta was wearing Vegito's
+body, and Vegito was wearing Gogeta's. Two fusions that look almost the same at 32 pixels tall.
+
+## 12:00 Act 5: the big additions
+
+[SHOW: `coop08-papaya-board` 0:31, `coop09` menus 0:37, select 0:52, bracket 1:27]
+
+The World Tournament on Papaya Island. Every menu, the bracket, the character select, the champion banners: all built
+from nothing. // One versus one, and for two players, two versus two and a Royal Rumble, two against two against
+two. Plus a 32-fighter Legend bracket. //
+
+[SHOW: `coop09` banner 3:27, challenger 3:42, level-up 4:42]
+
+Win a tournament and you go up a level, so it doubles as a way to grind. // And the first time you win each mode, a
+challenger appears, and you fight them to unlock them. //
+
+[SHOW: `coop10` round card 1:06, "New tournament fighter!" 2:31, banner 4:06; the board again]
+
+There's a board outside the building that tells you how to unlock every fighter. //
+
+[SHOW: `F:\DBZYoutube\FirstRun\run10.avi` (or `EX\hyperbolic_time_chamber_short_FINAL.mp4`), then `run11.mp4` (or `EX\mr_popo_trial_short_FINAL.mp4`)]
+
+The Hyperbolic Time Chamber is its own game mode now. A huge open area, six rooms to explore, a gate, and Mr. Popo
+as the hidden boss at the end. And every loop gets harder. // There's a trophy hall, too: statues of the playable
+characters, and each one is a fight.
+
+## 14:30 Act 6: testing a game without playing it
+
+[SHOW: `LF\run-tests-timelapse.mp4`, then a tiled screenshot sheet]
+
+You can't replay every scene after every change. So the emulator got turned into a robot. // A text file presses the
+buttons, checks the game's memory, and takes screenshots. 105 of those tests, six at a time, after every change. //
+
+They catch things like this: a beam got freed from memory while it was still being used, and the game jumped to an
+address that doesn't exist. // And because savestates break every time the game is rebuilt, the robot also makes my
+save points. Every F-key you load to film a scene was built that way, and played through by the robot before I ever
+touched it.
+
+## 16:00 Act 7: cutscenes that move
+
+[SHOW: `LF\cutscene-before.mp4`]
+
+Then the cutscenes. My rule: never stagnant, every lineup has bodies in it, it fits the story, and it's smooth but not
+overdone. //
+
+[SHOW: `LF\cutscene-after.mp4`]
+
+95 scenes got filmed and compared against how the anime staged them. Then we built a toolkit for fights in cutscenes,
+afterimage dashes, hit-stop, beam struggles, and re-staged about 50 of them.
+
+## 17:30 Act 8: what working with an AI was really like
+
+[SHOW: `LF\WorkingWithClaude-KrillinCave.mp4`]
+
+So what was it actually like, building this with an AI? // I made the decisions, one at a time, from the player's
+side. Claude wrote the code, and grounded its answers in facts dug out of the game itself. //
+
+[SHOW: scroll `CLAUDE.md`, `docs/ids.md`, `docs/log.md`]
+
+Rules got written down and kept. Never share the game's data. My dictated lines stay word for word. Never touch my
+emulator while I'm playing. // And the project is its own memory: an index, a registry of every number it uses, and a
+dated log of everything that changed. //
+
+It wasn't perfect. The portraits took three tries, because a smoothing filter kept erasing the eyes. The Vegito and
+Gogeta mix-up. The fly pad: it used the world map sign the first time, and I had to tell it, "the red X sign is NOT the
+game's fly pad." // It can be confidently wrong, which is exactly why every change gets tested. // And some things only
+I could do: play it, judge the art, pick the stills, and decide the story.
+
+## 19:30 Outro
+
+[SHOW: two players walking off, the end of `coop11`]
+
+It runs through the Cell saga and its post-game. // [Ryan: what is next for the game and the channel; the plan's draft
+says the Buu saga was planned and set aside to move on, so say it the way you want it said.] //
+
+If you want to see where it goes next, follow along.
+
+[SHOW: the Eldrin end card]
