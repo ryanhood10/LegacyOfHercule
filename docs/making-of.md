@@ -165,11 +165,13 @@ Still to do:
 1. **The voiceover**, recorded last, read from the "Say" lines above.
 2. *Optional:* a face cam for the cold open and the outro.
 3. *Optional:* a retake of F4 (17 + 18) if the road's fight is wanted; the clip has only the talk.
-4. *Optional:* Krillin picked at character select in one player (the tournament with the whole roster).
+4. *Optional:* Krillin picked at character select in one player (the tournament with the whole roster). *Capture:* `dropins_showcase.py --extra` F4 (the
+   waiting room above the director, the whole roster), installed 2026-12-07.
 5. **Super Saiyan Hercule's unlock: filmed (2026-12-07).** Earned at the end of the Shenron wish scene after Cell. Clips:
    `LF\ssj-hercule-wish.mp4` (the whole wish scene to "Hercule has learned Super Saiyan!") and `LF\ssj-hercule-transform.mp4`
    (B: he turns gold). Keys: `dropins_showcase.py --unlock`.
-6. *Capture:* the West City meeting (Hercule's offer to Piccolo) and Hercule's pose freezing the screen in two players.
+6. *Capture:* the West City meeting (Hercule's offer to Piccolo: `--extra` F3, installed 2026-12-07) and Hercule's pose
+   freezing the screen in two players.
 7. Shorts from the session are handed to the Shorts session (7 planned: Cell splits, Hercule negotiates, the Gotenks
    challenger, the revive, the dinosaur, Broly in co-op, the Legend Rumble challenger).
 

@@ -5,6 +5,7 @@ usage: python -I tools/headless/dropins_showcase.py PLAY_ROM DEBUG_ROM MENU_SS O
              tournament's waiting room with the whole roster unlocked; only its keys are written
   --coop     the two-player set (COOP below): the twin rule's fights and the tournament, saved in two-player mode
   --unlock   Super Saiyan Hercule's unlock (UNLOCK below): F1 the Shenron wish scene below Dende, F2 after it (B transforms)
+  --extra    the making-of's last shots (EXTRA below): F3 West City's mansion deal, F4 the waiting room with the whole roster
   --story    the second set: F1-F7 the other showcases (STORY below); F8 and F9 the same
   --review   the cutscene pass's open review items on F1-F7 (REVIEW below)
   PLAY_ROM   the play ROM (`make`); DEBUG_ROM the same source with DEBUG_MENU=1, MENU_SS its debug-menu state
@@ -241,6 +242,15 @@ UNLOCK = dict(
 unlock = "--unlock" in sys.argv
 if unlock:
     STATES = UNLOCK
+# --extra (Ryan, 2026-12-07: the making-of's last one-player shots), F3 and F4 beside --unlock's F1 and F2: F3 West City, Gohan
+# alone below the trigger (staging_ch2.txt "deal G"): walk up, Piccolo's talk, Hercule's mansion offer and the deal; F4 the
+# tournament's waiting room above the director with the whole roster (--video's F3): talk to him, pick a mode, Krillin at select
+EXTRA = dict(
+    f3=(begin(GOHAN, 7, "+34 +43") + warp(4, 3, 280, 984), "key 0x40 4\n"),
+    f4=VIDEO["f3"],
+)
+if "--extra" in sys.argv:
+    STATES = EXTRA
 keys =[k for k in STATES if only is None or k in only]
 
 shutil.copy(menu, os.path.join(work, "menu.ss"))
