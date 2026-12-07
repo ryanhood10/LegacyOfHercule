@@ -67,14 +67,29 @@ Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 comm
   stay single. Bosses double too, and the story says so: Cell splits himself in two against two players (`coop05`,
   `coop06`). Some bosses come as partners instead (Gero + 13 `coop02`, Broly + Paragus `coop07`, where Paragus falling
   first makes Broly rage).
+- **Why Android 13 is in the main story (Ryan, 2026-12-06):** with the twin rule, every boss fight would have been two
+  copies of the same enemy, and that gets dull. So Gero needed a partner of his own, and Android 13 (a movie character the
+  game never had) was written into the main story beside him. Having him there is also what let him come back in the
+  post-game as Super 13.
 - **Reviving:** a partner who goes down can be brought back (`coop11` 1:30).
 - **Say:** your brother plays over Parsec; the things tests could not catch came from those sessions (pickups, resting
   heals, exits).
 - **Show:** `coop01`, `coop05` / `coop06` splits, `coop02` (Hercule's photo line), `coop11`; one early run
   (`run01`-`run05`) for "where it started".
 
-### 7:00 Act 3: Hercule becomes a hero (2.5 min)
+### 7:00 Act 3: Hercule becomes a hero (3 min; how the title happened, in Ryan's words, 2026-12-06)
+- **It started as a co-op problem:** in two players there must always be a companion beside the player, wherever the
+  story goes. The answer was a new first meeting in West City: Hercule offers Piccolo a place to live with him if Piccolo
+  trains him. That is why Hercule follows Piccolo everywhere, and why player 2 always has someone to play.
+- **Then playtesting found something:** paired with Piccolo, Hercule turned out to be the most overpowered character.
+  His stock move, striking a pose, freezes every enemy on screen for a couple of seconds, and with a partner hitting
+  the frozen enemies it wins fights. That is why the mod is called *The Legacy of Hercule*.
+- **So he was written in more and more:** a gun; ki attacks after the three-year time skip, because he has been
+  training with Piccolo; and Super Saiyan Hercule, planned for the post-game after Cell and Super 13 fall (see the note
+  in Part 0's capture status: the form is built, the in-game unlock is still switched off).
 - **Say:** the rule was "canon plus Hercule": the real story stays, Hercule is in it.
+- **Show:** the West City meeting (capture: one-player F-key, or an early run), the pose freezing a screen of doubled
+  enemies with the partner hitting them (capture, or find it in `coop01` / `coop11`), the gun, the first ki blast.
 - **The art problem, in three steps:** (1) Super Saiyan Hercule's first power-up was four frames drawn by code: a
   recolour and rings. (2) Then twelve frames: his own poses over flames made in PixelLab from his sprite. (3) His own
   portrait from a still you picked, with the gold moustache and blue eyes carried onto the sprite.
@@ -151,7 +166,11 @@ Still to do:
 2. *Optional:* a face cam for the cold open and the outro.
 3. *Optional:* a retake of F4 (17 + 18) if the road's fight is wanted; the clip has only the talk.
 4. *Optional:* Krillin picked at character select in one player (the tournament with the whole roster).
-5. Shorts from the session are handed to the Shorts session (7 planned: Cell splits, Hercule negotiates, the Gotenks
+5. **Check:** the script says Super Saiyan Hercule unlocks in the post-game after Cell and Super 13 (Ryan, 2026-12-06),
+   but the game has it switched off (`src/coop/ssj.c` `SSJ_HERCULE_UNLOCK 0`, Ryan 2026-11-02: "much later in
+   development"); the footage of it comes from test keys. Either the line says "planned", or the unlock gets turned on.
+6. *Capture:* the West City meeting (Hercule's offer to Piccolo) and Hercule's pose freezing the screen in two players.
+7. Shorts from the session are handed to the Shorts session (7 planned: Cell splits, Hercule negotiates, the Gotenks
    challenger, the revive, the dinosaur, Broly in co-op, the Legend Rumble challenger).
 
 ---
