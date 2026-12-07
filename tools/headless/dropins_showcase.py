@@ -5,7 +5,8 @@ usage: python -I tools/headless/dropins_showcase.py PLAY_ROM DEBUG_ROM MENU_SS O
              tournament's waiting room with the whole roster unlocked; only its keys are written
   --coop     the two-player set (COOP below): the twin rule's fights and the tournament, saved in two-player mode
   --unlock   Super Saiyan Hercule's unlock (UNLOCK below): F1 the Shenron wish scene below Dende, F2 after it (B transforms)
-  --extra    the making-of's last shots (EXTRA below): F3 West City's mansion deal, F4 the waiting room with the whole roster
+  --extra    the making-of's last shots (EXTRA below): F3 West City's mansion deal, F4 the waiting room with the whole roster,
+             F5 the three-year skip (Hercule learns the Ki Blast), F6 after it (B fires the Ki Blast)
   --story    the second set: F1-F7 the other showcases (STORY below); F8 and F9 the same
   --review   the cutscene pass's open review items on F1-F7 (REVIEW below)
   PLAY_ROM   the play ROM (`make`); DEBUG_ROM the same source with DEBUG_MENU=1, MENU_SS its debug-menu state
@@ -248,7 +249,14 @@ if unlock:
 EXTRA = dict(
     f3=(begin(GOHAN, 7, "+34 +43") + warp(4, 3, 280, 984), "key 0x40 4\n"),
     f4=VIDEO["f3"],
+    # F5 the three-year skip (Ryan, 2026-12-07: "hercule gets ki blasts (which is new from the original)"): Goku's house (zone 2
+    # area 1), as hercule_kit.txt reaches it (flag 66, Hercule's flags 0x4B: no Ki Blast yet), saved at the scene's first frame:
+    # the stock skip, Gohan's and Piccolo's new moves, then "Hercule has learned the Ki Blast!"
+    f5=(begin(GOHAN, 13) + "poke8 0x0203F0AC 0x4B\npoke8 0x0203F110 0x04\n" + fade_in(2, 1, 300, 500), ""),
+    # F6 after it: Hercule alone in the wolf and snake forest (2/7) with the Ki Blast selected (his list's second, index 1): B fires
+    f6=(begin(HERCULE, 13, "+66 +68") + warp(2, 7, 530, 116) + "poke8 0x0203F0A1 1\n", ""),
 )
+NOKI = {"f5"} if "--extra" in sys.argv else set()   # the Ki Blast is learned in the scene: the states' bit below left off
 if "--extra" in sys.argv:
     STATES = EXTRA
 keys =[k for k in STATES if only is None or k in only]
@@ -300,7 +308,8 @@ for n in keys:
     shutil.copy(os.path.join(work, n + ".ss"), path)
     # Map Test parties are past the three-year skip, which they did not play: Hercule's Ki Blast (dropins.py)
     data = bytearray(open(path, "rb").read())
-    data[0x21000 + 0x3F0AC] |= 0x10
+    if n not in NOKI:
+        data[0x21000 + 0x3F0AC] |= 0x10
     open(path, "wb").write(data)
 print(f"wrote {BASE}.ss{'/'.join(k[1:] for k in keys)} in {out}")
 

@@ -118,10 +118,10 @@ Then we started playtesting, and found something nobody expected. Hercule was th
 game. // His move where he strikes a pose freezes every enemy on screen for a couple of seconds. And with a partner
 beating on frozen enemies, it wins fights. // That's when it became The Legacy of Hercule. //
 
-[SHOW: the gun, the first ki blast]
+[SHOW: the gun; `LF	hree-year-skip.mp4` ending on "Hercule has learned the Ki Blast!", then `LF\hercule-ki-blast.mp4`]
 
-So we kept writing him in. He got a gun. After the three-year time skip he has ki attacks, because he's been training
-with Piccolo the whole time. //
+So we kept writing him in. He got a gun. And after the three-year time skip, he learns the Ki Blast, which he never
+had in the original game, because he's spent those three years training with Piccolo. //
 
 [SHOW: `LF\ssj-hercule-wish.mp4`: Yamcha's wish, Hercule's stomach at the TV station, then the notice]
 
