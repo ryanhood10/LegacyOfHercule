@@ -123,21 +123,3 @@ shot se06
 echo == Super 13 beaten: 382 = FLAGS+47 bit 6 (0x40)
 peek8 FLAGS+47 1
 map
-echo == Super Saiyan Hercule (ssj.c hercule_awaken, 2026-12-06): "Journal Updated!", then "Hercule has learned Super Saiyan!"
-p2 1
-key 1 6
-p2 0
-frames 100
-shot se07
-p2 1
-key 1 6
-p2 0
-frames 100
-shot se08
-p2 1
-key 1 6
-p2 0
-frames 100
-shot se09
-echo == Hercule (slot 5): flags at 0x0203F0AC (0x20 learned), abilities at 0x0203F0B0 (third = 0x12, 18)
-peek 0x0203F0AC 8

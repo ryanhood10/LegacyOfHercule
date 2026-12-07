@@ -7,17 +7,17 @@ sequence pg_dende
   script                                 ; which part of the post-game (the wishes keep the party: CoopCall 10)
         StackTestStoryFlag 483
         JumpIfFalse L1
-        PushByte 87
+        PushByte 89
         END
       L1:
         StackTestStoryFlag 382
         JumpIfFalse L2
-        PushByte 67
+        PushByte 69
         END
       L2:
         StackTestStoryFlag 480
         JumpIfFalse L3
-        PushByte 65
+        PushByte 67
         END
       L3:
         CoopCall 10, 0, 0, 0
@@ -147,6 +147,10 @@ sequence pg_dende
         SetPlayerVisible 1
         PlayAudio 62
   text 0 "@^Journal Updated!"
+  script                                 ; Super Saiyan Hercule: the wish's power (ssj.c hercule_awaken)
+        CoopCall 4, 0, 0, 0
+        PlayAudio 62
+  text 0 "@^Hercule has learned Super Saiyan!\x0b(L picks it, B transforms.)"
   stop 0x0
   text 46 "DENDE: That power in the Arctic...  someone has to stop it!"
   stop 0x0
@@ -268,10 +272,10 @@ sequence pg_dende
         PushByte 1
         CmpEq
         JumpIfFalse o1
-        PushByte 70
+        PushByte 72
         END
       o1:
-        PushByte 68
+        PushByte 70
         END
   text 250 "Finally...  some time to relax.\x0bNo more enemies to fight!"
   script                                 ; Piccolo's actor answers (player 1 is not Piccolo here)
@@ -375,10 +379,10 @@ sequence pg_dende
         PushByte 1
         CmpEq
         JumpIfFalse L1
-        PushByte 92
+        PushByte 94
         END
       L1:
-        PushByte 90
+        PushByte 92
         END
   text 46 "DENDE: Okay.  Come talk to me when you're ready!"
   stop 0x0
@@ -390,10 +394,10 @@ sequence pg_dende
         PushByte 1
         CmpEq
         JumpIfFalse L1
-        PushByte 95
+        PushByte 97
         END
       L1:
-        PushByte 90
+        PushByte 92
         END
   script                                 ; stock entry 0 of the talk show without the walk to its door; Hercule is the guest (player 1 from here to the title screen)
         SetPlayerVisible 0

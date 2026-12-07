@@ -85,8 +85,8 @@ Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 comm
   His stock move, striking a pose, freezes every enemy on screen for a couple of seconds, and with a partner hitting
   the frozen enemies it wins fights. That is why the mod is called *The Legacy of Hercule*.
 - **So he was written in more and more:** a gun; ki attacks after the three-year time skip, because he has been
-  training with Piccolo; and in the post-game, once Cell and Super 13 fall, Super Saiyan Hercule ("Hercule has learned
-  Super Saiyan!").
+  training with Piccolo; and in the post-game, after Cell, when Yamcha wishes for "someone strong like Goku" and
+  Hercule's stomach grumbles, Super Saiyan Hercule ("Hercule has learned Super Saiyan!").
 - **Say:** the rule was "canon plus Hercule": the real story stays, Hercule is in it.
 - **Show:** the West City meeting (capture: one-player F-key, or an early run), the pose freezing a screen of doubled
   enemies with the partner hitting them (capture, or find it in `coop01` / `coop11`), the gun, the first ki blast.
@@ -166,8 +166,9 @@ Still to do:
 2. *Optional:* a face cam for the cold open and the outro.
 3. *Optional:* a retake of F4 (17 + 18) if the road's fight is wanted; the clip has only the talk.
 4. *Optional:* Krillin picked at character select in one player (the tournament with the whole roster).
-5. **Super Saiyan Hercule's unlock is on (2026-12-06):** earned when Super 13 falls ("Hercule has learned Super Saiyan!").
-   *Capture:* keys F1-F3 in `build/play` (`DROP-INS.txt`): the summit fight, the win and the notice, then B to transform.
+5. **Super Saiyan Hercule's unlock is on (2026-12-07):** earned at the end of the Shenron wish scene after Cell ("Hercule
+   has learned Super Saiyan!"). *Capture:* not yet re-keyed for the wish scene (the F1-F3 in `build/play` are the old summit
+   version and an older ROM).
 6. *Capture:* the West City meeting (Hercule's offer to Piccolo) and Hercule's pose freezing the screen in two players.
 7. Shorts from the session are handed to the Shorts session (7 planned: Cell splits, Hercule negotiates, the Gotenks
    challenger, the revive, the dinosaur, Broly in co-op, the Legend Rumble challenger).

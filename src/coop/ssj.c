@@ -297,11 +297,12 @@ void ssj_use(CharacterEntry *c, Entity *e) {
 #define HERCULE_SLOT_INDEX 5
 #define SSJ_ABILITY 18
 // Locked off 2026-11-02 (Ryan: "MUCH later in development"), turned on 2026-12-06 (Ryan: "we can turn the unlock on"): Super
-// Saiyan Hercule is his in the post-game, once Super 13 falls (flag 382; Cell is beaten by then). arctic_summit.lscript calls
-// CoopCall 4 right after setting the flag, and hercule_lock grants it at the load to a save that already has the flag. The
+// Saiyan Hercule is his in the post-game, from the Shenron wish scene after Cell (flag 480; Ryan, 2026-12-07: "hercule was supposed
+// to unlock super sayain after the shenron wish scene": Yamcha's wish, his stomach's grumble). postgame.lscript (gen_postgame.py)
+// calls CoopCall 4 after the scene's "Journal Updated!", and hercule_lock grants it at the load to a save that has the flag. The
 // ability takes his third slot (the Megaton Punch's, unreachable before) and its learned bit, 8 << 2 (Ability_Cycle stops only
 // on learned moves); that bit is also the charged A attack.
-#define S13_BEATEN_FLAG 382
+#define WISHED_FLAG 480          // the post-game's wishes are made
 #define HERCULE_CHARGE_BIT 0x20u
 void hercule_awaken(void) {
     CharacterEntry *c = &g_Party->chars[HERCULE_SLOT_INDEX];
@@ -322,7 +323,7 @@ void hercule_awaken(void) {
 int flag_test_hook(PartyState *p, u32 id);   // party.c
 void hercule_lock(PartyState *p) {
     CharacterEntry *c = &p->chars[HERCULE_SLOT_INDEX];
-    int ssj = flag_test_hook(p, S13_BEATEN_FLAG);
+    int ssj = flag_test_hook(p, WISHED_FLAG);
     // not earned yet (a save from a test that poked it in): Megaton Punch back; a load is never transformed
     if (!ssj && c->ability_list[2] == SSJ_ABILITY) c->ability_list[2] = 16;
     if (c->display_row == 0x16) c->display_row = 0x15;
@@ -343,7 +344,7 @@ void hercule_lock(PartyState *p) {
         c->max_hp = (u16)(c->max_hp * 7 / 5);          // a new game's 70 HP against the old 50
         c->hp = (u16)(c->hp * 7 / 5);
     }
-    // earned (Super 13 beaten): the third slot and its learned bit
+    // earned (the wishes made): the third slot and its learned bit
     if (ssj) {
         c->ability_list[2] = SSJ_ABILITY;
         c->flags |= HERCULE_CHARGE_BIT;

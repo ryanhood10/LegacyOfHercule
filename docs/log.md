@@ -2,6 +2,15 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-07
+
+- **Super Saiyan Hercule moves to the Shenron wish scene (Ryan: "hercule was supposed to unlock super sayain after the shenron
+  wish scene").** The notice and CoopCall 4 now follow the wish scene's "Journal Updated!" (`tools/gen_postgame.py`,
+  `postgame.lscript`; its later entries renumber by two), and `hercule_lock` grants it at the load from flag 480 (the wishes)
+  instead of 382. The summit's ending is back to what it was before 2026-12-06. Ryan saw the screen stick after the Super 13
+  win; not reproduced headless (a lethal hit and the test win both end with control back, as Hercule too, on both ROMs), and
+  the summit code that changed that day is gone again. `postgame.txt` checks the unlock (flags 0x6B, abilities 14 15 18 25).
+
 ## 2026-12-06
 
 - **Super Saiyan Hercule unlocked in the post-game (Ryan: "we can turn the unlock on and record it").** When Super 13 falls

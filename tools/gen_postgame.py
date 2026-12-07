@@ -169,6 +169,11 @@ for pass_no in (1, 2):
             "CoopCall 10, 1, 0, 0", "Step SetActiveCharacter", "CoopCall 10, 2, 0, 0",   # the party and players as before (stock entry 0 made Gohan player 1)
             "SetPlayerVisible 1", "PlayAudio 62"], "the Arctic opens on the world map (its star)")
     text(0, "@^Journal Updated!")
+    # Super Saiyan Hercule, his from here on (Ryan, 2026-12-07: "hercule was supposed to unlock super sayain after the shenron wish
+    # scene"): Yamcha's wish for someone strong like Goku is what his stomach felt (ssj.c hercule_awaken; a save past flag 480 gets it
+    # at the load)
+    script(["CoopCall 4, 0, 0, 0", "PlayAudio 62"], "Super Saiyan Hercule: the wish's power (ssj.c hercule_awaken)")
+    text(0, "@^Hercule has learned Super Saiyan!\\x0b(L picks it, B transforms.)")
     stop()
     # ---- until Super 13 is beaten --------------------------------------------------------------------
     label("north")
