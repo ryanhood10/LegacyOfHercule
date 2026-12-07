@@ -8,27 +8,46 @@ Every number in this page was counted from the repo on 2026-11-24 at commit `46d
 
 ---
 
-## Part 0. The video plan (2026-11-26)
+## Part 0. The video plan (2026-11-26, revised 2026-12-06 with the footage in hand)
 
 Part 1 below is the whole history in order, 17 chapters: too much for one video. This is the cut for one long video,
-about 18 minutes, told as "a 2003 game, one person directing an AI, 41 days". Each segment has what to say, what is on
-screen, and where that footage comes from. Finished Shorts are in `F:\DBZYoutube\FirstRun\exports`, raw runs in
-`F:\DBZYoutube\FirstRun`. "Capture" means it does not exist yet.
+about 18-20 minutes, told as "a 2003 game, one person directing an AI, seven weeks". Each segment has what to say, what
+is on screen, and the file. Long-form footage is in `F:\DBZYoutube\LongFormVideo` (`LF\` below), finished Shorts in
+`F:\DBZYoutube\FirstRun\exports`, raw runs in `F:\DBZYoutube\FirstRun`. "Capture" means it does not exist yet.
 
-Numbers to quote (2026-11-26): 41 days (Oct 16 to Nov 26), 694 commits, about 25,000 lines of C and 25,000 of Python
-tools (counted Nov 24), 24 story scripts, 33 new maps, 104 automatic tests, 9 party slots where the game had 6.
+Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 commits, about 25,000 lines of C and
+25,000 of Python tools (counted Nov 24), 36 new maps, 105 automatic tests, 9 party slots where the game had 6.
+
+**The two-player session (2026-12-06, Ryan and a friend, one PC, keyboard + controller)** is cut into
+`LF\coop\coop01-...` to `coop11-...` (the raw file is `coop-session-raw.mp4`). Times below are inside each clip:
+
+| clip | what | best moments |
+|---|---|---|
+| `coop01-twin-field` | a forest of wolves and snakes, every one doubled | pairs on screen from 0:02 |
+| `coop02-gero-13` | Gero + 13 at the lab door | Hercule "How about an autographed photo? Two photos!" 0:08, fight 0:18-1:13 |
+| `coop03-dinosaur` | the fight that replaced the egg carry | her lines 0:10-0:55, fight to 1:10 |
+| `coop04-17-18` | the road | 25 s of talk only, no fight (retake F4 if wanted) |
+| `coop05-cell-split` | Imperfect Cell vs two players | "Two of you? Then two of me!" and the split about 0:47-0:55, fight to 1:52 |
+| `coop06-semi-perfect-split` | Semi-Perfect Cell vs two players | "Two Saiyans against me? Then I'll even the odds." 0:57, split 1:02 |
+| `coop07-broly` | Broly + Paragus, the planet's end | "KAKAROOOOOT!" about 1:42, ship escape 1:57 |
+| `coop08-papaya-board` | arriving on Papaya Island, the unlock board | board 0:31-0:37 |
+| `coop09-tournament-2v2` | Champion 2 v 2 | menus 0:37, character select 0:52, bracket 1:27, Champion banner 3:27, "a challenger appears: GOTENKS!" 3:42, level-up 4:42 |
+| `coop10-royal-rumble` | Legend Royal Rumble (2v2v2) | menus 0:02, select 0:16, round 1 card 1:06, "New tournament fighter!" 2:31, final round 3:16, Champion banner 4:06, the hidden challenger 4:31 |
+| `coop11-revive` | one player goes down, the other revives | about 1:30-1:45 |
 
 ### 0:00 Cold open (45 s)
-- **Say:** "This is a Game Boy Advance game from 2003. One player. Hercule was never playable. Forty-one days later it
+- **Say:** "This is a Game Boy Advance game from 2003. One player. Hercule was never playable. Seven weeks later it
   looks like this, and I didn't write a line of the code."
 - **Show:** the twelve-frame power-up (`hercule_super_saiyan_short_FINAL`), Super 13's explosion
-  (`super13_unleashed_short_FINAL`), then two players on one screen (an early `run0x`). Hard cut to the title.
+  (`super13_unleashed_short_FINAL`), then two players and Cell splitting in two (`coop05` 0:47). Hard cut to the title.
 
 ### 0:45 What it is now (75 s)
-- **Say:** the feature list fast: two-player co-op, Hercule as a hero with a Super Saiyan form, new bosses (Android 16,
-  13, Super 13, Broly, Cooler), a World Tournament, the Time Chamber mode, a post-game. Then the numbers.
-- **Show:** a montage, 3-4 seconds per Short: Royal Rumble, Budokai tournament, Time Chamber, Mr. Popo, Legendary Super
-  Saiyan, Vegeta vs the clone, Vegeta vs Android 13.
+- **Say:** the feature list fast: two-player co-op (bosses double, partners revive), Hercule as a hero with a Super
+  Saiyan form, Krillin playable, new bosses (Android 16, 13, Super 13, Broly, Cooler), a World Tournament with dozens of
+  fighters, the Time Chamber mode, a post-game. Then the numbers.
+- **Show:** a montage, 3-4 seconds each: `coop10` Champion banner, `coop09` bracket, Time Chamber and Mr. Popo
+  (`hyperbolic_time_chamber_short_FINAL`, `mr_popo_trial_short_FINAL`), Legendary Super Saiyan, Vegeta vs Android 13,
+  Krillin's trophy (`LF\WorkingWithClaude-KrillinCave.mp4`).
 - **Say last:** nothing from the original game is shared; it is a patch you put on your own copy.
 
 ### 2:00 Act 1: getting inside a game with no source code (2 min)
@@ -36,87 +55,104 @@ tools (counted Nov 24), 24 story scripts, 33 new maps, 104 automatic tests, 9 pa
   something readable, and functions get names one at a time: this one reads the buttons, this one is the player's dash.
 - **The idea that makes it work:** the cartridge has empty space at the end. New code goes there, and the game's own
   tables are rewired to call it. Every feature in the video is new code living in that space.
-- **Show:** capture a Ghidra window beside `src/coop/rom.h`; a simple drawing of the ROM as a bar with the new block at
-  `0x08800000` (can be generated).
+- **Show:** `LF\Ghidra-Screenrecording.mp4`; the ROM-as-a-bar card from the stills.
 
-### 4:00 Act 2: player 2 (2 min)
+### 4:00 Act 2: player 2 (3 min; the longest act, the footage is strongest here)
 - **Say:** the game assumed one player everywhere, and every assumption was a bug: enemies only chased player 1, the
   camera followed one person, EXP went to one person, player 2 could not pick things up or use doors.
 - **Bug story:** the first crash was player 2 dashing. The player's list of functions had 48 entries and too few had
   been copied.
+- **The twin rule (Ryan's point):** co-op would be too easy, so most common enemies come in pairs when two people play
+  (`coop01`), with more health each. The exception is the Eggbots: doubled they were overwhelming and annoying, so they
+  stay single. Bosses double too, and the story says so: Cell splits himself in two against two players (`coop05`,
+  `coop06`). Some bosses come as partners instead (Gero + 13 `coop02`, Broly + Paragus `coop07`, where Paragus falling
+  first makes Broly rage).
+- **Reviving:** a partner who goes down can be brought back (`coop11` 1:30).
 - **Say:** your brother plays over Parsec; the things tests could not catch came from those sessions (pickups, resting
   heals, exits).
-- **Show:** the earliest two-player run (`run01`-`run05`); capture a Parsec session if you have one.
+- **Show:** `coop01`, `coop05` / `coop06` splits, `coop02` (Hercule's photo line), `coop11`; one early run
+  (`run01`-`run05`) for "where it started".
 
-### 6:00 Act 3: Hercule becomes a hero (2.5 min)
+### 7:00 Act 3: Hercule becomes a hero (2.5 min)
 - **Say:** the rule was "canon plus Hercule": the real story stays, Hercule is in it.
 - **The art problem, in three steps:** (1) Super Saiyan Hercule's first power-up was four frames drawn by code: a
   recolour and rings. (2) Then twelve frames: his own poses over flames made in PixelLab from his sprite. (3) His own
   portrait from a still you picked, with the gold moustache and blue eyes carried onto the sprite.
 - **Also good:** his Kamehameha pose was assembled from his punch stance and Goku's beam arms.
-- **Show:** the four-frame version next to the twelve-frame one, the pose sheet, the portrait (sheets can be generated).
+- **Show:** the four-frame version next to the twelve-frame one, the pose sheet, the portrait (the stills folder).
 
-### 8:30 Act 4: new story and new bodies (2 min)
+### 9:30 Act 4: new story and new bodies (2.5 min)
 - **Say:** scenes in the game are a tiny programming language. A tool turns them into text and back, so story is edited
   like a script. Your dictated lines go in word for word. Scenes change depending on who you play and on one or two
   players.
+- **The best story edit (Ryan's point):** the worst part of the original was carrying a dinosaur egg from a generator
+  down to another area. Now you fight the mother dinosaur by the generator instead (`coop03`).
+- **Krillin playable:** his sprites, moves and portrait wired in; then a whole roster for the tournament the same way.
+  His own quest: a level-50 barrier on Kame House island, a fly pad to Krillin's Cave, strong enemies and his trophy
+  (`LF\WorkingWithClaude-KrillinCave.mp4`).
 - **New bodies:** characters the game never had are borrowed from the sequel, *Buu's Fury*, by decoding its sprite
   format and translating it.
-- **Bug story (from today):** the tournament's "Majin Vegeta" was wearing Vegito's body, and "Vegito" was wearing
-  Gogeta's. Two fusions that look alike in a 32-pixel sprite.
-- **Show:** a `.lscript` file beside its scene (Piccolo and Kami, or Vegeta and the clone); the Buu's Fury sheet.
+- **Bug story:** the tournament's "Majin Vegeta" was wearing Vegito's body, and "Vegito" was wearing Gogeta's. Two
+  fusions that look alike in a 32-pixel sprite.
+- **Show:** `coop03`; a `.lscript` file beside its scene; the Buu's Fury sheet; the Krillin's Cave recording.
 
-### 10:30 Act 5: the big additions (2 min)
-- **Tournament:** brackets (1 v 1, 2 v 2, Royal Rumble, a 32-fighter Legend bracket), character select, unlocks, team
-  combos written from a document you edit, an announcer that never pauses the fight.
-- **Time Chamber:** a huge open area, six rooms, a gate, Mr. Popo as the hidden boss, harder each loop.
-- **Show:** the tournament, Rumble, Chamber and Popo Shorts; capture character select with everyone unlocked (key F3).
+### 12:00 Act 5: the big additions (2.5 min)
+- **Tournament on Papaya Island:** every menu, bracket, character select and champion banner is custom built. Modes:
+  1 v 1, and for two players 2 v 2 and the Royal Rumble (2v2v2); a 32-fighter Legend bracket. Winning a tournament
+  levels you up (a whole level the first time), so it doubles as level grinding. The first win of each mode brings a
+  hidden challenger to fight for an unlock (Gotenks, the Legend Rumble's final challenger), and the board outside the
+  building says how to unlock each fighter.
+- **Show, in this order:** `coop08` board 0:31, `coop09` menus 0:37 and select 0:52, bracket 1:27, banner 3:27,
+  challenger 3:42, level-up 4:42; `coop10` round card 1:06, "New tournament fighter!" 2:31, banner 4:06; character
+  select with the whole roster (`LF\run01.mp4`).
+- **Time Chamber:** a huge open area, six rooms, a gate, Mr. Popo as the hidden boss, harder each loop; one player in
+  your footage, two can play. **Show:** the raw runs `F:\DBZYoutube\FirstRun\run10.avi` (Chamber) and `run11.mp4`
+  (Popo), or the two Shorts.
+- **The trophy hall:** statues of the playable characters, each a fight; Krillin's earned in his cave.
 
-### 12:30 Act 6: testing a game without playing it (1.5 min)
+### 14:30 Act 6: testing a game without playing it (1.5 min)
 - **Say:** you cannot play every scene after every change, so the emulator was turned into a robot: a text file
-  presses buttons, checks memory and takes screenshots. 104 tests, six at a time, after every change.
+  presses buttons, checks memory and takes screenshots. 105 tests, six at a time, after every change.
 - **Bug story:** a beam was freed while still in use, and the game jumped to a nonsense address (`0x1CF51CF0`).
-  Savestates break on every rebuild, which is why the F-key drop-ins exist.
-- **Show:** capture the terminal running the regression to "104 passed"; a tiled screenshot sheet from one test.
+  Savestates break on every rebuild, which is why the F-key drop-ins exist (the session's eight keys were made that
+  way, each played headless with two players before you loaded it).
+- **Show:** `LF\run-tests-timelapse.mp4` (or `run-tests-screenrecording.mp4`); a tiled screenshot sheet from one test.
 
-### 14:00 Act 7: cutscenes that move (1.5 min)
+### 16:00 Act 7: cutscenes that move (1.5 min)
 - **Say:** your rule: never stagnant, every lineup has bodies, fits the story, smooth not overdone. 95 scenes were
   filmed and compared with how the anime staged them, then a fight toolkit was built (afterimage dashes, hit-stop,
   beam struggles) and about 50 scenes re-staged.
-- **Show:** one scene before and after. Capture: the old version from an old ROM in `build/play/backup/`, the new one
-  from the play ROM.
+- **Show:** `LF\cutscene-before.mp4` then `LF\cutscene-after.mp4`.
 
-### 15:30 Act 8: what working with an AI was really like (2 min)
+### 17:30 Act 8: what working with an AI was really like (2 min)
 - **Say:** you decided, one decision at a time, from the player's side; Claude grounded answers in facts dug out of the
   game. Rules were written down and kept (never commit game data, dictated lines stay, never touch your emulator).
   The repo is its own memory: an index, a registry of every number used, a dated log.
 - **Be honest about the misses:** portraits took three tries (a smoothing filter erased the eyes); the Vegito / Gogeta
-  mix-up; the AI also gets confidently wrong, which is why every change is tested. What only you could do: play it,
-  judge the art, pick the stills, decide the story.
-- **Show:** capture a session in the Claude app; scroll `CLAUDE.md`, `docs/ids.md`, `docs/log.md`.
+  mix-up; the fly pad (Claude first used the world-map sign, you had to say "the red X sign is NOT the game's fly pad");
+  the AI gets confidently wrong, which is why every change is tested. What only you could do: play it, judge the art,
+  pick the stills, decide the story.
+- **Show:** `LF\WorkingWithClaude-KrillinCave.mp4` (the chat and the result); scroll `CLAUDE.md`, `docs/ids.md`,
+  `docs/log.md`.
 
-### 17:30 Outro (45 s)
+### 19:30 Outro (45 s)
 - **Say:** it ends with the Cell saga and its post-game; the Buu saga was planned and dropped to move on. What is next
   for the channel. Follow.
-- **Show:** two players walking off; the Eldrin end card.
+- **Show:** two players walking off (the end of `coop11`); the Eldrin end card.
 
-### To capture before editing
-1. Ghidra window beside `rom.h`.
-2. A Parsec session with your brother (or an old recording of one). **2026-12-06: a local two-player session with a
-   friend instead**, from the two-player keys (`dropins_showcase.py --coop`, F1-F8 in `build/play`, `DROP-INS.txt`):
-   F1 the twin rule on a wolf field (8 pairs; the Eggbots never double), F2 Gero + 13 at the lab door, F3 the dinosaur
-   that replaced the egg carry, F4 17 + 18 on the road, F5 / F6 Imperfect and Semi-Perfect Cell splitting in two
-   against two players (the twin rule told by the story), F7 Broly + Paragus, F8 the tournament: Rookie 2 v 2 and
-   Royal Rumble, the level-up on a win, the challenger (Goten & Kid Trunks, Yakon). One-player shots kept for later:
-   the unlock board on Papaya Island, Krillin at character select, the Time Chamber and Popo (raw footage `run10.avi`,
-   `run11.mp4` in `F:\DBZYoutube\FirstRun`).
-3. Character select with the full roster (F3).
-4. The regression running in a terminal.
-5. One cutscene from an old backup ROM and the same one now.
-6. A Claude session on screen.
-7. Generated stills: done 2026-12-04 in `F:\DBZYoutube\FirstRun\making-of\stills` (7 cards at 1920 x 1080 and the
-   power-up as a GIF; full-size map renders in `..
-aw\maps`; remade by `make_stills.py` and `make_maps.py` there).
+### Capture status (2026-12-06)
+Done: Ghidra (`LF\Ghidra-Screenrecording.mp4`), character select with the roster (`LF\run01.mp4`), the regression and
+its time-lapse, the cutscene before / after, a Claude session (`LF\WorkingWithClaude-KrillinCave.mp4`), the stills
+(`F:\DBZYoutube\FirstRun\making-of\stills`: 7 cards and the power-up GIF; map renders in `..\raw\maps`), the
+two-player session (`LF\coop\`, table above), Time Chamber and Popo (raw runs 10 and 11).
+
+Still to do:
+1. **The voiceover**, recorded last, read from the "Say" lines above.
+2. *Optional:* a face cam for the cold open and the outro.
+3. *Optional:* a retake of F4 (17 + 18) if the road's fight is wanted; the clip has only the talk.
+4. *Optional:* Krillin picked at character select in one player (the tournament with the whole roster).
+5. Shorts from the session are handed to the Shorts session (7 planned: Cell splits, Hercule negotiates, the Gotenks
+   challenger, the revive, the dinosaur, Broly in co-op, the Legend Rumble challenger).
 
 ---
 
