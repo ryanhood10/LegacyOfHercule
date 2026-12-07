@@ -37,6 +37,9 @@ if review:
 video = "--video" in args
 if video:
     args.remove("--video")
+coop = "--coop" in args
+if coop:
+    args.remove("--coop")
 only = None
 if "--only" in args:
     i = args.index("--only")
@@ -186,7 +189,43 @@ if review:
     STATES = REVIEW
 if video:
     STATES = VIDEO
-keys = [k for k in STATES if only is None or k in only]
+
+
+# --coop (Ryan, 2026-12-06: a friend over, two players on one PC, footage for the making-of video's co-op act): made with player
+# 2 present (`p2 0`, Hercule in slot 5), so the twins are spawned in the state or spawn when the fight starts; saved in two-player
+# mode (no question on load: player 2 is there while their controller sends input)
+def begin2(p1, maptest=7, preset="", settle=200):
+    return ("p2 0\n" + (f"preset {preset}\n" if preset else "") + f"maptest {maptest}\nframes {settle}\npoke8 0x0203F000 {p1}\n"
+            + "poke8 0x0203FF84 5\n")
+
+
+LEGEND = "+85 +127 +136 +146 +191 +301 +402 +421 +382"   # every tier open (dropins_test.py)
+LEFT = "keys 0x20\nframes 120\nkeys 0\n"
+COOP = dict(
+    # the twin rule on common enemies: zone 2 area 7 (5 wolves, 3 snakes: 8 pairs), Gohan's forest lines pressed through
+    f1=(begin2(GOHAN, 13) + warp(2, 7, 530, 116) + "key 1 6\nframes 60\n" * 12, LEFT),
+    # Dr. Gero + Android 13 at the lab door's generator (always a pair; Hercule's "autographed photo" lines): walk left
+    f2=("p2 0\nmaptest 13\nframes 300\npoke8 0x0203F000 1\npoke8 0x0203FF84 5\npoke8 FLAGS+11 4\n" + warp(8, 27, 524, 192), LEFT),
+    # the mother dinosaur by the generator (the egg carry's replacement, dropins_test.py's F4, ch4_eggs.txt): walk up through the
+    # north door into area 50, then to the first egg: her scene and the fight
+    f3=("p2 0\nmaptest 13\nframes 300\npoke8 0x0203F000 1\npoke8 0x0203FF84 5\n" + warp(8, 44, 224, 90), UP),
+    # 17 and 18 on the road (4.6's map): the road's intro as it fades in (Hercule leaves, player 2 is Vegeta), then the fight
+    f4=("p2 0\nmaptest 13\nframes 300\npoke8 0x0203F000 1\npoke8 0x0203FF84 5\npoke8 FLAGS+11 0\n" + warp(8, 49, 200, 700, 0)
+        + f"waitnz {SCENE} 900\n", ""),
+    # Imperfect Cell in Gingertown (5.7), then the clearing: with two players "Two of you? Then two of me!", he splits
+    f5=(begin2(PICCOLO, 7, "+129 +131 +132") + warp(10, 17, 280, 300, 100) + f"waitnz {SCENE} 900\n", ""),
+    # Semi-Perfect Cell (7.4's map, in by area 15's pad): "Two Saiyans against me? Then I'll even the odds."
+    f6=(begin2(VEGETA, 7, "+144", 100) + warp(12, 15, 344, 100, 0) + f"waitnz {SCENE} 900\n", ""),
+    # Broly and Paragus (B.3): walk up into the rim's scene, then the fight
+    f7=(begin2(VEGETA, 7, "+400 +401 +378 +377") + warp(15, 3, 320, 492), UP),
+    # the tournament's waiting room, every tier open, a fresh record (the challengers still locked): the director for 2 v 2 or the Rumble
+    f8=("p2 0\nmaptest 263\nframes 300\n" + f"flags {LEGEND} +441\npoke8 0x0203FF84 5\n" + warp(15, 15, 300, 200)
+        + "key 1 6\nframes 150\n" * 8, ""),
+)
+if coop:
+    STATES = COOP
+    NOASK = set(COOP)
+keys =[k for k in STATES if only is None or k in only]
 
 shutil.copy(menu, os.path.join(work, "menu.ss"))
 text = ""
@@ -225,7 +264,10 @@ def players_addr():
 PLAYERS = players_addr()
 for n in keys:
     fill(n)
-    if n not in NOASK:
+    if coop:
+        # two-player mode, no question (players.c: magic, then mode 2)
+        run(n + "_two", play, f"load {W(n + '.ss')}\npoke32 0x{PLAYERS:08X} 0x91A7E250\npoke32 0x{PLAYERS + 4:08X} 2\nssave {W(n + '.ss')}\n")
+    elif n not in NOASK:
         run(n + "_ask", play, f"load {W(n + '.ss')}\npoke32 0x{PLAYERS:08X} 0x91A7E250\npoke32 0x{PLAYERS + 4:08X} 0\nssave {W(n + '.ss')}\n")
 for n in keys:
     path = os.path.join(out, f"{BASE}.ss{n[1:]}")

@@ -102,7 +102,14 @@ tools (counted Nov 24), 24 story scripts, 33 new maps, 104 automatic tests, 9 pa
 
 ### To capture before editing
 1. Ghidra window beside `rom.h`.
-2. A Parsec session with your brother (or an old recording of one).
+2. A Parsec session with your brother (or an old recording of one). **2026-12-06: a local two-player session with a
+   friend instead**, from the two-player keys (`dropins_showcase.py --coop`, F1-F8 in `build/play`, `DROP-INS.txt`):
+   F1 the twin rule on a wolf field (8 pairs; the Eggbots never double), F2 Gero + 13 at the lab door, F3 the dinosaur
+   that replaced the egg carry, F4 17 + 18 on the road, F5 / F6 Imperfect and Semi-Perfect Cell splitting in two
+   against two players (the twin rule told by the story), F7 Broly + Paragus, F8 the tournament: Rookie 2 v 2 and
+   Royal Rumble, the level-up on a win, the challenger (Goten & Kid Trunks, Yakon). One-player shots kept for later:
+   the unlock board on Papaya Island, Krillin at character select, the Time Chamber and Popo (raw footage `run10.avi`,
+   `run11.mp4` in `F:\DBZYoutube\FirstRun`).
 3. Character select with the full roster (F3).
 4. The regression running in a terminal.
 5. One cutscene from an old backup ROM and the same one now.
