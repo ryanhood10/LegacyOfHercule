@@ -174,7 +174,7 @@ Still to do:
    is already in the two-player footage (Ryan, 2026-12-07).
 8. *Capture:* the three-year skip with Hercule's Ki Blast (Ryan, 2026-12-07: "hercule gets ki blasts (which is new from
    the original)"): `--extra` F5 (the skip's scene to "Hercule has learned the Ki Blast!") and F6 (Hercule in the forest, B
-   fires it); suggested files `LF	hree-year-skip.mp4`, `LF\hercule-ki-blast.mp4`.
+   fires it); suggested files `LF\three-year-skip.mp4`, `LF\hercule-ki-blast.mp4`.
 9. *Planned by Ryan:* a whole-game playtest from a new game, filmed, to find and show bugs.
 7. Shorts from the session are handed to the Shorts session (7 planned: Cell splits, Hercule negotiates, the Gotenks
    challenger, the revive, the dinosaur, Broly in co-op, the Legend Rumble challenger).
