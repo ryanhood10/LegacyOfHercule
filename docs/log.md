@@ -4,6 +4,14 @@ Newest first. One entry per landed piece or decision; details live in the linked
 
 ## 2026-12-07
 
+- **The making-of video: the Time Chamber and Mr. Popo get their own act (Ryan: "maybe we should talk more about building mr
+  popos battle and the hyperbolic time chamber challange").** `docs/making-of.md` Act 6 (2.5 min: the brief, the stock pieces
+  found in the ROM, the 2048 x 2048 void and six rooms, the sprite-memory limit and the refill, Popo's spec and fight, what his
+  playtests changed) with times in the raw runs (`run10.avi` a whole run with Popo, `run11.mp4` Frieza's ship's three rooms;
+  run 11 was listed as Popo before), and the same act in `docs/voiceover.md`; later acts move 2 minutes on (about 22 minutes).
+  Also today: `dropins_showcase.py --extra` (F3 West City's mansion deal, F4 the roster at select, F5 the three-year skip,
+  F6 Hercule's Ki Blast), all filmed by Ryan; the voiceover's first draft.
+
 - **Super Saiyan Hercule moves to the Shenron wish scene (Ryan: "hercule was supposed to unlock super sayain after the shenron
   wish scene").** The notice and CoopCall 4 now follow the wish scene's "Journal Updated!" (`tools/gen_postgame.py`,
   `postgame.lscript`; its later entries renumber by two), and `hercule_lock` grants it at the load from flag 480 (the wishes)

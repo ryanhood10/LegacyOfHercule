@@ -11,7 +11,7 @@ Every number in this page was counted from the repo on 2026-11-24 at commit `46d
 ## Part 0. The video plan (2026-11-26, revised 2026-12-06 with the footage in hand)
 
 Part 1 below is the whole history in order, 17 chapters: too much for one video. This is the cut for one long video,
-about 18-20 minutes, told as "a 2003 game, one person directing an AI, seven weeks". Each segment has what to say, what
+about 21-22 minutes, told as "a 2003 game, one person directing an AI, seven weeks". Each segment has what to say, what
 is on screen, and the file. Long-form footage is in `F:\DBZYoutube\LongFormVideo` (`LF\` below), finished Shorts in
 `F:\DBZYoutube\FirstRun\exports`, raw runs in `F:\DBZYoutube\FirstRun`. "Capture" means it does not exist yet.
 
@@ -112,7 +112,7 @@ Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 comm
   fusions that look alike in a 32-pixel sprite.
 - **Show:** `coop03`; a `.lscript` file beside its scene; the Buu's Fury sheet; the Krillin's Cave recording.
 
-### 12:00 Act 5: the big additions (2.5 min)
+### 12:00 Act 5: the World Tournament (2 min)
 - **Tournament on Papaya Island:** every menu, bracket, character select and champion banner is custom built. Modes:
   1 v 1, and for two players 2 v 2 and the Royal Rumble (2v2v2); a 32-fighter Legend bracket. Winning a tournament
   levels you up (a whole level the first time), so it doubles as level grinding. The first win of each mode brings a
@@ -121,12 +121,44 @@ Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 comm
 - **Show, in this order:** `coop08` board 0:31, `coop09` menus 0:37 and select 0:52, bracket 1:27, banner 3:27,
   challenger 3:42, level-up 4:42; `coop10` round card 1:06, "New tournament fighter!" 2:31, banner 4:06; character
   select with the whole roster (`LF\run01.mp4`).
-- **Time Chamber:** a huge open area, six rooms, a gate, Mr. Popo as the hidden boss, harder each loop; one player in
-  your footage, two can play. **Show:** the raw runs `F:\DBZYoutube\FirstRun\run10.avi` (Chamber) and `run11.mp4`
-  (Popo), or the two Shorts.
 - **The trophy hall:** statues of the playable characters, each a fight; Krillin's earned in his cave.
 
-### 14:30 Act 6: testing a game without playing it (1.5 min)
+### 14:00 Act 6: the Time Chamber and Mr. Popo (2.5 min; built 2026-11-05 to 06)
+- **Where it came from:** in the original the Hyperbolic Time Chamber is one small room of ten training rounds during the
+  ten-day wait. Ryan's brief: "this needs to be a super improved game mode. it needs to be almost as cool as our
+  tournament feature." A big open area of enemies with rooms in it; beat a room's boss, pull its lever, a light on a gate
+  goes out and the enemies outside get harder; six lights, then a hidden room with Mr. Popo.
+- **The surprise from the ROM:** everything he remembered was already in the game. The gate with lights and beams is the
+  stock gate in front of Dr. Gero's lab, its six lights already six separate objects; the levers are the stock numbered
+  switches; the jars and the trophy statues are real. So the new work was the map, the room framework, a little art and
+  Popo himself.
+- **What it is now:** a white void about 2048 x 2048 pixels (the original room fits in a corner), red carpets from the
+  centre to six buildings, each a room with a boss: Roshi's dojo (Roshi, plus Chiaotzu in co-op), the pirate airship
+  (a crew, then General Tao), Frieza's ship (Frieza turning into Mecha Frieza; Frieza and King Cold in co-op; three
+  rooms, the last a control room), the Namekian ship (Piccolo), the lab (Android 18; 17 and 18 in co-op), Broly's ship.
+  Seven tiers of enemies outside, each lever bringing the next. Bosses get stronger the more lights are out, so the
+  last room is the hardest in any order.
+- **The hard limit:** sprite memory, not code. The Game Boy Advance has 32 KB for every moving body on screen, and an
+  enemy holds its piece even off screen. So the void "refills": enemies you walk away from leave out of view and new ones
+  walk in ahead, and it always feels full.
+- **Mr. Popo (Ryan's spec):** "he teleports to keep distance from you and shoots blasts, and he has decent dodge."
+  Nothing in the stock game fights like that; he was built on the tournament's move library: he never walks up, he
+  throws fans of ki blasts and orbs that follow you, teleports away if you stay close, dodges one hit in three, rages at
+  half health, and at zero he does not fall: "Enough. Popo has seen enough." Then the reward, and he offers to light the
+  six lights again, harder.
+- **Shaped by Ryan's playtests:** "i love the open area"; he could not find the rooms (the red carpets), the gate "just
+  looks like a gate sitting in the middle of the room" (now a wall with a glowing portal), leaving by accident (now two
+  questions, "Are you sure? You will lose all progress."): "they have to conquer all 6 bosses AND Popo in one run."
+  Frieza's ship grew to three rooms because he asked for a control room.
+- **Show:** `F:\DBZYoutube\FirstRun\run10.avi` (7:13, one whole run as Piccolo): Popo's opening tour of the
+  buildings 0:00-1:25 ("Each lever puts out one light on Popo's gate", "Follow the red carpet"), the void's enemies
+  1:30-2:00, the Namekian ship's fight 2:20-2:40, the portal 4:20, Popo's room 4:30 ("...how strong you are" 4:50), his
+  fight 5:00-6:20, "Enough. Popo has seen enough" 6:30, the reward 6:40. `F:\DBZYoutube\FirstRun\run11.mp4` (1:25):
+  Frieza's throne room fight 0:08-0:40, then the crystal room's find and the control room 0:52-1:20. Or the two Shorts
+  (`hyperbolic_time_chamber_short_FINAL`, `mr_popo_trial_short_FINAL`). The plan's map sketch (`docs/time-chamber.md` 1)
+  as a card.
+
+### 16:30 Act 7: testing a game without playing it (1.5 min)
 - **Say:** you cannot play every scene after every change, so the emulator was turned into a robot: a text file
   presses buttons, checks memory and takes screenshots. 105 tests, six at a time, after every change.
 - **Bug story:** a beam was freed while still in use, and the game jumped to a nonsense address (`0x1CF51CF0`).
@@ -134,13 +166,13 @@ Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 comm
   way, each played headless with two players before you loaded it).
 - **Show:** `LF\run-tests-timelapse.mp4` (or `run-tests-screenrecording.mp4`); a tiled screenshot sheet from one test.
 
-### 16:00 Act 7: cutscenes that move (1.5 min)
+### 18:00 Act 8: cutscenes that move (1.5 min)
 - **Say:** your rule: never stagnant, every lineup has bodies, fits the story, smooth not overdone. 95 scenes were
   filmed and compared with how the anime staged them, then a fight toolkit was built (afterimage dashes, hit-stop,
   beam struggles) and about 50 scenes re-staged.
 - **Show:** `LF\cutscene-before.mp4` then `LF\cutscene-after.mp4`.
 
-### 17:30 Act 8: what working with an AI was really like (2 min)
+### 19:30 Act 9: what working with an AI was really like (2 min)
 - **Say:** you decided, one decision at a time, from the player's side; Claude grounded answers in facts dug out of the
   game. Rules were written down and kept (never commit game data, dictated lines stay, never touch your emulator).
   The repo is its own memory: an index, a registry of every number used, a dated log.
@@ -151,7 +183,7 @@ Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 comm
 - **Show:** `LF\WorkingWithClaude-KrillinCave.mp4` (the chat and the result); scroll `CLAUDE.md`, `docs/ids.md`,
   `docs/log.md`.
 
-### 19:30 Outro (45 s)
+### 21:30 Outro (45 s)
 - **Say:** it ends with the Cell saga and its post-game; the Buu saga was planned and dropped to move on. What is next
   for the channel. Follow.
 - **Show:** two players walking off (the end of `coop11`); the Eldrin end card.
@@ -160,7 +192,7 @@ Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 comm
 Done: Ghidra (`LF\Ghidra-Screenrecording.mp4`), character select with the roster (`LF\run01.mp4`), the regression and
 its time-lapse, the cutscene before / after, a Claude session (`LF\WorkingWithClaude-KrillinCave.mp4`), the stills
 (`F:\DBZYoutube\FirstRun\making-of\stills`: 7 cards and the power-up GIF; map renders in `..\raw\maps`), the
-two-player session (`LF\coop\`, table above), Time Chamber and Popo (raw runs 10 and 11).
+two-player session (`LF\coop\`, table above), Time Chamber and Popo (raw run 10: a whole run with Popo; run 11: Frieza's ship's three rooms).
 
 Still to do:
 1. **The voiceover**, recorded last: the read-aloud draft is `docs/voiceover.md` (2026-12-07), every segment above in Ryan's voice with its picture cues.

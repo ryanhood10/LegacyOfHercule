@@ -5,7 +5,7 @@ The read-aloud script for the long video, in Ryan's voice, following `docs/makin
 can be cut or reworded. Lines in quotes inside the text are the game's own dialogue.
 
 How to read it: one paragraph per take; pause at each `//` (a cut point for the edit). `[SHOW: ...]` is what the picture
-is doing under the line, not something to read. About 1,800 words, about 12 minutes of speech at an easy pace; the
+is doing under the line, not something to read. About 2,300 words, about 15 minutes of speech at an easy pace; the
 footage carries the rest of the ~19 minutes. `LF\` is `F:\DBZYoutube\LongFormVideo`, `EX\` is
 `F:\DBZYoutube\FirstRun\exports`.
 
@@ -165,7 +165,7 @@ Characters this game never had got borrowed from the sequel, Buu's Fury. We deco
 it over. // That's also where one of my favourite bugs came from: the tournament's Majin Vegeta was wearing Vegito's
 body, and Vegito was wearing Gogeta's. Two fusions that look almost the same at 32 pixels tall.
 
-## 12:00 Act 5: the big additions
+## 12:00 Act 5: the World Tournament
 
 [SHOW: `coop08-papaya-board` 0:31, `coop09` menus 0:37, select 0:52, bracket 1:27]
 
@@ -182,13 +182,64 @@ challenger appears, and you fight them to unlock them. //
 
 There's a board outside the building that tells you how to unlock every fighter. //
 
-[SHOW: `F:\DBZYoutube\FirstRun\run10.avi` (or `EX\hyperbolic_time_chamber_short_FINAL.mp4`), then `run11.mp4` (or `EX\mr_popo_trial_short_FINAL.mp4`)]
+## 14:00 Act 6: the Time Chamber and Mr. Popo
 
-The Hyperbolic Time Chamber is its own game mode now. A huge open area, six rooms to explore, a gate, and Mr. Popo
-as the hidden boss at the end. And every loop gets harder. // There's a trophy hall, too: statues of the playable
-characters, and each one is a fight.
+[SHOW: the stock Time Chamber room, then `F:\DBZYoutube\FirstRun\run10.avi` 0:00, Popo's opening tour]
 
-## 14:30 Act 6: testing a game without playing it
+In the original game, the Hyperbolic Time Chamber is one small room where you fight ten rounds of training. // I wanted
+more than that. What I asked for was: this needs to be a super improved game mode, almost as cool as our tournament. //
+A huge open area full of enemies, with rooms out in it. Beat a room's boss, pull a lever, and a light on a gate goes
+out, and the enemies outside get harder. Six lights, six rooms, and behind the gate, Mr. Popo. //
+
+[SHOW: `F:\DBZYoutube\FirstRun\run10.avi` 1:10-1:25, "Each lever puts out one light on Popo's gate", "Follow the red carpet"]
+
+And here's the part I didn't expect. Everything I remembered was already in the cartridge. The gate with the lights
+and the force beams is the one outside Dr. Gero's lab, and its six lights were already six separate pieces. The levers
+are the game's own switches. The jars, the trophy statues: all there. // So the new work was the map, the rooms, a
+little art, and Popo himself. //
+
+[SHOW: `F:\DBZYoutube\FirstRun\run10.avi` 1:30-2:00, the void's enemies; the map sketch card]
+
+The open area is about two thousand pixels square. The whole original room would fit in one corner of it. Red
+carpets lead out to six buildings: Roshi's dojo, a pirate airship, Frieza's ship, the Namekian ship, a lab, and
+Broly's ship. Each one is a room with a boss, and in co-op the boss brings a partner. //
+
+[SHOW: `F:\DBZYoutube\FirstRun\run10.avi` 2:20-2:40, the Namekian ship's fight]
+
+Every lever brings the next tier of enemies outside, seven of them. And the bosses get stronger the more lights are
+out, so whichever room you save for last is the hardest one. //
+
+The hardest limit wasn't code, it was memory. The Game Boy Advance has 32 kilobytes for every moving thing on the
+screen, and an enemy keeps its piece of that even when it's off screen. // So the void refills: the enemies you walk
+away from leave out of sight, and new ones walk in ahead of you. It always feels full, and it never runs out of room. //
+
+[SHOW: `F:\DBZYoutube\FirstRun\run10.avi` 4:20, the portal; 4:30-4:50, Popo's room, "...how strong you are"]
+
+Then Mr. Popo. I described him like this: he teleports to keep distance from you, he shoots blasts, and he has decent
+dodge. // Nothing in the original game fights like that, so he's built on the tournament's move library. //
+
+[SHOW: `F:\DBZYoutube\FirstRun\run10.avi` 5:00-6:20, the fight]
+
+He never walks up to you. He throws fans of ki blasts and orbs that follow you. Stay close to him too long and he
+vanishes and reappears across the room. He dodges about one hit in three. At half health he gets angry. // And at zero,
+he doesn't fall. "Enough. Popo has seen enough." //
+
+[SHOW: `F:\DBZYoutube\FirstRun\run10.avi` 6:30-6:50, the reward]
+
+You get your reward, and then he offers to light all six lights again, harder, for another run. //
+
+[SHOW: `F:\DBZYoutube\FirstRun\run11.mp4` 0:08-0:40, Frieza's throne room; 0:52-1:20, the crystal room and the control room]
+
+A lot of it came from playing it. I loved the open area, but I couldn't find the rooms, so now there are red carpets.
+The gate just looked like a gate sitting in the middle of the room, so now it's a wall with a glowing portal. // And
+leaving was too easy, so now it asks twice: "Are you sure? You will lose all progress." You have to beat all six bosses
+and Popo in one run. // Frieza's ship grew to three rooms, because I wanted a control room. //
+
+[SHOW: the trophy hall]
+
+And there's a trophy hall: statues of the playable characters, and each one is a fight.
+
+## 16:30 Act 7: testing a game without playing it
 
 [SHOW: `LF\run-tests-timelapse.mp4`, then a tiled screenshot sheet]
 
@@ -200,7 +251,7 @@ address that doesn't exist. // And because savestates break every time the game 
 save points. Every F-key you load to film a scene was built that way, and played through by the robot before I ever
 touched it.
 
-## 16:00 Act 7: cutscenes that move
+## 18:00 Act 8: cutscenes that move
 
 [SHOW: `LF\cutscene-before.mp4`]
 
@@ -212,7 +263,7 @@ overdone. //
 95 scenes got filmed and compared against how the anime staged them. Then we built a toolkit for fights in cutscenes,
 afterimage dashes, hit-stop, beam struggles, and re-staged about 50 of them.
 
-## 17:30 Act 8: what working with an AI was really like
+## 19:30 Act 9: what working with an AI was really like
 
 [SHOW: `LF\WorkingWithClaude-KrillinCave.mp4`]
 
@@ -230,7 +281,7 @@ Gogeta mix-up. The fly pad: it used the world map sign the first time, and I had
 game's fly pad." // It can be confidently wrong, which is exactly why every change gets tested. // And some things only
 I could do: play it, judge the art, pick the stills, and decide the story.
 
-## 19:30 Outro
+## 21:30 Outro
 
 [SHOW: two players walking off, the end of `coop11`]
 
