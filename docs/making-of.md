@@ -90,7 +90,7 @@ Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 comm
 - **Say:** the rule was "canon plus Hercule": the real story stays, Hercule is in it.
 - **Show:** the West City meeting (`LF\west-city-mansion-deal.mp4`), the pose freezing a screen of doubled enemies with
   the partner hitting them (the two-player footage), the gun, the three-year skip ending on "Hercule has learned the Ki
-  Blast!" (new: in the original he never had one) and his first Ki Blast (capture: `dropins_showcase.py --extra` F5, F6).
+  Blast!" (new: in the original he never had one) and his first Ki Blast (`LF\three-year-skip.mp4`, `LF\hercule-ki-blast.mp4`).
 - **The art problem, in three steps:** (1) Super Saiyan Hercule's first power-up was four frames drawn by code: a
   recolour and rings. (2) Then twelve frames: his own poses over flames made in PixelLab from his sprite. (3) His own
   portrait from a still you picked, with the gold moustache and blue eyes carried onto the sprite.
@@ -172,9 +172,9 @@ Still to do:
    (B: he turns gold). Keys: `dropins_showcase.py --unlock`.
 6. *Capture:* the West City meeting (Hercule's offer to Piccolo: filmed 2026-12-07, `LF\west-city-mansion-deal.mp4`, `--extra` F3) ; Hercule's pose freezing the screen in two players
    is already in the two-player footage (Ryan, 2026-12-07).
-8. *Capture:* the three-year skip with Hercule's Ki Blast (Ryan, 2026-12-07: "hercule gets ki blasts (which is new from
+8. **Filmed 2026-12-07:** the three-year skip with Hercule's Ki Blast (Ryan, 2026-12-07: "hercule gets ki blasts (which is new from
    the original)"): `--extra` F5 (the skip's scene to "Hercule has learned the Ki Blast!") and F6 (Hercule in the forest, B
-   fires it); suggested files `LF\three-year-skip.mp4`, `LF\hercule-ki-blast.mp4`.
+   fires it); files `LF\three-year-skip.mp4`, `LF\hercule-ki-blast.mp4`.
 9. *Planned by Ryan:* a whole-game playtest from a new game, filmed, to find and show bugs.
 7. Shorts from the session are handed to the Shorts session (7 planned: Cell splits, Hercule negotiates, the Gotenks
    challenger, the revive, the dinosaur, Broly in co-op, the Legend Rumble challenger).
