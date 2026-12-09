@@ -208,6 +208,11 @@ Still to do:
    the original)"): `--extra` F5 (the skip's scene to "Hercule has learned the Ki Blast!") and F6 (Hercule in the forest, B
    fires it); files `LF\three-year-skip.mp4`, `LF\hercule-ki-blast.mp4`.
 9. *Planned by Ryan:* a whole-game playtest from a new game, filmed, to find and show bugs.
+
+**Video 2 (decided 2026-12-09, Ryan: "just note it for video 2. we will outline it later"):** a chapter-by-chapter
+playthrough of the whole game showing every story change (what the original did, what changed), filmed from the
+whole-game playtest above (bugs found can be part of it). Not outlined yet. Video 1 keeps its story highlights; its outro
+can point to video 2.
 7. Shorts from the session are handed to the Shorts session (7 planned: Cell splits, Hercule negotiates, the Gotenks
    challenger, the revive, the dinosaur, Broly in co-op, the Legend Rumble challenger).
 
