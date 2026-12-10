@@ -11,7 +11,10 @@ Every number in this page was counted from the repo on 2026-11-24 at commit `46d
 ## Part 0. The video plan (2026-11-26, revised 2026-12-06 with the footage in hand)
 
 Part 1 below is the whole history in order, 17 chapters: too much for one video. This is the cut for one long video,
-about 21-22 minutes, told as "a 2003 game, one person directing an AI, seven weeks". Each segment has what to say, what
+about 25 minutes, for developers who want to make their own game the easy way (Ryan, 2026-12-09): why an old 2D
+console is an easy start and where its limits bite, the fundamentals of a game like this, then what we actually built
+on them. Ryan's voice, plain and practical: no hype lines (he struck "I didn't write a single line of code": "thats lame
+and not how id talk"). Each segment has what to say, what
 is on screen, and the file. Long-form footage is in `F:\DBZYoutube\LongFormVideo` (`LF\` below), finished Shorts in
 `F:\DBZYoutube\FirstRun\exports`, raw runs in `F:\DBZYoutube\FirstRun`. "Capture" means it does not exist yet.
 
@@ -52,18 +55,35 @@ Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 comm
   Krillin's trophy (`LF\WorkingWithClaude-KrillinCave.mp4`).
 - **Say last:** nothing from the original game is shared; it is a patch you put on your own copy.
 
-### 2:00 Act 1: getting inside a game with no source code (2 min)
+### 2:00 Act 1: why an old console is the easy way in (1.75 min; Ryan, 2026-12-09: the video is for developers who want to make their own game the easy way)
+- **Say:** the GBA (2001) is tiny: a 240 x 160 screen, an ARM CPU at about 16.78 MHz, and 32 KB of sprite memory shared by
+  every moving thing on screen. The limits are what make it easy: everything is 2D, a character is a small grid of pixels
+  with a few frames per move, a level is a grid of 8 x 8 tiles; no 3D modelling, rigging, lighting, shaders or physics
+  engine. The whole game is an 8 MB cartridge, small enough to understand all of it; emulators save at any frame and show
+  every byte of memory.
+- **The limits that bit (each comes back later):** one 256-colour palette shared by every sprite (new art uses colours
+  already there); the 32 KB of sprite memory set how many enemies the Time Chamber can show; about 280,000 CPU cycles a
+  frame at 60 frames a second (two players and a screen of doubled enemies is at the edge).
+- **Show:** the game at 1x on the desktop; a sprite sheet and a map render zoomed to its tiles
+  (`F:\DBZYoutube\FirstRun\making-of\raw\maps`); the Time Chamber full of enemies (`run10.avi` 1:30).
+
+### 3:45 Act 2: how a game like this works, and how we got in (2.75 min)
 - **Say:** there is no source code, only the cartridge's machine code. A decompiler (Ghidra) turns it back into
   something readable, and functions get names one at a time: this one reads the buttons, this one is the player's dash.
-- **The idea that makes it work:** the cartridge has empty space at the end. New code goes there, and the game's own
-  tables are rewired to call it. Every feature in the video is new code living in that space.
-- **Show:** `LF\Ghidra-Screenrecording.mp4`; the ROM-as-a-bar card from the stills.
+- **The fundamentals, once you can read it:** a loop 60 times a second (read the buttons, update everything, draw); every
+  moving thing is an entity carrying a list of functions (update, get hit, draw); a sprite is frames of tiles plus a
+  palette; a map is a tile grid, a walkable layer and a list of placed things (enemies, people, doors, triggers); scenes are
+  a tiny scripting language; a save is a block of memory written to the cartridge.
+- **How we add to it:** a cartridge holds up to 32 MB and this game uses 8; ours is 16, and the new code (C, compiled for
+  the ARM chip), maps and art live in the second half, with the original game's tables and calls pointed at them.
+- **Show:** `LF\Ghidra-Screenrecording.mp4`; a card of the loop; a sprite's frames and a map with its records; the
+  cartridge card (`F:\DBZYoutube\FirstRun\making-of\stills\01_rom_map.png`).
 
-### 4:00 Act 2: player 2 (3 min; the longest act, the footage is strongest here)
+### 6:30 Act 3: player 2 (3 min; the longest act, the footage is strongest here)
 - **Say:** the game assumed one player everywhere, and every assumption was a bug: enemies only chased player 1, the
   camera followed one person, EXP went to one person, player 2 could not pick things up or use doors.
-- **Bug story:** the first crash was player 2 dashing. The player's list of functions had 48 entries and too few had
-  been copied.
+- **Bug story:** the first crash was player 2 dashing. Player 2 is a copy of the player's entity, and its list of
+  functions (Act 2) had 48 entries; too few had been copied.
 - **The twin rule (Ryan's point):** co-op would be too easy, so most common enemies come in pairs when two people play
   (`coop01`), with more health each. The exception is the Eggbots: doubled they were overwhelming and annoying, so they
   stay single. Bosses double too, and the story says so: Cell splits himself in two against two players (`coop05`,
@@ -79,7 +99,7 @@ Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 comm
 - **Show:** `coop01`, `coop05` / `coop06` splits, `coop02` (Hercule's photo line), `coop11`; one early run
   (`run01`-`run05`) for "where it started".
 
-### 7:00 Act 3: Hercule becomes a hero (3 min; how the title happened, in Ryan's words, 2026-12-06)
+### 9:30 Act 4: Hercule becomes a hero (3 min; how the title happened, in Ryan's words, 2026-12-06)
 - **It started as a co-op problem:** in two players there must always be a companion beside the player, wherever the
   story goes. The answer was a new first meeting in West City: Hercule offers Piccolo a place to live with him if Piccolo
   trains him. That is why Hercule follows Piccolo everywhere, and why player 2 always has someone to play.
@@ -99,7 +119,7 @@ Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 comm
 - **Also good:** his Kamehameha pose was assembled from his punch stance and Goku's beam arms.
 - **Show:** the four-frame version next to the twelve-frame one, the pose sheet, the portrait (the stills folder).
 
-### 9:30 Act 4: new story and new bodies (2.5 min)
+### 12:00 Act 5: new story and new bodies (2.5 min)
 - **Say:** scenes in the game are a tiny programming language. A tool turns them into text and back, so story is edited
   like a script. Your dictated lines go in word for word. Scenes change depending on who you play and on one or two
   players.
@@ -114,7 +134,7 @@ Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 comm
   fusions that look alike in a 32-pixel sprite.
 - **Show:** `coop03`; a `.lscript` file beside its scene; the Buu's Fury sheet; the Krillin's Cave recording.
 
-### 12:00 Act 5: the World Tournament (2 min)
+### 14:30 Act 6: the World Tournament (2 min)
 - **Tournament on Papaya Island:** every menu, bracket, character select and champion banner is custom built. Modes:
   1 v 1, and for two players 2 v 2 and the Royal Rumble (2v2v2); a 32-fighter Legend bracket. Winning a tournament
   levels you up (a whole level the first time), so it doubles as level grinding. The first win of each mode brings a
@@ -125,7 +145,7 @@ Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 comm
   select with the whole roster (`LF\run01.mp4`).
 - **The trophy hall:** statues of the playable characters, each a fight; Krillin's earned in his cave.
 
-### 14:00 Act 6: the Time Chamber and Mr. Popo (2.5 min; built 2026-11-05 to 06)
+### 16:30 Act 7: the Time Chamber and Mr. Popo (2.5 min; built 2026-11-05 to 06)
 - **Where it came from:** in the original the Hyperbolic Time Chamber is one small room of ten training rounds during the
   ten-day wait. Ryan's brief: "this needs to be a super improved game mode. it needs to be almost as cool as our
   tournament feature." A big open area of enemies with rooms in it; beat a room's boss, pull its lever, a light on a gate
@@ -160,7 +180,7 @@ Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 comm
   (`hyperbolic_time_chamber_short_FINAL`, `mr_popo_trial_short_FINAL`). The plan's map sketch (`docs/time-chamber.md` 1)
   as a card.
 
-### 16:30 Act 7: testing a game without playing it (1.5 min)
+### 19:00 Act 8: testing a game without playing it (1.5 min)
 - **Say:** you cannot play every scene after every change, so the emulator was turned into a robot: a text file
   presses buttons, checks memory and takes screenshots. 105 tests, six at a time, after every change.
 - **Bug story:** a beam was freed while still in use, and the game jumped to a nonsense address (`0x1CF51CF0`).
@@ -168,13 +188,13 @@ Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 comm
   way, each played headless with two players before you loaded it).
 - **Show:** `LF\run-tests-timelapse.mp4` (or `run-tests-screenrecording.mp4`); a tiled screenshot sheet from one test.
 
-### 18:00 Act 8: cutscenes that move (1.5 min)
+### 20:30 Act 9: cutscenes that move (1.5 min)
 - **Say:** your rule: never stagnant, every lineup has bodies, fits the story, smooth not overdone. 95 scenes were
   filmed and compared with how the anime staged them, then a fight toolkit was built (afterimage dashes, hit-stop,
   beam struggles) and about 50 scenes re-staged.
 - **Show:** `LF\cutscene-before.mp4` then `LF\cutscene-after.mp4`.
 
-### 19:30 Act 9: what working with an AI was really like (2 min)
+### 22:00 Act 10: what working with an AI was really like (2 min)
 - **Say:** you decided, one decision at a time, from the player's side; Claude grounded answers in facts dug out of the
   game. Rules were written down and kept (never commit game data, dictated lines stay, never touch your emulator).
   The repo is its own memory: an index, a registry of every number used, a dated log.
@@ -185,7 +205,7 @@ Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 comm
 - **Show:** `LF\WorkingWithClaude-KrillinCave.mp4` (the chat and the result); scroll `CLAUDE.md`, `docs/ids.md`,
   `docs/log.md`.
 
-### 21:30 Outro (45 s)
+### 24:00 Outro (45 s)
 - **Say:** it ends with the Cell saga and its post-game; the Buu saga was planned and dropped to move on. What is next
   for the channel. Follow.
 - **Show:** two players walking off (the end of `coop11`); the Eldrin end card.

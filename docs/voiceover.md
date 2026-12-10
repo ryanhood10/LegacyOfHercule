@@ -5,8 +5,8 @@ The read-aloud script for the long video, in Ryan's voice, following `docs/makin
 can be cut or reworded. Lines in quotes inside the text are the game's own dialogue.
 
 How to read it: one paragraph per take; pause at each `//` (a cut point for the edit). `[SHOW: ...]` is what the picture
-is doing under the line, not something to read. About 2,300 words, about 15 minutes of speech at an easy pace; the
-footage carries the rest of the ~19 minutes. `LF\` is `F:\DBZYoutube\LongFormVideo`, `EX\` is
+is doing under the line, not something to read. About 2,800 words, about 18 minutes of speech at an easy pace; the
+footage carries the rest of the ~25 minutes. `LF\` is `F:\DBZYoutube\LongFormVideo`, `EX\` is
 `F:\DBZYoutube\FirstRun\exports`.
 
 Numbers used (from `docs/making-of.md`, counted 2026-12-06): 52 days, about 700 commits, about 25,000 lines of C and
@@ -49,22 +49,65 @@ It took 52 days. About 700 commits. Around 25,000 lines of new game code, and as
 test it. 36 new maps. // And one rule from day one: nothing from the original game is shared. This is a patch. You put
 it on your own copy.
 
-## 2:00 Act 1: getting inside a game with no source code
+## 2:00 Act 1: why an old console is the easy way in (for anyone who wants to make a game)
+
+(Ryan, 2026-12-09: the video is for developers who want to make their own game the easy way; the GBA's limits, and why a
+2D sprite game is easier than 3D, then the fundamentals and what we actually did.)
+
+[SHOW: the title screen; the game at 1x, a tiny 240 x 160 window on the desktop]
+
+If you've ever wanted to make your own game, this is honestly one of the easiest places to start. // The Game Boy
+Advance came out in 2001, and next to anything today it's tiny. The screen is 240 by 160 pixels. The processor runs at
+about 16 megahertz. And every moving thing on the screen, every character, every enemy, every fireball, shares 32
+kilobytes of sprite memory. //
+
+[SHOW: a sprite sheet (the pose sheet in the stills), then a map render (`F:\DBZYoutube\FirstRun\making-of\raw\maps`), zoomed until the tiles show]
+
+Those limits sound bad, but they're what makes it easy. Everything is 2D. A character is a small grid of pixels, a few
+frames per move. A level is a grid of 8 by 8 tiles. // There's no 3D modeling, no rigging a skeleton, no lighting, no
+shaders, no physics engine. If you want a new move, you draw a few frames. If you want a new room, you lay out tiles. //
+
+The whole game is an 8 megabyte cartridge. That's small enough that you can actually understand all of it. // And the
+tools are great. An emulator runs it on your PC, you can save at any frame, pause it, and look at every byte of
+memory while it runs. //
+
+[SHOW: the Time Chamber's open area full of enemies (`run10.avi` 1:30); a new sprite next to an old one]
+
+The limits still bite, though, and you'll see them all through this video. // Every sprite in the game shares one
+palette of 256 colours, so any new art has to be made out of colours that are already there. // That 32 kilobytes of
+sprite memory decided how many enemies could be on screen in the Time Chamber. // And at 60 frames a second the
+processor gets about 280,000 cycles per frame. Two players and a screen full of doubled enemies is right at the edge.
+
+## 3:45 Act 2: how a game like this works, and how we got in
 
 [SHOW: `LF\Ghidra-Screenrecording.mp4`]
 
-The first problem: there is no source code. All you have is the cartridge, and the cartridge is machine code, millions
-of bytes of it. // So the first step is a decompiler. It's called Ghidra, and it turns that machine code back into
-something a person can read. Not with names, though. Every function is just a number. So we named them, one at a
-time. This one reads the buttons. This one is the player's dash. This one spawns an enemy. //
+First problem: there's no source code. All you have is the cartridge, and that's machine code. // So the first step is
+a decompiler, Ghidra, which turns the machine code back into something a person can read. Not with names, though:
+every function is just an address. So we named them one at a time. This one reads the buttons. This one is the
+player's dash. This one spawns an enemy. //
 
-[SHOW: the ROM-as-a-bar card from the stills]
+[SHOW: a simple card: read buttons -> update everything -> draw, 60 times a second]
 
-And here's the idea that made everything else possible. The cartridge has empty space at the end. So all the new code
-goes there, and the game's own tables get rewired to call it. // Every feature you'll see in this video is new code
-living in that empty space, with the original game calling into it.
+And once you can read it, a game like this turns out to be a few simple pieces. // There's a loop that runs 60 times a
+second: read the buttons, update everything, draw the frame. // Everything that moves is an entity, and every entity
+carries a list of functions: what it does each frame, what happens when it gets hit, how it draws. The player is one,
+every enemy is one, a fireball is one. //
 
-## 4:00 Act 2: player 2
+[SHOW: a sprite's frames; a map with its collision and its enemy and trigger records shown]
+
+A sprite is a set of frames made of tiles, plus a palette. A map is a grid of tiles, a layer that says where you can
+walk, and a list of what's placed on it: enemies, people, doors, triggers. // The story scenes are a tiny scripting
+language. And a save file is just a block of memory written to the cartridge. // That's basically the whole game. //
+
+[SHOW: `F:\DBZYoutube\FirstRun\making-of\stills\01_rom_map.png`, "Where the new game lives"]
+
+So how do you add to it? A cartridge can hold up to 32 megabytes, and this game only uses 8. So we made it 16, and all
+the new code, the new maps and the new art live in the new half. It's written in C, compiled for the Game Boy Advance's ARM chip, and then the
+original game's own tables and calls get pointed at it. // Every feature you'll see in this video is that: new code in
+the second half of the cartridge, with the original game calling into it.
+
+## 6:30 Act 3: player 2
 
 [SHOW: `F:\DBZYoutube\FirstRun\run01.mkv` "where it started", then `LF\coop\coop01-twin-field`]
 
@@ -72,8 +115,8 @@ The game was built for one player, and it assumed that everywhere. Every one of 
 // Enemies only chased player one. The camera followed one person. Experience went to one person. Player two couldn't
 pick anything up or walk through a door. //
 
-The very first crash was player two dashing. Every character has a list of functions, the things it knows how to do.
-That list had 48 entries, and we'd only copied some of them. So the moment player two dashed, the game jumped into
+The very first crash was player two dashing. Remember that list of functions every entity carries? To make a second
+player, we copied the player's. That list had 48 entries, and we'd only copied some of them. So the moment player two dashed, the game jumped into
 nothing. //
 
 [SHOW: `coop01` pairs on screen from 0:02]
@@ -106,7 +149,7 @@ I played most of this with my brother, him on a controller over Parsec. Tests ca
 only show up when two real people play, like picking up items, resting to heal, using the exits, came out of those
 sessions.
 
-## 7:00 Act 3: Hercule becomes a hero
+## 9:30 Act 4: Hercule becomes a hero
 
 [SHOW: `LF\west-city-mansion-deal.mp4`]
 
@@ -146,7 +189,7 @@ and some rings. Then twelve frames, his own poses over flames. Then his own port
 gold moustache and the blue eyes carried onto his sprite. // His Kamehameha pose was put together from his punch
 stance and Goku's beam arms.
 
-## 9:30 Act 4: new story and new bodies
+## 12:00 Act 5: new story and new bodies
 
 [SHOW: a `.lscript` file beside its scene]
 
@@ -171,7 +214,7 @@ Characters this game never had got borrowed from the sequel, Buu's Fury. We deco
 it over. // That's also where one of my favourite bugs came from: the tournament's Majin Vegeta was wearing Vegito's
 body, and Vegito was wearing Gogeta's. Two fusions that look almost the same at 32 pixels tall.
 
-## 12:00 Act 5: the World Tournament
+## 14:30 Act 6: the World Tournament
 
 [SHOW: `coop08-papaya-board` 0:31, `coop09` menus 0:37, select 0:52, bracket 1:27]
 
@@ -188,7 +231,7 @@ challenger appears, and you fight them to unlock them. //
 
 There's a board outside the building that tells you how to unlock every fighter. //
 
-## 14:00 Act 6: the Time Chamber and Mr. Popo
+## 16:30 Act 7: the Time Chamber and Mr. Popo
 
 [SHOW: the stock Time Chamber room, then `F:\DBZYoutube\FirstRun\run10.avi` 0:00, Popo's opening tour]
 
@@ -245,7 +288,7 @@ and Popo in one run. // Frieza's ship grew to three rooms, because I wanted a co
 
 And there's a trophy hall: statues of the playable characters, and each one is a fight.
 
-## 16:30 Act 7: testing a game without playing it
+## 19:00 Act 8: testing a game without playing it
 
 [SHOW: `LF\run-tests-timelapse.mp4`, then a tiled screenshot sheet]
 
@@ -257,7 +300,7 @@ address that doesn't exist. // And because savestates break every time the game 
 save points. Every F-key you load to film a scene was built that way, and played through by the robot before I ever
 touched it.
 
-## 18:00 Act 8: cutscenes that move
+## 20:30 Act 9: cutscenes that move
 
 [SHOW: `LF\cutscene-before.mp4`]
 
@@ -269,7 +312,7 @@ overdone. //
 95 scenes got filmed and compared against how the anime staged them. Then we built a toolkit for fights in cutscenes,
 afterimage dashes, hit-stop, beam struggles, and re-staged about 50 of them.
 
-## 19:30 Act 9: what working with an AI was really like
+## 22:00 Act 10: what working with an AI was really like
 
 [SHOW: `LF\WorkingWithClaude-KrillinCave.mp4`]
 
@@ -287,7 +330,7 @@ Gogeta mix-up. The fly pad: it used the world map sign the first time, and I had
 game's fly pad." // It can be confidently wrong, which is exactly why every change gets tested. // And some things only
 I could do: play it, judge the art, pick the stills, and decide the story.
 
-## 21:30 Outro
+## 24:00 Outro
 
 [SHOW: two players walking off, the end of `coop11`]
 
