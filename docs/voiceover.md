@@ -16,15 +16,21 @@ Numbers used (from `docs/making-of.md`, counted 2026-12-06): 52 days, about 700 
 
 ## 0:00 Cold open
 
-[SHOW: `EX\hercule_super_saiyan_short_FINAL.mp4` the twelve-frame power-up]
+(Ryan's open, 2026-12-09, lightly shaped from his words: "i wanted to test claude's decompiling features so i ended up
+modifying an old game from my childhood, and turn it into co-op...")
 
-This is a Game Boy Advance game from 2003. Dragon Ball Z: The Legacy of Goku Two. One player. Hercule was never
-playable. //
+[SHOW: the title screen and one player alone: an early run, `F:\DBZYoutube\FirstRun\run01.mkv` to `run05.mkv`]
 
-[SHOW: `EX\super13_unleashed_ANNOUNCEMENT_STYLE.mp4` the explosion, then `LF\coop\coop05-cell-split` 0:47]
+I wanted to test Claude's decompiling features. So I ended up modifying an old game from my childhood, Dragon Ball Z:
+The Legacy of Goku Two, on the Game Boy Advance, and turning it into co-op. //
 
-Seven weeks later, it looks like this. Two players. Cell splitting himself in two because there are two of you.
-Super Saiyan Hercule. // And I didn't write a single line of the code.
+[SHOW: `LF\coop\coop01-twin-field` pairs on screen, then `LF\coop\coop05-cell-split` 0:47]
+
+That led to more and more changes. //
+
+[SHOW: `EX\hercule_super_saiyan_short_FINAL.mp4` the power-up, then `EX\super13_unleashed_ANNOUNCEMENT_STYLE.mp4` the explosion]
+
+And two months later, The Legacy of Hercule was almost ready. We just had to get the finishing tweaks in.
 
 [SHOW: hard cut to the title]
 
@@ -60,7 +66,7 @@ living in that empty space, with the original game calling into it.
 
 ## 4:00 Act 2: player 2
 
-[SHOW: `F:\DBZYoutube\FirstRun\run01.mp4` "where it started", then `LF\coop\coop01-twin-field`]
+[SHOW: `F:\DBZYoutube\FirstRun\run01.mkv` "where it started", then `LF\coop\coop01-twin-field`]
 
 The game was built for one player, and it assumed that everywhere. Every one of those assumptions turned into a bug.
 // Enemies only chased player one. The camera followed one person. Experience went to one person. Player two couldn't

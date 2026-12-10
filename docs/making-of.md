@@ -36,10 +36,12 @@ Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 comm
 | `coop11-revive` | one player goes down, the other revives | about 1:30-1:45 |
 
 ### 0:00 Cold open (45 s)
-- **Say:** "This is a Game Boy Advance game from 2003. One player. Hercule was never playable. Seven weeks later it
-  looks like this, and I didn't write a line of the code."
-- **Show:** the twelve-frame power-up (`hercule_super_saiyan_short_FINAL`), Super 13's explosion
-  (`super13_unleashed_short_FINAL`), then two players and Cell splitting in two (`coop05` 0:47). Hard cut to the title.
+- **Say (Ryan, 2026-12-09):** "i wanted to test claude's decompiling features so i ended up modifying an old game from my
+  childhood, and turn it into co-op. That led to more and more changes and 2 months later, the Legacy of Hercule was almost
+  ready. We just had to get the finishing tweaks" (shaped for reading in `docs/voiceover.md`).
+- **Show:** the title screen and one player alone (an early run, `F:\DBZYoutube\FirstRun\run01.mkv`-`run05.mkv`), then the co-op twins (`coop01`) and Cell splitting in two
+  (`coop05` 0:47), the twelve-frame power-up (`hercule_super_saiyan_short_FINAL`), Super 13's explosion. Hard cut to the
+  title.
 
 ### 0:45 What it is now (75 s)
 - **Say:** the feature list fast: two-player co-op (bosses double, partners revive), Hercule as a hero with a Super
