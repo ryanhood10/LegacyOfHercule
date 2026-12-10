@@ -11,7 +11,7 @@ Every number in this page was counted from the repo on 2026-11-24 at commit `46d
 ## Part 0. The video plan (2026-11-26, revised 2026-12-06 with the footage in hand)
 
 Part 1 below is the whole history in order, 17 chapters: too much for one video. This is the cut for one long video,
-about 25 minutes, for developers who want to make their own game the easy way (Ryan, 2026-12-09): why an old 2D
+about 25 minutes, for gamers and for developers who want to make their own game the easy way (Ryan, 2026-12-09): why an old 2D
 console is an easy start and where its limits bite, the fundamentals of a game like this, then what we actually built
 on them. Ryan's voice, plain and practical: no hype lines (he struck "I didn't write a single line of code": "thats lame
 and not how id talk"). Each segment has what to say, what
