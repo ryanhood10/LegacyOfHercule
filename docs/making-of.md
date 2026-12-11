@@ -236,8 +236,8 @@ Still to do:
 8. **Filmed 2026-12-07:** the three-year skip with Hercule's Ki Blast (Ryan, 2026-12-07: "hercule gets ki blasts (which is new from
    the original)"): `--extra` F5 (the skip's scene to "Hercule has learned the Ki Blast!") and F6 (Hercule in the forest, B
    fires it); files `LF\three-year-skip.mp4`, `LF\hercule-ki-blast.mp4`.
-10. *Capture:* the 2015 laptop and the Raspberry Pi on the desk (a phone shot or a short pan), for Act 1.
 9. *Planned by Ryan:* a whole-game playtest from a new game, filmed, to find and show bugs.
+10. *Capture:* the 2015 laptop and the Raspberry Pi on the desk (a phone shot or a short pan), for Act 1.
 
 **Video 2 (decided 2026-12-09, Ryan: "just note it for video 2. we will outline it later"):** a chapter-by-chapter
 playthrough of the whole game showing every story change (what the original did, what changed), filmed from the
