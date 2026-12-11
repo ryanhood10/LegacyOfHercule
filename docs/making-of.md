@@ -205,6 +205,8 @@ Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 comm
 - **Show:** `LF\cutscene-before.mp4` then `LF\cutscene-after.mp4`.
 
 ### 22:00 Act 10: what working with an AI was really like (2 min)
+- **Voiceover rewritten 2026-12-11** (Ryan: "doesnt sound like me ... not a natural flow"): one story in `docs/voiceover.md`:
+  a change from his note to an F key, the notes that carry it between sessions, the misses, what it left him to do.
 - **Say:** you decided, one decision at a time, from the player's side; Claude grounded answers in facts dug out of the
   game. Rules were written down and kept (never commit game data, dictated lines stay, never touch your emulator).
   The repo is its own memory: an index, a registry of every number used, a dated log.

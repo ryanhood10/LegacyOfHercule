@@ -335,21 +335,30 @@ afterimage dashes, hit-stop, beam struggles, and re-staged about 50 of them.
 
 ## 22:00 Act 10: what working with an AI was really like
 
+(Rewritten 2026-12-11 for a natural flow, Ryan: "doesnt sound like me ... not a natural flow". One story: how a change
+went day to day, how it kept track over two months, where it went wrong, what that left for him.)
+
 [SHOW: `LF\WorkingWithClaude-KrillinCave.mp4`]
 
-So what was it actually like, building this with an AI? // I made the decisions, one at a time, from the player's
-side. Claude wrote the code, and grounded its answers in facts dug out of the game itself. //
+So what was it actually like working with an AI on this? // Honestly, it worked a lot like directing. I'd play the
+game, write down what I didn't like or what I wanted, and tell Claude. Something like, "Hercule should learn Super
+Saiyan after the Shenron wish." Then it would dig through the game's code to figure out how, build it, test it, and put
+it on an F key for me to try. And we'd go back and forth like that, one thing at a time. //
 
 [SHOW: scroll `CLAUDE.md`, `docs/ids.md`, `docs/log.md`]
 
-Rules got written down and kept. Never share the game's data. My dictated lines stay word for word. Never touch my
-emulator while I'm playing. // And the project is its own memory: an index, a registry of every number it uses, and a
-dated log of everything that changed. //
+What made it work over two months is that everything gets written down. It doesn't remember our last conversation on
+its own, so the project keeps its own notes: the rules I gave it, like never share the game's data and keep my lines
+word for word, a list of every number it's used in the game, and a log of every change. Every new session reads those
+first and picks up right where we left off. //
 
-It wasn't perfect. The portraits took three tries, because a smoothing filter kept erasing the eyes. The Vegito and
-Gogeta mix-up. The fly pad: it used the world map sign the first time, and I had to tell it, "the red X sign is NOT the
-game's fly pad." // It can be confidently wrong, which is exactly why every change gets tested. // And some things only
-I could do: play it, judge the art, pick the stills, and decide the story.
+It definitely got things wrong. The portraits took three tries, because a smoothing filter kept erasing the eyes. It
+mixed up Vegito and Gogeta. And the first time I asked for a fly pad, it used the red X sign on the world map, and I had
+to tell it, "the red X sign is NOT the game's fly pad." // And it'll sound sure of itself when it's wrong, which is why
+everything gets tested, and why I still play it myself. //
+
+But that's kind of the point. It handled the code, and I got to spend my time on the parts I actually care about:
+playing it, deciding the story, and how it looks.
 
 ## 24:00 Outro
 
