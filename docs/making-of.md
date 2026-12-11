@@ -68,6 +68,9 @@ Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 comm
 - **The limits that bit (each comes back later):** one 256-colour palette shared by every sprite (new art uses colours
   already there); the 32 KB of sprite memory set how many enemies the Time Chamber can show; about 280,000 CPU cycles a
   frame at 60 frames a second (two players and a screen of doubled enemies is at the edge).
+- **The machine (Ryan, 2026-12-11):** all of it ran on his laptop from 2015 with a new SSD, with a Raspberry Pi alongside
+  to offload some of the work ("i was able to run all of this on my laptop from 2015 runnig on a new ssd card. i guess
+  that alongside my raspberry pi to offload some work to"). What the Pi ran is his to say (not in the repo's notes).
 - **Show:** the game at 1x on the desktop; a sprite sheet and a map render zoomed to its tiles
   (`F:\DBZYoutube\FirstRun\making-of\raw\maps`); the Time Chamber full of enemies (`run10.avi` 1:30).
 
@@ -233,6 +236,7 @@ Still to do:
 8. **Filmed 2026-12-07:** the three-year skip with Hercule's Ki Blast (Ryan, 2026-12-07: "hercule gets ki blasts (which is new from
    the original)"): `--extra` F5 (the skip's scene to "Hercule has learned the Ki Blast!") and F6 (Hercule in the forest, B
    fires it); files `LF\three-year-skip.mp4`, `LF\hercule-ki-blast.mp4`.
+10. *Capture:* the 2015 laptop and the Raspberry Pi on the desk (a phone shot or a short pan), for Act 1.
 9. *Planned by Ryan:* a whole-game playtest from a new game, filmed, to find and show bugs.
 
 **Video 2 (decided 2026-12-09, Ryan: "just note it for video 2. we will outline it later"):** a chapter-by-chapter

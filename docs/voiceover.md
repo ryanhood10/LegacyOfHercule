@@ -79,6 +79,11 @@ palette of 256 colours, so any new art has to be made out of colours that are al
 sprite memory decided how many enemies could be on screen in the Time Chamber. // And at 60 frames a second the
 processor gets about 280,000 cycles per frame. Two players and a screen full of doubled enemies is right at the edge.
 
+[SHOW: the laptop and the Raspberry Pi on the desk (capture: a phone shot or a short pan)]
+
+And you don't need a powerful machine for any of this. I ran all of it on my laptop from 2015, with a new SSD put in,
+and a Raspberry Pi alongside it to offload some of the work. // [Ryan: say what the Pi took on, in a few words.]
+
 ## 3:45 Act 2: how a game like this works, and how we got in
 
 [SHOW: `LF\Ghidra-Screenrecording.mp4`]
