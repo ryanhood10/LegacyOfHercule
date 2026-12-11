@@ -44,6 +44,8 @@ Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 comm
   ready. We just had to get the finishing tweaks" (shaped for reading in `docs/voiceover.md`).
   The motivation, both halves (Ryan, 2026-12-11): "to test the decompiling features AND to have a co-op game to play
   with my brother, even if it was an old gba game".
+  Final wording (Ryan, 2026-12-11): "...was an old game. so i took the greatest game boy advance game ever made and turned
+  it into co-op. And after two month of work, Dragon Ball Z: The Legacy of Hercule was almost ready." Hard cut to the title.
 - **Show:** the title screen and one player alone (an early run, `F:\DBZYoutube\FirstRun\run01.mkv`-`run05.mkv`), then the co-op twins (`coop01`) and Cell splitting in two
   (`coop05` 0:47), the twelve-frame power-up (`hercule_super_saiyan_short_FINAL`), Super 13's explosion. Hard cut to the
   title.

@@ -23,16 +23,15 @@ the decompiling features AND to have a co-op game to play with my brother, even 
 [SHOW: the title screen and one player alone: an early run, `F:\DBZYoutube\FirstRun\run01.mkv` to `run05.mkv`]
 
 I made this for two reasons. I wanted to test Claude's decompiling features, and I wanted a co-op game to play with my
-brother, even if it was an old Game Boy Advance game. // So I took a game from my childhood, Dragon Ball Z: The Legacy
-of Goku Two, and turned it into co-op. //
+brother, even if it was an old game. //
 
 [SHOW: `LF\coop\coop01-twin-field` pairs on screen, then `LF\coop\coop05-cell-split` 0:47]
 
-That led to more and more changes. //
+So I took the greatest Game Boy Advance game ever made and turned it into co-op. //
 
 [SHOW: `EX\hercule_super_saiyan_short_FINAL.mp4` the power-up, then `EX\super13_unleashed_ANNOUNCEMENT_STYLE.mp4` the explosion]
 
-And two months later, The Legacy of Hercule was almost ready. We just had to get the finishing tweaks in.
+And after two months of work, Dragon Ball Z: The Legacy of Hercule was almost ready.
 
 [SHOW: hard cut to the title]
 
