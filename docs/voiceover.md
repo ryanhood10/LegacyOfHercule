@@ -294,17 +294,32 @@ and Popo in one run. // Frieza's ship grew to three rooms, because I wanted a co
 
 And there's a trophy hall: statues of the playable characters, and each one is a fight.
 
-## 19:00 Act 8: testing a game without playing it
+## 19:00 Act 8: play-testing
 
-[SHOW: `LF\run-tests-timelapse.mp4`, then a tiled screenshot sheet]
+(Ryan, 2026-12-11, rewritten to his framing: "you cant make a game without actually play testing it yourself", what the AI
+can do, what it misses, and the F-key save states for play-testing specific parts.)
 
-You can't replay every scene after every change. So the emulator got turned into a robot. // A text file presses the
-buttons, checks the game's memory, and takes screenshots. 105 of those tests, six at a time, after every change. //
+[SHOW: `LF\run-tests-timelapse.mp4`, then a tiled screenshot sheet from one test]
 
-They catch things like this: a beam got freed from memory while it was still being used, and the game jumped to an
-address that doesn't exist. // And because savestates break every time the game is rebuilt, the robot also makes my
-save points. Every F-key you load to film a scene was built that way, and played through by the robot before I ever
-touched it.
+You can't make a game without actually play-testing it yourself. // The AI can do a lot of it. It runs the game in an
+emulator with no window, presses the buttons, takes screenshots, and reads the game's memory to understand what's going
+on: where the player is, how much health a boss has left, which scene is running. We ended up with over a hundred of
+those tests, and they run after every change. //
+
+[SHOW: a cutscene from the review footage; `LF\coop\coop11-revive`]
+
+But there's a lot it misses. It can't tell if a fight is fun, or way too hard. It can't tell if a cutscene looks
+awkward, like Hercule walking up for his line and then just walking away. // And it can't play like two real people on
+two controllers. A lot of the co-op bugs, like player two not being able to pick things up, only showed up when my
+brother and I played it. //
+
+[SHOW: mGBA with `DROP-INS.txt` beside it; pressing an F key and landing right before a scene]
+
+So I have to play it. But I'm not replaying the whole game every time something changes. // So we use mGBA, the
+emulator, with save states on the F keys. With every new build, the AI makes a fresh set: F1 drops me right before one
+scene, F2 right before a boss, and so on, with a note saying what each one is. Then I load them up and play-test just
+those parts. // Save states break every time the game is rebuilt, so the AI makes new ones each time, and plays each
+one through itself before I load it. That's how every clip in this video was filmed.
 
 ## 20:30 Act 9: cutscenes that move
 

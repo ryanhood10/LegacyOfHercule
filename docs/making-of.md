@@ -187,13 +187,16 @@ Numbers to quote (counted 2026-12-06): 52 days (Oct 16 to Dec 6), about 700 comm
   (`hyperbolic_time_chamber_short_FINAL`, `mr_popo_trial_short_FINAL`). The plan's map sketch (`docs/time-chamber.md` 1)
   as a card.
 
-### 19:00 Act 8: testing a game without playing it (1.5 min)
-- **Say:** you cannot play every scene after every change, so the emulator was turned into a robot: a text file
-  presses buttons, checks memory and takes screenshots. 105 tests, six at a time, after every change.
-- **Bug story:** a beam was freed while still in use, and the game jumped to a nonsense address (`0x1CF51CF0`).
-  Savestates break on every rebuild, which is why the F-key drop-ins exist (the session's eight keys were made that
-  way, each played headless with two players before you loaded it).
-- **Show:** `LF\run-tests-timelapse.mp4` (or `run-tests-screenrecording.mp4`); a tiled screenshot sheet from one test.
+### 19:00 Act 8: play-testing (1.5 min; reframed by Ryan, 2026-12-11)
+- **Say:** "you cant make a game without actually play testing it yourself". What the AI can do: run the game headless,
+  press buttons, take screenshots, read the game's memory to know what is going on; 105 tests after every change. What it
+  misses: whether a fight is fun or too hard, whether a scene looks awkward (Hercule walking up for his line and walking
+  away, 2026-11-05), two real people on two controllers (the co-op bugs from the sessions with his brother: pickups,
+  resting heals, exits). So he plays it, through F-key save states in mGBA made fresh for each build (they break on every
+  rebuild), each played through by the AI first, with `DROP-INS.txt` saying what each key is; that is how every clip in
+  the video was filmed.
+- **Show:** `LF\run-tests-timelapse.mp4` (or `run-tests-screenrecording.mp4`); a tiled screenshot sheet from one test;
+  mGBA with `DROP-INS.txt`, an F key landing right before a scene.
 
 ### 20:30 Act 9: cutscenes that move (1.5 min)
 - **Say:** your rule: never stagnant, every lineup has bodies, fits the story, smooth not overdone. 95 scenes were
