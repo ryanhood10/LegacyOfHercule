@@ -16,13 +16,15 @@ Numbers used (from `docs/making-of.md`, counted 2026-12-06): 52 days, about 700 
 
 ## 0:00 Cold open
 
-(Ryan's open, 2026-12-09, lightly shaped from his words: "i wanted to test claude's decompiling features so i ended up
-modifying an old game from my childhood, and turn it into co-op...")
+(Ryan's open, 2026-12-09 and 2026-12-11, lightly shaped from his words: "i wanted to test claude's decompiling features so i
+ended up modifying an old game from my childhood, and turn it into co-op..."; "the motivator for me to make this was to test
+the decompiling features AND to have a co-op game to play with my brother, even if it was an old gba game")
 
 [SHOW: the title screen and one player alone: an early run, `F:\DBZYoutube\FirstRun\run01.mkv` to `run05.mkv`]
 
-I wanted to test Claude's decompiling features. So I ended up modifying an old game from my childhood, Dragon Ball Z:
-The Legacy of Goku Two, on the Game Boy Advance, and turning it into co-op. //
+I made this for two reasons. I wanted to test Claude's decompiling features, and I wanted a co-op game to play with my
+brother, even if it was an old Game Boy Advance game. // So I took a game from my childhood, Dragon Ball Z: The Legacy
+of Goku Two, and turned it into co-op. //
 
 [SHOW: `LF\coop\coop01-twin-field` pairs on screen, then `LF\coop\coop05-cell-split` 0:47]
 
