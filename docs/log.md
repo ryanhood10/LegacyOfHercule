@@ -2,6 +2,16 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-12: B-roll set 2, the tournament
+
+Ryan filmed set 1; the Time Chamber and Popo requests are closed ("enough footage"). Set 2, `dropins_showcase.py --broll2`, is
+made and played on the `FILM_BOT=1 DEBUG_MENU=1` build itself (the ring cannot be reloaded by a warp, and one ROM needs no
+conversion), installed in `../log2/build/film2/`: the roster, Krillin vs Vegito, Goku vs Majin Vegeta, the two-player
+Rumble's 2 v 2 v 2 start, two champion screens (Champion 2 v 2 Krillin and Piccolo, Legend 2 v 2 Goku and Vegeta: the final's
+win queued in the key), the fighter board at 34 and 35 of 38 (Ryan: "we should definitely have more fighters unlocked at the
+fighter menus"). Found: in a 1 v 1 bracket the other quarterfinals play on screen (an NPC Hercule among them), so a key
+saved by stepping through the screens can land in one of those; the 2 v 2 keys do not.
+
 ## 2026-12-11: B-roll for the making-of (set 1)
 
 The editor's capture list (32 requests) for the cut video. Ryan films alone and no longer as Hercule ("lets use krillin"),

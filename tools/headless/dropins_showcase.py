@@ -7,6 +7,7 @@ usage: python -I tools/headless/dropins_showcase.py PLAY_ROM DEBUG_ROM MENU_SS O
   --unlock   Super Saiyan Hercule's unlock (UNLOCK below): F1 the Shenron wish scene below Dende, F2 after it (B transforms)
   --extra    the making-of's last shots (EXTRA below): F3 West City's mansion deal, F4 the waiting room with the whole roster,
              F5 the three-year skip (Hercule learns the Ki Blast), F6 after it (B fires the Ki Blast)
+  --broll2   the tournament's B-roll (BROLL2 below), on the FILM_BOT=1 DEBUG_MENU=1 build passed as both ROMs
   --broll    the making-of's B-roll (BROLL below), for the FILM_BOT=1 build: co-op fights in new areas, a doubled boss, Krillin
              alone, the Time Chamber in two-player
   --story    the second set: F1-F7 the other showcases (STORY below); F8 and F9 the same
@@ -46,8 +47,9 @@ if video:
 coop = "--coop" in args
 if coop:
     args.remove("--coop")
-if "--broll" in args:
-    args.remove("--broll")
+for a in ("--broll", "--broll2"):
+    if a in args:
+        args.remove(a)
 only = None
 if "--only" in args:
     i = args.index("--only")
@@ -302,7 +304,57 @@ BROLL = dict(
     f7=(chamber2(KRILLIN, VEGETA, 0x40, (1616, 600)), ""),
     f8=(chamber2(KRILLIN, PICCOLO, 0x40 | 0x3F, (1028, 440)), ""),
 )
+# --broll2 (2026-12-12): the tournament's B-roll, made and played on the FILM_BOT=1 DEBUG_MENU=1 build itself (pass it as both
+# ROMs): the ring and its screens cannot be reloaded by a test warp, and one ROM needs no conversion. No Hercule as a player.
+# Test commands (docs/ids.md): 24 force the pool (arg tiers, arg2 bits: 0 story flags ignored, 1 Tien's body for the art-less,
+# 2 everyone unlocked and the record never written: no challenger after a win), 21 the next draw (arg2 0x7E000000 | fighter:
+# the first opponent), 25 start (division | full << 4 | tier << 8; picks 0xFFFF = own characters), 22 op 0 the fight won,
+# 23 the record (0 wipe, 1 set fighter arg2's unlock bit). 0x0203ECFC: nonzero while the screens between fights run.
+TNY_ROOM = warp(15, 15, 168, 306)
+
+
+def tcmd(c, a, b=0):
+    return f"poke32 {ARG} {a:#x}\npoke32 {ARG2} {b:#x}\npoke32 {CMD} {c}\nframes 10\n"
+
+
+def solo(p1, settle=300):
+    return f"p2 off\nmaptest 13\nframes {settle}\npoke8 0x0203F000 {p1}\nframes 10\n"
+
+
+TF_VEGITO, TF_MAJIN_VEGETA, TF_YAMCHA = 49, 30, 0
+LOCKED = (45, 46, 47, 49)   # Janemba, Kid Buu, Gotenks, Vegito (tourney.h's order)
+LEGEND_T, CHAMPION_T, ZF_T, ADEPT_T = 4, 3, 2, 1
+WIN_NEXT = f"stepz 0x0203ECFC 80\n" + tcmd(22, 0)
+BROLL2 = dict(
+    # 9: the waiting room above the director with the whole roster (as --video's F3), one player: 1 v 1, rest the cursor on Vegito
+    f1=(VIDEO["f3"][0], ""),
+    # 9: a Legend 1 v 1 against Vegito, Krillin alone, saved as the ring loads (the announcer, then the fight)
+    f2=(solo(KRILLIN) + TNY_ROOM + tcmd(24, 0x1F, 7) + tcmd(21, 42, 0x7E000000 | TF_VEGITO) + tcmd(25, LEGEND_T << 8, 0xFFFF), ""),
+    # 9: the same against Majin Vegeta (he wore Vegito's body before the fix), Goku alone
+    f3=(solo(GOKU) + TNY_ROOM + tcmd(24, 0x1F, 7) + tcmd(21, 43, 0x7E000000 | TF_MAJIN_VEGETA) + tcmd(25, LEGEND_T << 8, 0xFFFF), ""),
+    # 25: a two-player Royal Rumble (2 v 2 v 2 every round), Z-Fighter: the board of three teams, then six fighters in the ring
+    f4=(duo(KRILLIN, VEGETA) + TNY_ROOM + tcmd(24, 0x1F, 7) + tcmd(25, 2 | ZF_T << 8, 0xFFFF), ""),
+    # 28: a Champion 2 v 2 (four teams), Krillin and Piccolo: the first round won, saved at the final's start with its win
+    # queued, so the final ends as the key loads: the champion's screen
+    f5=(duo(KRILLIN, PICCOLO) + TNY_ROOM + tcmd(24, 0x1F, 7) + tcmd(25, 1 | CHAMPION_T << 8, 0xFFFF) + WIN_NEXT
+        + "stepz 0x0203ECFC 80\nframes 60\n" + f"poke32 {ARG} 0\npoke32 {CMD} 22\n", ""),
+    # 28: a second banner, another team and tier: a Legend 2 v 2, Goku and Vegeta, as F5. (Not a 1 v 1: its other quarterfinals
+    # play out on screen too, an NPC Hercule among them, and a key saved through them landed in one of those, 2026-12-12.)
+    f6=(duo(GOKU, VEGETA) + TNY_ROOM + tcmd(24, 0x1F, 7) + tcmd(25, 1 | LEGEND_T << 8, 0xFFFF) + WIN_NEXT
+        + "stepz 0x0203ECFC 80\nframes 60\n" + f"poke32 {ARG} 0\npoke32 {CMD} 22\n", ""),
+    # 26: the unlock board in the courtyard, Gohan alone below it, most of the roster unlocked (Ryan, 2026-12-12: "we should
+    # definitely have more fighters unlocked at the fighter menus. that would bring more discussion"): F7 all but Janemba, Kid
+    # Buu, Gotenks and Vegito, F8 the same with Vegito unlocked (the count goes up by one); bits of fighters that are not
+    # unlockable are set too and ignored by the board's count
+    f7=(solo(GOHAN) + warp(15, 13, 64, 196) + tcmd(23, 0) + "".join(tcmd(23, 1, f) for f in range(TF_VEGITO) if f not in LOCKED), ""),
+    f8=(solo(GOHAN) + warp(15, 13, 64, 196) + tcmd(23, 0) + "".join(tcmd(23, 1, f) for f in range(TF_VEGITO + 1) if f not in LOCKED[:3]), ""),
+)
 SOLO = set()
+if "--broll2" in sys.argv:
+    STATES = BROLL2
+    coop = True
+    SOLO = {"f1", "f2", "f3", "f7", "f8"}
+    NOASK = set(BROLL2)
 if "--broll" in sys.argv:
     STATES = BROLL
     coop = True
