@@ -7,6 +7,8 @@ usage: python -I tools/headless/dropins_showcase.py PLAY_ROM DEBUG_ROM MENU_SS O
   --unlock   Super Saiyan Hercule's unlock (UNLOCK below): F1 the Shenron wish scene below Dende, F2 after it (B transforms)
   --extra    the making-of's last shots (EXTRA below): F3 West City's mansion deal, F4 the waiting room with the whole roster,
              F5 the three-year skip (Hercule learns the Ki Blast), F6 after it (B fires the Ki Blast)
+  --broll    the making-of's B-roll (BROLL below), for the FILM_BOT=1 build: co-op fights in new areas, a doubled boss, Krillin
+             alone, the Time Chamber in two-player
   --story    the second set: F1-F7 the other showcases (STORY below); F8 and F9 the same
   --review   the cutscene pass's open review items on F1-F7 (REVIEW below)
   PLAY_ROM   the play ROM (`make`); DEBUG_ROM the same source with DEBUG_MENU=1, MENU_SS its debug-menu state
@@ -44,6 +46,8 @@ if video:
 coop = "--coop" in args
 if coop:
     args.remove("--coop")
+if "--broll" in args:
+    args.remove("--broll")
 only = None
 if "--only" in args:
     i = args.index("--only")
@@ -259,6 +263,51 @@ EXTRA = dict(
 NOKI = {"f5"} if "--extra" in sys.argv else set()   # the Ki Blast is learned in the scene: the states' bit below left off
 if "--extra" in sys.argv:
     STATES = EXTRA
+# --broll (Ryan, 2026-12-11: the making-of editor's B-roll requests, filmed alone on the FILM_BOT=1 build, where player 2 is
+# on autopilot (src/coop/filmbot.c); "lets not film as having a player as hercule anymore", "lets use krillin"). Krillin is
+# slot 6. Two-player mode, no question on load, except F5 (one player, no question either).
+KRILLIN, GOKU = 6, 4
+
+
+def duo(p1, p2, maptest=13, preset="", settle=200):
+    return ("p2 0\n" + (f"preset {preset}\n" if preset else "") + f"maptest {maptest}\nframes {settle}\npoke8 0x0203F000 {p1}\n"
+            + f"poke8 0x0203FF84 {p2}\n")
+
+
+CH_WAIT = "+143 +144 +148 +149 +151 +154 +157"   # the ten-day wait (dropins_test.py's chamber())
+
+
+def chamber2(p1, p2, lights=0, spot=None):
+    t = duo(p1, p2, 263, CH_WAIT) + "frames 30\n"
+    if lights:
+        t += f"poke8 FLAGS+0x3F {lights:#x}\n"
+    t += warp(9, 3, 96, 160, 150) + "keys 0x40\nframes 20\nkeys 0\nkey 1 6\nframes 90\nkey 1 6\nwaitmap 15 18 600\nframes 260\n"
+    if spot:
+        t += warp(15, 18, *spot)
+    return t
+
+
+BROLL = dict(
+    # 30: co-op fights in three new-looking areas (survey 2026-12-11: enemies at the map's spawn with two players)
+    f1=(duo(KRILLIN, PICCOLO) + warp(3, 11, 320, 528), ""),       # Northern Wastelands, 14 enemies
+    f2=(duo(VEGETA, KRILLIN) + warp(13, 3, 176, 464), ""),        # Snowy Highlands, 18 (the red bandits)
+    f3=(duo(KRILLIN, GOKU) + warp(12, 2, 232, 296), ""),          # Tropical Islands, 24
+    # 27: a doubled boss somewhere new: the Mushroom Cavern's dragon and its twin
+    f4=(duo(TRUNKS, KRILLIN) + warp(4, 62, 184, 168), ""),
+    # 31: one player somewhere new: Krillin alone on the Tropical Islands' south shore
+    f5=(begin(KRILLIN, 13) + warp(12, 14, 40, 384), ""),
+    # 4: the Time Chamber in two-player: F6 the open area at its start (the hub; EXIT for request 7), F7 at Frieza's ship (his
+    # lever, the throne room: the boss with a partner), F8 six lights out at the portal (Mr. Popo)
+    f6=(chamber2(KRILLIN, GOHAN), ""),
+    f7=(chamber2(KRILLIN, VEGETA, 0x40, (1616, 600)), ""),
+    f8=(chamber2(KRILLIN, PICCOLO, 0x40 | 0x3F, (1028, 440)), ""),
+)
+SOLO = set()
+if "--broll" in sys.argv:
+    STATES = BROLL
+    coop = True
+    SOLO = {"f5"}
+    NOASK = set(BROLL)
 keys =[k for k in STATES if only is None or k in only]
 
 shutil.copy(menu, os.path.join(work, "menu.ss"))
@@ -267,6 +316,8 @@ for i, n in enumerate(keys):
     text += ("load menu.ss\n" if i else "") + STATES[n][0] + f"shot dbg_{n}\nmap\npeek {SCENE} 1\nssave {W('d' + n + '.ss')}\n"
 log = run("dbg", dbg, text, os.path.join(work, "menu.ss"))
 print("\n".join(l for l in log.splitlines() if l.startswith("map ") or l.startswith("03001fdc")))
+spots = [tuple(int(v) for v in re.match(r"map zone (\d+) area (\d+) var \d+ player (\d+),(\d+)", l).groups())
+         for l in log.splitlines() if l.startswith("map zone")]
 run("conv", play, "".join(f"load {W('d' + n + '.ss')}\nframes 1\nssave {W(n + '.ss')}\n" for n in keys))
 
 PARTY_ADDR = 0x0203F000
@@ -299,10 +350,18 @@ PLAYERS = players_addr()
 for n in keys:
     fill(n)
     if coop:
-        # two-player mode, no question (players.c: magic, then mode 2)
-        run(n + "_two", play, f"load {W(n + '.ss')}\npoke32 0x{PLAYERS:08X} 0x91A7E250\npoke32 0x{PLAYERS + 4:08X} 2\nssave {W(n + '.ss')}\n")
+        # two-player mode, no question (players.c: magic, then mode 2); --broll's one-player keys mode 1
+        mode = 1 if n in SOLO else 2
+        run(n + "_two", play, f"load {W(n + '.ss')}\npoke32 0x{PLAYERS:08X} 0x91A7E250\npoke32 0x{PLAYERS + 4:08X} {mode}\nssave {W(n + '.ss')}\n")
     elif n not in NOASK:
         run(n + "_ask", play, f"load {W(n + '.ss')}\npoke32 0x{PLAYERS:08X} 0x91A7E250\npoke32 0x{PLAYERS + 4:08X} 0\nssave {W(n + '.ss')}\n")
+if "--broll" in sys.argv:
+    # the map loaded again on the play ROM before the save (2026-12-11): a two-player state made on the debug ROM kept objects
+    # with the debug ROM's code addresses (player 2's panel and the like), and the first time the autopilot made player 2 act
+    # the play ROM jumped to e55ec002 (film of F2, the snow). A test warp to the same spot respawns everything on the play ROM.
+    for n, (z, a, x, y) in zip(keys, spots):
+        run(n + "_rewarp", play, f"load {W(n + '.ss')}\n" + ("p2 off\n" if n in SOLO else "p2 0\n") + warp(z, a, x, y, 300)
+            + f"p2 off\nssave {W(n + '.ss')}\n")
 for n in keys:
     path = os.path.join(out, f"{BASE}.ss{n[1:]}")
     shutil.copy(os.path.join(work, n + ".ss"), path)

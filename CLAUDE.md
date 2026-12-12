@@ -102,6 +102,7 @@ Bash with the PATH above. Python one-offs that read untrusted files run with `py
 | `BUU=0` | leave out the sprites converted from Buu's Fury (they need `roms/buu.gba`) |
 | `P2_MODE` | player 2's input transport |
 | `SSJ_TEST=1`, `A16_TEST=1`, `KR_TEST=1`, `SSJ2_TEST=1`, `STORY_TEST=1` | test triggers and autopilots (`docs/testing.md`) |
+| `FILM_BOT=1` | filming only: player 2 always present and on autopilot (`src/coop/filmbot.c`), so Ryan can film co-op alone; never the play ROM |
 | `*_SPRITE`, `*_PORTRAIT` | ids of generated art (defaults and owners in `docs/ids.md`) |
 
 ## Test (full recipes in docs/testing.md)

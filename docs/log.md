@@ -2,6 +2,16 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-11: B-roll for the making-of (set 1)
+
+The editor's capture list (32 requests) for the cut video. Ryan films alone and no longer as Hercule ("lets use krillin"),
+so the Hercule-only requests (22 the pose, 23 the gun, 24 the old moustache, 29 the transformation) are dropped. Built:
+`FILM_BOT=1` (player 2 on autopilot, `src/coop/filmbot.c`, `docs/testing.md` "Filming co-op alone"), `dropins_showcase.py
+--broll` (F1-F3 co-op fights in the Northern Wastelands, Snowy Highlands and Tropical Islands, F4 the Mushroom Cavern dragon
+and its twin, F5 Krillin alone, F6-F8 the Time Chamber in two-player: Popo's carpet tour and the exit, Frieza's ship, Popo),
+installed in `../log2/build/film/`; `tools/headless/demo_readout.py` for the terminal recording. Found: a debug-ROM key's
+two-player state crashes on the play ROM once player 2 acts, unless the map is loaded again there (fixed in `--broll`).
+
 ## 2026-12-07
 
 - **The making-of video: the Time Chamber and Mr. Popo get their own act (Ryan: "maybe we should talk more about building mr

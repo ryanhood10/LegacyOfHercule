@@ -1877,3 +1877,18 @@ zone 4 area 50's line. A Map Test's ability gate is 0: `poke32 0x0300208C 1` bef
 Traps when editing it: the runner's `NAME+OFFSET` takes one offset; `load` leaves variables as they were, so `deref P2` again after a
 map change; text timing counts (a press while a line prints is another press), so keep cycles the same length; Map Test 7's and 13's
 barrier items for two players shift the random draws (`pickup.txt`'s drop count).
+
+## Filming co-op alone (FILM_BOT, 2026-12-11)
+
+For the making-of's B-roll Ryan films two-player shots by himself. `make BUILD=build/fp FILM_BOT=1` (and `BUILD=build/fd
+FILM_BOT=1 DEBUG_MENU=1` for the keys' debug ROM, its `menu.ss` from `mkmenu.txt`) builds a ROM where player 2 is always
+present and driven by `src/coop/filmbot.c`: he follows player 1, walks to the enemy nearest him within 120 px of player 1,
+punches in reach (bodies collide at about 32 px, so "in reach" is level and up to 38 px off), steps out of melee swings and
+falls back below a third of his HP. A real player 2 pad takes over while it sends buttons; scenes, the solo fights, the
+revive and menus are not driven. No state of its own (the party RAM's sections stay as they are).
+Keys: `python -I tools/headless/dropins_showcase.py build/fp/log2-coop.gba build/fd/log2-coop.gba build/fd/hl/menu.ss
+build/fk --broll [--film]`, installed apart from the play ROM in `../log2/build/film/` with its own `DROP-INS.txt`.
+**A two-player key made on the debug ROM must load its map again on the play ROM before the save** (`--broll` does): the
+first film of the snow key crashed at frame 46 (pc e55ec002) once the autopilot made player 2 act; the same state ran clean
+on the debug ROM and after a test warp on the play ROM. Objects made on the debug ROM (player 2's panel and the like) kept its
+code addresses; the warp respawns them.

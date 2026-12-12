@@ -212,6 +212,7 @@ void enemies_init(void);                                   // build the vtable c
 Entity *coop_target(Entity *e, Entity *p1, Entity *p2);    // which player an enemy should see this frame
 void obj_entity_low(Entity *e);                               // objroom.c: an entity's body block at OBJ VRAM's free run's low end
 int is_coop_enemy(const Entity *e);
+u16 film_bot_pad(void);              // filmbot.c (FILM_BOT=1 builds): player 2's autopilot for filming alone
 int is_any_enemy(const Entity *e);    // a field enemy in one-player play too (stock class), a boss, a tournament fighter
 void p2_pickup_tick(void);            // pickup.c: every input poll, player 2 takes dropped food he stands on
 void regen_hit(int k);                // regen.c: player k (0 / 1) was hit: no resting for a while

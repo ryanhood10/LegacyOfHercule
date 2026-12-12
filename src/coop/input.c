@@ -175,6 +175,9 @@ void input_poll_hook(InputSystem *in) {
         if ((~raw & (KEY_L | KEY_R)) == (KEY_L | KEY_R)) controller_main();
     }
 #endif
+#ifdef FILM_BOT
+    if (!(g_p2_remote & 0x8000)) g_p2_remote = 0x8000;   // filmbot.c: player 2 present, the autopilot is his pad
+#endif
     u16 now = (u16)~raw;
     u16 p1 = now;
     u16 p2 = p2_source(now, &p1);
@@ -192,6 +195,9 @@ void input_poll_hook(InputSystem *in) {
     default: break;
     }
     if (companion_active()) p2 = companion_pad();   // companion.c: old Hercule follows player 1
+#ifdef FILM_BOT
+    if (!p2 && !coop_solo() && !companion_active()) p2 = film_bot_pad();   // filmbot.c: no buttons from a real pad
+#endif
     revive_input(&p1, &p2);                // revive.c: a downed player's pad, the partner's A beside the body
 #ifdef A16_TEST
     if (coop2.a16_bot && s13.boss && is_s13(s13.boss) && s13.boss->hp > 0) {   // Super Android 13
