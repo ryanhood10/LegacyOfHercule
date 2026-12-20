@@ -2,6 +2,17 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-19: release fixes (rel-fix)
+
+The release audit's open items, done in `log2-rel-fix` and merged. Dende's finale question no longer offers the dropped
+Buu's Fury campaign: "DENDE: Are you ready to see how it all ends?" / "Are you sure?  This plays the ending."
+(`gen_postgame.py`; Ryan: "keep Dende's new lines"). Power-on now zeroes all our EWRAM (`coop_ram_power_on`, from
+`coop_init_once`'s first run, then Party_Init again): the stock boot clears IWRAM only, and junk there on real hardware ran
+a test command or put in a phantom player 2 (`poweron.txt`; clearing earlier, in `party_init_hook`, moved the boot a frame
+and changed frame-seeded tests). The Super 13 stuck screen was not reproduced in 80 runs (`summit_ssj.txt`, not in
+`regfull.sh`: 11 minutes); ki does not drain during scenes. The ending back to the title then Load / New Game
+(`ending_title.txt`) and player 2 joining mid-scene (`p2_join_scene.txt`) are clean. Details in `docs/testing.md`.
+
 ## 2026-12-19: the trophy hall has six statues
 
 Ryan, asked whether to give Hercule and Android 16 trophy quests or drop their pedestals: "Remove the pedestals". Their

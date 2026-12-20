@@ -299,8 +299,7 @@ the place.
   repaired Android 16 go back to Dr. Gero's lab.
 - **Also during the ten days:** Master Roshi's gym and sparring at his dojo, and Cooler on New Namek.
 - **After the story:** the wishes on Kami's Lookout, the Arctic, Super Android 13, and the ending (Dende asks
-  whether to begin Peace Times).
-  <!-- TODO(lead): Dende's question still names "Buu's Fury" in tools/gen_postgame.py ("Enter Peace Times and start Dragon Ball Z: Buu's Fury co-op?"); the Buu campaign is dropped. Fix the line in the release build or describe it here. -->
+  whether you are ready to see how it all ends). After the ending the game goes back to the title screen.
 
 ## 10. Good to know
 
@@ -324,7 +323,6 @@ the place.
   and the bosses' health and damage on each difficulty. Tell us what feels wrong.
 - **The trophy hall with two players** has not been played: a statue sends one fighter whatever the player count.
 - **Saves from the original game** do not work with this mod (section 3).
-<!-- TODO(lead): add any open items the release audit (docs/release.md) or the fix pass (rel-fix) leave open. -->
 
 To report a problem, say what you did, where you were, and whether you played alone or with two players.
 <!-- TODO(lead): where players report problems (the itch.io page or the GitHub release repo's issues). -->
