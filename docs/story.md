@@ -7,13 +7,19 @@ and `*.lscript` (format in `docs/scripts.md`, applied in the order listed in `da
 "story"). Game facts come from the script dump (`python tools/script_dump.py map ZONE AREA`, all
 maps in `build/scripts/` after a full dump), the quest table and Ghidra.
 
-## 0. Status and how to resume (2026-10-21; update 2026-10-31)
+## 0. Status and how to resume (2026-10-21; update 2026-10-31; 2026-12-19)
+
+**2026-12-19: the public release (`docs/release.md`).** The story is finished as it stands: it ends with the Cell saga
+and its post-game. The Buu's Fury campaign (section 6) was dropped on 2026-12-06 (Ryan: "it would take too much time
+and we have another project to do"); the no-reveal rule stays as it is. Super Saiyan Hercule is learned at the end of the
+Shenron wish scene (2026-12-07, `docs/hercule.md` 3b). Since 2026-11-05 the Time Chamber mode replaces the training
+waves (`docs/time-chamber.md`). Where the older notes below say the Buu phase is next, this paragraph holds.
 
 **Since 2026-10-21 (2026-10-31):** the story is as below; the work since has been the World Tournament on Papaya
 Island (`docs/tournament.md`: planned 2026-10-24, built and play-tested from 2026-10-25, its team combos added
 2026-10-31 in section 25). The drop-ins are F1-F9 (F8 Papaya Island early in the story, F9 the waiting room with
 every tier open; `build/play/DROP-INS.txt`). Next is Ryan's playtest notes on the tournament, then its open points
-(`docs/tournament.md` 24); the Buu's Fury phase (section 6) is still the story's next step.
+(`docs/tournament.md` 24); the Buu's Fury phase (section 6) was then the story's next step (dropped 2026-12-06).
 
 **Mode: playtest.** Everything through the post-game is built and tested headless, in co-op and with
 one player. Ryan is playing it alone (mostly as Krillin) through the drop-in savestates F1-F7 in
@@ -24,7 +30,7 @@ clash / tougher Cells and Juniors, Super 13's health and transformation, Goku's 
 16 selectable until the Games, the dojo, Super Saiyan 2 Gohan's speed, duel endings, Android 16's
 moves, the big Saiyan ship with its door and the cast riding along). Not yet played by people: two
 players together, and whether the new difficulty numbers feel right. Next: more playtest feedback,
-then the Buu's Fury phase (section 6), planned in chat.
+then the Buu's Fury phase (section 6), planned in chat (dropped 2026-12-06).
 
 **Offered polish, all wanted since 2026-11-01 (the plan: `docs/perfect-pass.md` 3; build after the two-player playtest):** the story's lead
 missing from scenes other than the Frieza stretch when someone else plays; the Gero rubble and bunker
@@ -121,7 +127,7 @@ looked at:
 | 8 | Ten-day wait: Roshi's 2v2 gym and the animal-ninja finale (4f) | any (save pad) | `ch8_gym` | merged 2026-10-18 |
 | 8 | Cooler with his Namekian servant, Piccolo gate (4f) | any | `ch8_cooler` | merged 2026-10-18 |
 | 8 | Roshi's dojo sparring, players 1 v 1 (4g) | the two players | `wait_spar` | merged 2026-10-19 |
-| 8 | Time Chamber training waves, ten rounds (4g); since 2026-11-05 the Time Chamber mode (`docs/time-chamber.md`: phases 1-3 built, the rounds retired) | any | `wait_chamber`, `chamber` | merged 2026-10-19; mode on `nb-chamber` |
+| 8 | Time Chamber training waves, ten rounds (4g), **retired 2026-11-05**: the Time Chamber mode replaces them (`docs/time-chamber.md`: the open area, six rooms, Mr. Popo; the trophy hall behind the same door, 14) | any | `wait_chamber`, `chamber`, `chamber_popo`, `trophy` | waves merged 2026-10-19; the mode merged 2026-11-05 |
 | 8 | Broly side chapter (4g) | Vegeta / Trunks on arrival, any of the trip's five | `broly` | merged 2026-10-19 |
 | 8 | "Gero's computer": Krillin + 16 back to the lab, two 19s, ends as Krillin + Hercule (4g) | Krillin / Android 16 | `ch9_gero` | merged 2026-10-19 |
 | 9 | The Cell Games: solo fights, the Cell Juniors, Goku names Hercule, the beam struggle, Super Saiyan 2 Gohan joins (4h) | per fight, each player alone (4h) | `cell_games` | built 2026-10-19 |
@@ -135,7 +141,7 @@ built (`docs/story-archive.md`).
 **Open (next, Ryan in chat):**
 
 - Ryan's playthrough: what he wants changed once he has played it (the numbers below are ours).
-- The Buu's Fury phase (section 6). Also section 7.
+- ~~The Buu's Fury phase (section 6)~~ (dropped 2026-12-06). Also section 7.
 
 **Numbers Ryan may want to change (our tuning, not his):** Kami's boost (+3 levels and a full
 refill); the gym duos (stats 106 + 98 and 64 + 64, also fought in single-player); Broly 8000 HP
@@ -144,7 +150,7 @@ win's 20000 EXP; the bunker's two 19s at 3600 HP (23/17/16 each); Android 16 as 
 level with 1.5x his strength and endurance; the generator scenes and the home scene's lines in the
 16 chapter.
 
-**Reward ideas for the training waves (not built, for Ryan):** a full HP / EP refill between rounds;
+**Reward ideas for the training waves (moot: the waves were retired 2026-11-05; the Time Chamber mode pays its own rewards):** a full HP / EP refill between rounds;
 a one-time +3 capsule or Senzu bean the first time "Training completed!" is reached; a bonus round 11
 of Cell Juniors (stat 26, already a regular-sized sprite). Today the waves pay EXP from kills only.
 
@@ -822,6 +828,10 @@ shop, a city-defence mission. No player-count setting: one player is playing wit
 (built 2026-10-20, `docs/coop-design.md` "One player").
 
 ## 6. Buu's Fury (phase 2; decided 2026-11-01: chapters inside our ROM, not a separate ROM; facts in `docs/story-buu-rom.md`)
+
+**Dropped 2026-12-06** (Ryan: "it would take too much time and we have another project to do"). Kept below as the record.
+Its imported art stays in the release (`docs/release.md`). Dende's post-game question still names Buu's Fury
+(`tools/gen_postgame.py`).
 
 - The aura from the Cell Games is real; when Goku needs a fusion partner against Buu, Hercule is
   the one there: a new row and sprite for the fused form in the Buu ROM. Vegito stays for Janemba

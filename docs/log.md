@@ -1293,11 +1293,15 @@ two-player state crashes on the play ROM once player 2 acts, unless the map is l
 - Unexplained crash on the stock ROM reported by Ryan ("jumped to invalid address 27994586"),
   parked until it recurs (`docs/testing.md` has the GDB recipe to catch it).
 - Lua frame callbacks never fire in the SDL fork (helpers are Windows-mGBA only).
-- Super Saiyan Hercule: icon for the ability, aura/flash on transform, EP drain and revert rules,
-  Hercule-specific SSJ moveset; the game's own transformed-state handling only runs for the active
+- ~~Super Saiyan Hercule: icon for the ability, aura/flash on transform, EP drain and revert rules,
+  Hercule-specific SSJ moveset~~ (built: his own icon pair, the stock Super Saiyans' drain and revert for both players
+  (2026-11-01), the drawn power-up and aura (2026-12-05), unlocked at the wish scene (2026-12-07); his moves stay his
+  own: `docs/hercule.md` 3b). Still true: the game's own transformed-state handling only runs for the active
   player (opcode 73 refreshes player 1's entity only; `p2_refresh_sprite` covers player 2).
-- Story: the Cell Games and the ending are built; the Buu phase is next, after the tournament's playtest
-  (`docs/story.md` section 0).
+- ~~Story: the Cell Games and the ending are built; the Buu phase is next~~ (the Buu campaign was dropped
+  2026-12-06; the game ends with the Cell saga and its post-game. Dende's question still names Buu's Fury:
+  `tools/gen_postgame.py`).
 - Removed from the wait (2026-10-18): the arctic Android 13 encounter (`ch8_arctic`), held for after Cell;
   stat 114 and flag 376 are unused.
-- Training waves: rewards beyond EXP are Ryan's call (ideas in `docs/story.md` 4g).
+- ~~Training waves: rewards beyond EXP are Ryan's call~~ (the waves were retired 2026-11-05 for the Time Chamber
+  mode, whose rooms, jars and Mr. Popo pay rewards: `docs/time-chamber.md` 12).
