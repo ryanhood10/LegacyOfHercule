@@ -1283,12 +1283,14 @@ python tools/headless/st_expect.py tools/headless/ending_title.txt build/<dir>/l
 ```
 
 Dende's question (yes, yes) plays the talk show, the credits and the epilogue, and `ReturnToTitleScreen` brings the title back.
-Four runs (23 checks, about 4 minutes, in `regfull.sh`), each from the town's pad saved to slot 1 with the finale's flags (`+382 +483`):
+Four runs (28 checks, about 4 minutes, in `regfull.sh`), each from the town's pad saved to slot 1 with the finale's flags (`+382 +483`):
 the ending with player 2 in, then Load and B (two players): a new player 2 on `g_p2_vtable`, the town; the same, then New Game
 (Down, A) and B: player 2 in the prologue; the ending alone, then Load with player 2's pad turned on and B: he joins; the ending
-alone, New Game, A: one player (`coop.p2` is then old Hercule, the prologue's companion). On the title `coop.p2` reads 0. After
-the epilogue's map (`mashmap 1 2`) thirteen A presses 150 frames apart reach the title in both modes (The End, Thanks for
-playing!, the intro video, the title). Clean on the first run (2026-12-19): nothing to fix.
+alone, New Game, A: one player (`coop.p2` is then old Hercule, the prologue's companion). On Select Game `coop.p2` reads 0. The
+players' mode byte (`players.c`, 0x0203FA48) is poked nonzero after the Map Test; after the epilogue's map (`mashmap 1 2`)
+`stepz 0x0203FA48 60` presses A every 100 frames (The End, Thanks for playing!, the intro video, the title) until Select
+Game's slot load clears it (`players_reset`). A fixed count of presses broke when the boot's timing moved by a frame (the
+power-on clear's first try). Clean (2026-12-19): nothing to fix.
 
 ## Super Saiyan ki out in a scene (headless, 2026-12-19, branch `rel-fix`)
 
