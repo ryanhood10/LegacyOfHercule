@@ -500,6 +500,84 @@ def st09_cell_games(s):
     s.save_at_pad(tag="s09")
 
 
+def a_both(s, n, gap=100):
+    """n presses of A, player 2's pad held with player 1's (postgame.txt's rhythm); one pad alone"""
+    for _ in range(n):
+        s.out(*(["p2 1", "key 1 6", "p2 0"] if s.two else ["key 1 6"]), f"frames {gap}")
+
+
+def dende(s):
+    """from just below Dende on the Lookout (zone 9 area 1, record 4 at (760, 416)), facing him"""
+    s.warp(9, 1, 760, 448, 200)
+    s.out("key 0x40 12", "frames 30")
+
+
+def st10_wishes(s):
+    """The post-game on the Lookout (data/story/postgame): Dende's wishes (flag 381), Super Saiyan Hercule woken (480; his slot 5
+    learns the form, docs/hercule.md)."""
+    dende(s)
+    a_both(s, 121)
+    s.shot("s10_wished")
+    s.flag(381)
+    s.flag(480)
+    s.out("echo == Hercule learned Super Saiyan (slot 5 flags 0x20)", "echo EXPECT 0203f0ac: \\w{6}[2367abef]\\w", "peek 0x0203F0AC 1")
+    s.save_at_pad(tag="s10")
+
+
+def st11_arctic(s):
+    """The Arctic summit (data/story/arctic_summit): the scene, Super 13 (stat 145, won by the test win), the explosion (flag 382)."""
+    s.warp(15, 8, 0x150, 0x1D0, 240)
+    if s.two:
+        s.out("p2 0x40")
+    s.out("key 0x40 40")
+    if s.two:
+        s.out("p2 0")
+    s.out("frames 30")
+    a_both(s, 10)
+    s.out("poke32 CG 0xCE11CA3E", "poke8 CG+5 146", "poke8 CG+6 0", "stepz CG+5 60", "echo EXPECT \\w+: 00", "peek8 CG+5 1")
+    a_both(s, 10)
+    s.shot("s11_summit")
+    s.out("frames 200", "map")
+    s.flag(382)
+    s.out("mash 10 100", "frames 200", "map")
+    s.save_at_pad(tag="s11")
+
+
+def st12_finale(s):
+    """The finale on the Lookout: Dende's question (no: still on the Lookout; sure: flag 483), the epilogue in the future city (zone 1
+    area 2), the credits, back to the title (the game's own Select Game screen)."""
+    dende(s)
+    a_both(s, 36)
+    s.shot("s12_finale")
+    s.flag(483)
+    s.out("map")
+    dende(s)
+    a_both(s, 1)
+    s.out("frames 120", "frames 120")
+    s.shot("s12_question")
+    s.out("key 2 6", "frames 150", "frames 120")
+    s.on_map(9, 1)
+    dende(s)
+    a_both(s, 1)
+    s.out("frames 120", "frames 120", "frames 150")
+    s.shot("s12_sure")
+    s.out("frames 300", "mashmap 1 2 400")
+    s.on_map(1, 2)
+    for i in range(14):                         # the epilogue's lines one press at a time, "The End. Thanks for playing!", the intro
+        s.out("key 1 6", "frames 150")
+        if i % 2:
+            s.shot(f"s12_end{i}")
+    s.out("frames 300")
+    s.shot("s12_title")
+    s.out("echo == the title after the ending: Start, then the players question", "key 8 6", "frames 300", "map")
+    s.shot("s12_start")
+    s.out("key 1 6" if not s.two else "key 2 6", "frames 120")
+    s.shot("s12_answered")
+    s.out("key 1 6", "frames 300", "map")
+    s.shot("s12_playing")
+    s.end_done = True                           # no save of its own: the ending does not write the cartridge
+
+
 STAGES = [("00_new_game", st00_new_game), ("01_ch1_present", st01_ch1_present),
           ("02_ch2_west_city", st02_ch2_west_city),
           ("03_ch3_vegeta", st03_ch3_vegeta),
@@ -507,7 +585,8 @@ STAGES = [("00_new_game", st00_new_game), ("01_ch1_present", st01_ch1_present),
           ("05_ch5_lookout", st05_ch5_lookout),
           ("06_ch6_basement", st06_ch6_basement), ("07_ch7_cell", st07_ch7_cell),
           ("08_gero_computer", st08_gero_computer),
-          ("09_cell_games", st09_cell_games)]
+          ("09_cell_games", st09_cell_games),
+          ("10_wishes", st10_wishes), ("11_arctic", st11_arctic), ("12_finale", st12_finale)]
 
 
 def main():
@@ -576,7 +655,8 @@ def main():
         want = s.saved_map
         print(f"  sav {os.path.basename(sav)}: slot 0 checksum {'good' if good else 'BAD'}, map {blk[2]}/{blk[3]}, "
               f"player 1 slot {blk[0]}, flags set {sum(bin(b).count('1') for b in blk[0x108:0x108 + 0x66])}")
-        if not good or (want and (blk[2], blk[3]) != want) or (i and open(sav, 'rb').read() == open(prev, 'rb').read()):
+        if not good or (want and (blk[2], blk[3]) != want) or \
+                (i and not getattr(s, "end_done", False) and open(sav, 'rb').read() == open(prev, 'rb').read()):
             print(f"FAIL {name}: the save in {sav} is not this stage's (want map {want})")
             fails.append("sav")
         if r.returncode or fails or "ALIVE" not in log:
