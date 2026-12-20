@@ -355,6 +355,7 @@ void coop_init_once(void) {
         if (coop.code_id != (u32)coop_init_once) build_vtables();
         return;
     }
+    coop_ram_power_on();   // input.c: a no-op once party_init_hook has cleared at this boot
     coop.magic = COOP_MAGIC;
     coop.p2 = 0;
     coop.control = 0;

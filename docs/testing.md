@@ -29,6 +29,7 @@ inspection goes through the GDB stub.
 | Team combos: the leftovers | the kits' own moves in their colours filmed, Android 16 and Super 13 held as bystanders, Cell Jr.'s copies' facings |
 | Gero's computer / Broly chapter / Time Chamber waves and Roshi's sparring | the three ten-day-wait features, end to end |
 | Hercule's beam pose | a sprite pose seen in a stock scene, other facings, player 2 in a control state |
+| Power-on junk | our EWRAM full of junk at power-on (real hardware): cleared before use |
 | Soft reset | A+B+Select+Start then a load (two players, one player) or a new game; the stale player-2 crash it fixed |
 | Several fork instances at once (slots) | running the WSL fork beside other sessions |
 | WSL fork (wide ROM), Fork helpers | real-time play, the wide view, gdb peeks, pad keys, teleport |
@@ -1259,6 +1260,20 @@ meter PARTY+8 := 0. `S` = `find S 0x53534A48` (`.party.ssj`, `docs/ids.md`).
 - C3 used `reset` (a power cycle) while a soft reset then a load crashed (fixed 2026-11-01, "Soft reset" below); it
   is the soft reset again. `ssj2_save.txt` (an `SSJ2_TEST` build, not in `regfull.sh`) uses the soft reset too.
 - `SSJ_TEST=1` builds: player 2's Start uses ability 18 (`input.c`).
+
+## Power-on junk (headless, 2026-12-19, branch `rel-fix`)
+
+```
+python tools/headless/st_expect.py tools/headless/poweron.txt build/<dir>/log2-coop.gba --out build/<dir>/hl --cols 2
+```
+
+No savestate: the runner boots the `DEBUG_MENU=1` ROM, and the script's pokes before the first `frames` land in RAM before the
+first instruction runs (the stock boot never clears our EWRAM: `docs/coop-design.md` "Power-on clears our RAM too"). Junk
+in every region of ours, `coop2.cmd` 5 (a warp), both pad words with bit 15; then the intro skip, the debug menu, a Map
+Test in the town. 15 checks (about 2 minutes, in `regfull.sh`): the junk gone, the party block as `Party_Init` wrote it,
+no warp, no player 2. Before the fix 10 failed (the menu was still reached). To probe what the boot writes before a
+hook, `breakpc <hook> 20000000` from boot, then `peek 0x0203E900 1472`. The same pokes in front of
+`prologue_companion.txt` on the play ROM gave the clean run's lines.
 
 ## Soft reset (headless, 2026-11-01, branch `pp-reset`)
 

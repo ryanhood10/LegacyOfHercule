@@ -181,6 +181,16 @@ from `coop.sym`). See also `ents.lua` and `force.lua` below.
   crashed: `docs/testing.md` "Soft reset"). `input.c` `soft_reset` now zeroes `__coop_ram_start`..`__coop_ram_end`
   (`coop.ld`: `comboram` 0x0203EA00 to the end of EWRAM, every region of ours) and then resets, so the next boot sees
   the RAM of a power cycle. A debugger jump to the ROM entry (`tools/fork` `reset.sh`) still skips it.
+- **Power-on clears our RAM too (2026-12-19, release audit).** mGBA zeroes RAM at power-on; real hardware and some
+  emulators need not, and the stock boot never clears our range (crt0 at `0x080000C0` DMA-clears IWRAM from
+  `0x03000E7C` and copies the code to `0x03000000`, nothing in EWRAM; junk poked into `0x0203E900..0x0203FFFF` before
+  the first frame is still there at main's `Party_Init` (our `party_init_hook`, about 60 instructions after the reset)
+  and at the first `coop_init_once`). Junk there ran a test command (`coop2.cmd`), put a phantom player 2 in (bit 15
+  of `g_p2_remote`) or replaced player 1's buttons (`g_p1_remote`). `input.c` `coop_ram_power_on`, first thing in
+  `party_init_hook` and in `coop_init_once`'s first run, zeroes `__coop_ram_start`..`__coop_ram_end` unless
+  `coop.magic` is `COOP_MAGIC` (a running game or a savestate) or `COOP_RAM_CLEARED` (0xC00B0C1E: cleared at this
+  boot, `coop_init_once` not yet run); the party block is written by `Party_Init` after the clear. Test:
+  `tools/headless/poweron.txt` (`docs/testing.md` "Power-on junk").
 
 ## Soak results (2026-10-17)
 

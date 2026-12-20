@@ -1,0 +1,65 @@
+# Power-on with junk in our EWRAM (docs/testing.md "Power-on junk"; release audit 2026-12-19). mGBA zeroes RAM at power-on,
+# real hardware need not, and the stock boot never clears 0x0203E900..0x0203FFFF. Junk is poked before the first frame
+# (no savestate: the runner boots the ROM), then the DEBUG_MENU=1 ROM boots to its debug menu as mkmenu.txt does.
+# Self-checking: python tools/headless/st_expect.py tools/headless/poweron.txt ROM --out DIR
+# Without coop_ram_power_on: g_p1_remote's bit 15 replaces player 1's buttons (the intro is never skipped), g_p2_remote's
+# puts a phantom player 2 in, and coop2.cmd 5 warps on the first map.
+poke32 0x0203E900 0xA5A5A5A5
+poke32 0x0203EA00 0xA5A5A5A5
+poke32 0x0203EC00 0xA5A5A5A5
+poke32 0x0203F108 0xFFFFFFFF
+poke32 0x0203F600 0xA5A5A5A5
+poke32 0x0203FB00 0xA5A5A5A5
+poke32 0x0203FD08 5
+poke32 0x0203FD0C 0x0109
+poke32 0x0203FDC0 0xA5A5A5A5
+poke32 0x0203FE00 0xA5A5A5A5
+poke32 0x0203FF00 0x80008001
+poke32 0x0203FF04 0x12345678
+poke32 0x0203FF08 0x0203A000
+poke32 0x0203FFFC 0xA5A5A5A5
+echo == junk in place before the first frame
+echo EXPECT 0203fd08: 00000005
+peek 0x0203FD08
+frames 300
+key 8 6
+frames 200
+key 8 6
+frames 5500
+shot pw_menu
+echo == the debug menu reached: player 1's pad works, our state is clean (the
+# junk words gone: their owners may have written their own values since, e.g. comboram's magic)
+echo EXPECT find menu = 02\w{6}
+find menu 0x08023ee8
+echo EXPECT 0203ff00: 00000000 c00b0002 00000000
+peek 0x0203FF00 3
+echo EXPECT 0203fd08: 00000000 00000000
+peek 0x0203FD08 2
+echo EXPECT 0203e900: (?!a5a5a5a5)
+peek 0x0203E900
+echo EXPECT 0203ea00: (?!a5a5a5a5)
+peek 0x0203EA00
+echo EXPECT 0203ec00: (?!a5a5a5a5)
+peek 0x0203EC00
+echo EXPECT 0203f600: (?!a5a5a5a5)
+peek 0x0203F600
+echo EXPECT 0203fb00: (?!a5a5a5a5)
+peek 0x0203FB00
+echo EXPECT 0203fdc0: 00000000
+peek 0x0203FDC0
+echo EXPECT 0203fffc: (?!a5a5a5a5)
+peek 0x0203FFFC
+echo == the party block as Party_Init left it (Gohan, the default party), the flags bank's junk gone
+echo EXPECT 0203f000: 00000003
+peek 0x0203F000
+echo EXPECT 0203f108: 00000000
+peek 0x0203F108
+echo == Map Test: the town, one player, no warp from the junk command, no crash
+maptest 7
+frames 600
+map
+echo EXPECT 0203fd08: 00000000
+peek 0x0203FD08
+echo EXPECT 0203ff04: c00b0002 00000000
+peek 0x0203FF04 2
+shot pw_town

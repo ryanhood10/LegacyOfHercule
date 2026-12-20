@@ -36,6 +36,7 @@ void flag_set_hook(PartyState *p, u32 id);
 void flag_clear_hook(PartyState *p, u32 id);
 
 void party_init_hook(PartyState *p) {
+    coop_ram_power_on();   // input.c: the first hook at power-on zeroes our EWRAM (the party block is in it)
     p->flags = 0;
     p->meter = 0;
     p->active_slot = 3;
