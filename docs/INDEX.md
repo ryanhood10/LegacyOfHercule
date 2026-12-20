@@ -94,7 +94,7 @@ taken (flags, stats, sprites, rows, portraits, abilities, CoopCall, test command
 | `switch.c` | Switch Characters screen: view party of six, scrolling window, edge indicators |
 | `ssj.c` | Super Saiyan Hercule ability pair (`ssj_ready` / `ssj_use`): row 22, sprite 157, EP cost 50; the forms' classes on the entity's own slot |
 | `regen.c` | what comes back with time (`docs/perfect-pass.md` 11.1, 11.2): the resting heal to 2/3, the ki rule to 1/3, the stock trickle for the bench and the party meter once a frame; test command 44 |
-| `controller.c` | "controller mode": this GBA becomes player 2's pad over the link cable |
+| `controller.c` | "controller mode": this GBA becomes player 2's pad over the link cable (hold L+R+Select in the first ~10 s after power-on) |
 | `wrap.c` | run original ROM handlers for player 2 by swapping the input block (dash, the beam abilities' charge states) |
 | `shipyard.c` | the parked Saiyan ship: `map_variation_hook` (`FUN_0800EB4C`) gives the Capsule Corp backyard (6/21) zone 15 area 10's variation (`data/maps/yard_ship.json`, the ship painted in) while the ship is parked (flag 400, not away: not 401 or 402) |
 | `tny_grounds.c`, `tny_ring.h` | the tournament grounds (Papaya Island): CoopCall 30 (the waiting room's fighters as talkable NPCs with greetings, the sprite-exists check), test command 30 (the Rookie stand-in pool); `tny_ring.h` the ring's platform, entry points, camera centre and the waiting room's return point for the engine (`docs/tournament.md` 9b) |

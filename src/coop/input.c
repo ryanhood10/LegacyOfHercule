@@ -9,7 +9,10 @@
 #include "super13.h"
 #include "agency.h"
 
-#define CONTROLLER_WINDOW 600   // polls (~10 s) during which holding L+R turns this GBA into the P2 pad
+#define CONTROLLER_WINDOW 600   // polls (~10 s) during which holding L+R+Select turns this GBA into the P2 pad
+// L+R+Select, not L+R (2026-12-19, for the public release): a player holding the shoulders at power-on found a button
+// screen the game never leaves and took it for a crash. Select is held at boot by nobody by accident.
+#define CONTROLLER_KEYS   (KEY_L | KEY_R | KEY_SELECT)
 
 void controller_main(void);  // never returns
 
@@ -172,7 +175,7 @@ void input_poll_hook(InputSystem *in) {
 #ifndef NO_CONTROLLER_MODE
     if (coop.polls < CONTROLLER_WINDOW) {
         coop.polls++;
-        if ((~raw & (KEY_L | KEY_R)) == (KEY_L | KEY_R)) controller_main();
+        if ((~raw & CONTROLLER_KEYS) == CONTROLLER_KEYS) controller_main();
     }
 #endif
 #ifdef FILM_BOT

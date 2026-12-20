@@ -22,8 +22,8 @@ turn it into a patch i can release and download and they can play. we would have
 - **Two-player access:** in a release build player 2 comes in by the RAM word `g_p2_remote` (the Lua bridge) or the link
   cable. RetroArch and phone emulators cannot do two players (no Lua, one pad). Real hardware with a link cable and a second
   GBA in controller mode is possible in principle, never tried.
-- **Hazards found:** holding L+R in the first ~10 s after power-on enters controller mode, a screen the game never leaves
-  (`input.c` 172-176, `controller.c`); `coop2.cmd` is not cleared at power-on (only matters on real hardware); the bridge
+- **Hazards found:** holding L+R in the first ~10 s after power-on entered controller mode, a screen the game never leaves
+  (`input.c`, `controller.c`): **fixed 2026-12-19, it now takes L+R+Select**; `coop2.cmd` is not cleared at power-on (only matters on real hardware); the bridge
   listens on 0.0.0.0 (should be 127.0.0.1 unless remote).
 
 ## Plan

@@ -1,6 +1,6 @@
 // Controller mode: this GBA becomes player 2's pad. Every frame it sends its buttons over the link
 // cable (multiplayer mode, slave) and draws them on a bitmap screen. Entered from input_poll_hook
-// when L+R are held shortly after boot; never returns.
+// when L+R+Select are held in the first ~10 s after power-on (input.c CONTROLLER_KEYS); never returns.
 #include "coop.h"
 
 #define VRAM_BMP ((volatile u16 *)0x06000000)
