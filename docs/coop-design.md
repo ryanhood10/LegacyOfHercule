@@ -80,7 +80,8 @@ GBA keys active-high; address in `build/coop.sym`) with the link cable as fallba
    2026-11-01 it also reads one XInput controller (the first to press a button), which covers a
    Parsec guest's pad (Parsec gives the host a virtual Xbox 360 pad); README "Two players over Parsec".
    Verified: P2 walks while P1 stands still, in a single window.
-2. **Remote (same path).** The brother runs `p2_keys.py --host <host ip>` and watches the game
+2. **Remote (same path).** (Since 2026-12-19 `p2_input.lua` listens on 127.0.0.1 only: set its `LISTEN` to "0.0.0.0" for
+   this; Parsec needs neither.) The brother runs `p2_keys.py --host <host ip>` and watches the game
    over a screen share; the host forwards port 7777. Lockstep netplay (each player runs the ROM, no
    screen share) was built later: section "Lockstep netplay".
 3. **Link cable (real hardware; stalls under mGBA).** Every boot puts the serial port in multiplayer

@@ -1,15 +1,19 @@
 -- mGBA script: receive player 2's buttons over TCP and hand them to the co-op ROM every frame.
--- Load from Tools > Scripting in mGBA (Qt). Sender: tools/p2_keys.py (same PC or remote).
+-- Load from Tools > Scripting in mGBA (Qt), File > Load script. Sender: tools/p2_keys.py (Windows) or tools/p2_pad.py
+-- (macOS, Linux, Windows) on the same computer.
 -- Wire format: 2 bytes little-endian, bits 0-9 = GBA keys active-high (A B Sel Start R L U D R L).
 
 local PORT = 7777
+-- Who may connect: only this computer (a friend over Parsec plays through the host's controller, so this is enough).
+-- Set to "0.0.0.0" only to send keys from another computer on the network (p2_keys.py --host <this PC>).
+local LISTEN = "127.0.0.1"
 local REMOTE_ADDR = nil   -- filled in from build/coop.sym (g_p2_remote) below, or set by hand
 local VALID = 0x8000
 
 -- Try to read the address from the symbol file next to the ROM, else fall back to g_p2_remote's
 -- pinned address 0x0203FF00 (docs/ids.md "Memory"; tools/mgba/netplay.lua uses the same).
 local function readSymbol()
-  local f = io.open("coop.sym", "r") or io.open("F:/MeltyCreations/log2/build/coop.sym", "r")
+  local f = io.open("coop.sym", "r")
   if not f then return nil end
   for line in f:lines() do
     local addr = line:match("^(%x+) %a g_p2_remote")
@@ -22,7 +26,7 @@ REMOTE_ADDR = REMOTE_ADDR or readSymbol() or 0x0203FF00
 
 local latest = 0
 local connected = false
-local server = socket.bind("0.0.0.0", PORT)
+local server = socket.bind(LISTEN, PORT)
 local client = nil
 
 local function drain()
