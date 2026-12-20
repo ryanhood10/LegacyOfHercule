@@ -41,7 +41,10 @@ class S:
         self.L.extend(a)
 
     def warp(self, zone, area, x, y, frames=300):
-        self.out(f"poke32 {ARG} {zone | area << 8:#x}", f"poke32 {ARG2} {x | y << 16:#x}", f"poke32 {CMD} 5", f"frames {frames}")
+        # the command is taken at the entity list's next update (enemies.c coop_debug_tick), which a story scene holds still: checked
+        # taken, so a warp poked under a scene fails here instead of waiting (it ran on Select Game after the ending, 2026-12-20)
+        self.out(f"poke32 {ARG} {zone | area << 8:#x}", f"poke32 {ARG2} {x | y << 16:#x}", f"poke32 {CMD} 5", f"frames {frames}",
+                 f"echo EXPECT {CMD[2:].lower()}: 00000000", f"peek {CMD} 1")
 
     def end_scene(self, mx=150):
         # twice: a scene's sequence can end and the next (a journal line, the map's next trigger) start within a few frames
@@ -437,8 +440,19 @@ def st08_gero_computer(s):
     """The ten-day wait, Gero's computer (data/story/ch9_gero): Dr. Briefs' workshop (16 wakes: Krillin player 1, 16 player 2's), the
     two generators (Gero's old stages), area 47's top exit, the rubble at the cave mouth (16 punches through), the basement to the
     bunker, the two 19s won, home (flag 421)."""
-    s.gap("+155 +156 +157", "the ten-day wait's opening at Capsule Corp (the receptionist, Roshi in the atrium, Bulma and Dr. Briefs over "
-          "16's memory, Cell's broadcast)")
+    s.gap("+155 +156", "the ten-day wait's opening at Capsule Corp (the receptionist, Roshi in the atrium, Bulma and Dr. Briefs over "
+          "16's memory, Bulma's Scouter)")
+    # Cell's broadcast is played (zone 6 area 16, trigger 1: data/story/broly.lscript's broly_tv keeps the stock end): with the Scouter
+    # (156) it runs on into the stock "Meanwhile..." scene (0x083DBDD4: Dende on the Lookout), which puts Goku in the party, makes him
+    # selectable and player 1 at level 35 and sets 158. Setting 157 by hand skipped it, and Goku never joined (2026-12-20)
+    s.warp(6, 16, 200, 170, 150)                # above the trigger's rect (169,193)-(232,248): it fires on entering, not on a spawn
+    s.out("keys 0x80", "frames 40", "keys 0")    # inside it (docs/testing.md "Broly chapter")
+    s.end_scene()
+    s.shot("s08_goku_joins")
+    s.flag(157)
+    s.flag(158)
+    s.out("echo == Goku in the party and selectable (bits 0, 1), player 1", "echo EXPECT \\w+: [0-9a-f][37bf]$", "peek8 0x0203F090 1")
+    s.p1_is(GOKU)
     s.warp(6, 5, 200, 250, 150)                 # Dr. Briefs' workshop: the scene's trigger covers the room
     s.out("mash 1 80", "mash 4 90", "mash 8 90", "mash 9 90", "frames 300")
     s.end_scene()
@@ -468,14 +482,8 @@ def st09_cell_games(s):
     by the test win once its enemy stands), the Juniors, 16's head, Super Saiyan 2, the beam struggle, the ending (Goku's halo, Super Saiyan
     2 Gohan joins, flag 195), to the world map."""
     s.gap("+191", "the Dragon Ball hunt for Dende and \"Enter the Cell Games\" (stock quests of the wait)")
-    # Goku is never put in the party before the Games (SetCharacterInPartyFlag 4 only in the Games' ending; no stock script sets slot 4):
-    # the save pad's Switch Characters does not list him and the ring's barrier lets only him through. Every older test pokes him in.
-    # He also stands at his new-game entry (exp 0, 100 HP), which dies to Perfect Cell before the test win can fire alone; he is
-    # given Trunks' level-27 numbers here
-    s.gap("", "Goku in the party at Trunks' level-27 numbers, made player 1 (no in-game way found: reported)")
-    for off, v in ((0, 567), (2, 567), (4, 93), (6, 93), (0xA, 12686), (0xC, 7643), (0xE, 8917)):
-        s.out(f"poke16 {0x0203F07C + off:#x} {v}")
-    s.out("poke32 0x0203F08C 299000", "poke8 0x0203F090 0x43")
+    # Goku joined in 08 (Dende's arrival after Cell's broadcast, level 35); the pad's Switch Characters makes him player 1 again
+    s.out("echo == Goku still in the party (08)", "echo EXPECT \\w+: [0-9a-f][37bf]$", "peek8 0x0203F090 1")
     s.switch_to(GOKU)
     s.warp(14, 1, 264, 112, 200)
     s.out("stepz 0x03001FDC 60", "key 0x40 20", "key 1 6", "frames 120")
@@ -497,6 +505,10 @@ def st09_cell_games(s):
     s.flag(195)
     s.out("echo == Goku's halo (row 26), Super Saiyan 2 Gohan joined (slot 8)", "echo EXPECT 0203f084: 1a", "peek8 0x0203F084 1",
           "echo EXPECT 0203f100: 7f", "peek8 0x0203F100 1", "peek8 0x0203F000 1")
+    # "Super Saiyan 2 Gohan is now an available character!" is still up on the world map: it holds the entity list without the
+    # scene word, so the save's warp would wait behind it
+    s.out("key 1 6", "frames 90", "key 1 6", "frames 90")
+    s.end_scene()
     s.save_at_pad(tag="s09")
 
 
@@ -556,7 +568,8 @@ def st12_finale(s):
     s.out("frames 120", "frames 120")
     s.shot("s12_question")
     s.out("key 2 6", "frames 150", "frames 120")
-    s.on_map(9, 1)
+    s.end_scene()                               # "Come talk to me when you're ready!" closed first: a warp poked under it waited
+    s.on_map(9, 1)                              # through the whole ending and ran on Select Game (2026-12-20)
     dende(s)
     a_both(s, 1)
     s.out("frames 120", "frames 120", "frames 150")
@@ -569,12 +582,20 @@ def st12_finale(s):
             s.shot(f"s12_end{i}")
     s.out("frames 300")
     s.shot("s12_title")
-    s.out("echo == the title after the ending: Start, then the players question", "key 8 6", "frames 300", "map")
-    s.shot("s12_start")
-    s.out("key 1 6" if not s.two else "key 2 6", "frames 120")
+    s.out("echo == the title after the ending: Start opens Select Game, which waits (no question, no player entity, no test command)",
+          "key 8 6", "frames 300", "find PS 0x91A7E250", "echo EXPECT \\w+: 00", "peek8 PS+5 1",
+          "echo EXPECT 03001fa8: 00000000", "peek 0x03001FA8 1", f"echo EXPECT {CMD[2:].lower()}: 00000000", f"peek {CMD} 1")
+    s.shot("s12_select")
+    s.out("echo == slot 1 (the post-game save), the players question", "key 1 6", "frames 300", "stepnz PS+5 20", "frames 60",
+          "key 1 6" if not s.two else "key 2 6", "frames 120")
     s.shot("s12_answered")
     s.out("key 1 6", "frames 300", "map")
     s.shot("s12_playing")
+    s.out("echo == a press in front of Dende 160 frames after the box (the old crash at E92D4FF0)")
+    dende(s)
+    s.out("frames 160", "key 1 6", "frames 300")
+    s.end_scene()
+    s.on_map(9, 1)
     s.end_done = True                           # no save of its own: the ending does not write the cartridge
 
 
@@ -644,6 +665,13 @@ def side_krillin(s):
     s.warp(11, 1, 0x362, 0x17C, 300)            # the east beach's flight pad
     s.out("key 0x40 4", "frames 10", "key 1 6", "frames 340")
     s.shot("x_krillin_barrier")
+    s.on_map(15, 32)
+    s.out("echo == the cliff's bottom exit: Down to the island's east shore (a door exit since 2026-12-20; as an edge exit it never fired)",
+          "keys 0x80", "waitmap 11 1 300", "keys 0", "frames 300")
+    s.shot("x_krillin_walked")
+    s.on_map(11, 1)
+    s.warp(11, 1, 0x362, 0x17C, 300)            # the beach pad again
+    s.out("key 0x40 4", "frames 10", "key 1 6", "frames 340")
     s.on_map(15, 32)
     for _ in range(3):                          # up onto the cliff's fly pad and A (the first A lands as a punch): back to the shore
         s.out("key 0x40 3", "frames 10", "key 1 6", "frames 60")

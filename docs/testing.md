@@ -29,7 +29,7 @@ inspection goes through the GDB stub.
 | Team combos: the leftovers | the kits' own moves in their colours filmed, Android 16 and Super 13 held as bystanders, Cell Jr.'s copies' facings |
 | Gero's computer / Broly chapter / Time Chamber waves and Roshi's sparring | the three ten-day-wait features, end to end |
 | Hercule's beam pose | a sprite pose seen in a stock scene, other facings, player 2 in a control state |
-| The ending to the title, Player 2 joins in a scene | the ending's return to the title, then Load / New Game in both modes; player 2's pad on mid-scene |
+| The ending to the title, The ending to Select Game, Player 2 joins in a scene | the ending's return to the title, then Load / New Game in both modes; a test command left pending over the ending (dropped by Select Game); player 2's pad on mid-scene |
 | Power-on junk | our EWRAM full of junk at power-on (real hardware): cleared before use |
 | Soft reset | A+B+Select+Start then a load (two players, one player) or a new game; the stale player-2 crash it fixed |
 | Several fork instances at once (slots) | running the WSL fork beside other sessions |
@@ -156,18 +156,30 @@ python -I tools/headless/chain.py 2p build/<film>/log2-coop.gba --out build/<dir
 
 Stages: 00 the new game to Krillin's visit, 01 chapter 1 (the spirit, Frieza's landing, Goku's arrival), 02 West City, 03
 Vegeta (the space duel with two players), 04 Piccolo (Gero's stages, the lab, the road), 05 the Lookout, the fusion, Gingertown,
-06 the basement, Goku's waking, the chamber duel, the island and the Lookout, 07 Semi-Perfect and Perfect Cell, 08 Gero's
-computer, 09 the Cell Games, 10 the wishes, 11 the Arctic summit, 12 the finale, the epilogue, the title and a load. The side
+06 the basement, Goku's waking, the chamber duel, the island and the Lookout, 07 Semi-Perfect and Perfect Cell, 08 Cell's broadcast
+(walked into: its trigger fires on entering, not on a spawn) running on into the stock "Meanwhile..." scene (Dende on the Lookout:
+Goku joins, flag 158) and Gero's computer, 09 the Cell Games, 10 the wishes, 11 the Arctic summit, 12 the finale, the epilogue,
+the title, Select Game (checked waiting: no question, no player entity, no test command), a load and a press in front of Dende. The side
 modes branch off a stage's save and write none: x1 Papaya Island (landing, welcome, flight spot back), x2 the Time Chamber (door,
-gate with six lights, Popo's room, Popo won, the door home), x3 Krillin's cliff (the beach pad there, the cliff's pad back), x4
+gate with six lights, Popo's room, Popo won, the door home), x3 Krillin's cliff (the beach pad there, the
+cliff's bottom exit down to the shore, the pad there again, the cliff's pad back), x4
 the trophy hall (the door's question, six statues, its door back), x5 the Broly ride (from 08's save: the ship there and home).
 Out: `chain_<mode>_<stage>.txt / .log / .png / .sav`; the saves are fixtures for other tests (`chamber_save.py` uses 11's).
 Run times (2026-12-19): 1-4 minutes a stage, about 40 minutes a mode.
 
 Not played, set by flags (the "gap" lines in each log): the lessons and the parade, Trunks' zone 10 capsule, the basement's
-entrance, the wait's opening at Capsule Corp (155-157), the Dragon Ball hunt (191), the stock trophies (302, 303, 305, 306) and
-Krillin's (383, which needs him at level 50), the Broly chapter's opening (400). Goku is put in the party for the Cell Games at
-Trunks' level-27 numbers: no in-game way to make him player 1 before the ring's barrier was found (reported 2026-12-19).
+entrance, the wait's opening at Capsule Corp (155, 156: 16's memory, Bulma's Scouter), the Dragon Ball hunt (191), the stock trophies
+(302, 303, 305, 306) and Krillin's (383, which needs him at level 50), the Broly chapter's opening (400; x5 only).
+
+Every test warp checks its command was taken (`coop2.cmd` reads 0 afterwards): test commands are taken at the entity list's next
+update (`enemies.c` `coop_debug_tick`), which a story scene holds still, so a warp poked under a box waited (2026-12-20: under
+Dende's "Come talk to me" box it waited through the whole ending and ran on Select Game; `ending_select.txt`).
+
+**Findings of 2026-12-20 (branch `rel-fix`):** the "crash after the ending" and "Goku never joins before the Cell Games" were the
+chain's own doing. Goku joins in the stock scene at 0x083DBDD4 ("Meanwhile... Goku and Gohan had emerged...": `SetCharacterInPartyFlag
+4`, the selectable bit, level 35, player 1, flag 158), which Cell's broadcast jumps to when the Scouter is had (flag 156) and Bulma's
+Scouter talk jumps to when the broadcast was seen (157): either order of the two errands reaches it, and our `broly_tv` keeps the
+stock jump. The chain set 157 by hand and never saw it.
 
 ## Frame time and OAM probe (headless, 2026-11-02, `docs/perfect-pass.md` 11.4, 11.6)
 
@@ -1344,6 +1356,35 @@ players' mode byte (`players.c`, 0x0203FA48) is poked nonzero after the Map Test
 `stepz 0x0203FA48 60` presses A every 100 frames (The End, Thanks for playing!, the intro video, the title) until Select
 Game's slot load clears it (`players_reset`). A fixed count of presses broke when the boot's timing moved by a frame (the
 power-on clear's first try). Clean (2026-12-19): nothing to fix.
+
+## The ending to Select Game (headless, 2026-12-20, branch `rel-fix`)
+
+```
+python tools/headless/st_expect.py tools/headless/ending_select.txt build/<dir>/log2-coop.gba build/<dir>/hl/menu.ss --out build/<dir>/hl --cols 4
+```
+
+The release chain's "crash after the ending": after the finale, Start on the title seemed to skip Select Game and resume the game
+in memory (the Lookout and the players question), and A in front of Dende about 160 frames after the answer jumped to E92D4FF0
+(frame 27570, deterministic with that rhythm). Cause: a test warp (`coop2.cmd` 5 to zone 9 area 1) the chain poked while Dende's
+"Come talk to me when you're ready!" box was open. Commands are taken by `coop_debug_tick` at the entity list's update, which a
+story scene holds still, so it waited through the talk show, the credits and the epilogue. Select Game updates the entity list
+too (its menu update, 0x0800145B), so the warp ran there: `Map_Enter` built the Lookout under the menu screen (the garbled slot
+rows), `players_tick` saw a player entity and asked the question, and the old map's state under the menu crashed on a press.
+`ending_title.txt` never left a command pending, which is why it saw Select Game. Not a player's bug (only a RAM poke makes a
+command); `save_menu_load_hook` (`party_save.c`) now drops a pending command anyway, and the chain checks every warp was taken.
+
+Facts from Ghidra on the way: `Scene_Run` 0x0801F2F4 pushes a scene (stack at 0x03000E1C: current, +8 depth, +0xC saved) and runs
+`FUN_0801F294` (the loop: slot 3 update, until slot 5 returns nonzero) then pops; `Scene_Transition` 0x0801F2CE swaps the current
+scene (old slot 2, new slot 1); main 0x08000158 loops intro (0x0801ED3C) -> title for ever; the save menu's start action
+(0x0800180C, ours `save_menu_start_hook`) runs the game inside a pushed `Scene_Run`, in the stock game too; `ReturnToTitleScreen`
+(VM step 97, 0x0800A3E8) destroys the current scene and every pushed one (0x0801F346), then makes the intro current, without
+unwinding the C stack: the game's nested loop runs the intro and the title, and returns when the intro's update ends, back
+through the menu's start action into main's loop (seen in a stack at Select Game). Harmless, and stock.
+
+The script (10 checks, about 4 minutes, in `regfull.sh`): the town's pad saved to slot 1 with the finale's flags, a warp poked
+under Dende's question (checked still pending in the epilogue), the ending, A until Select Game opens; there: `coop2.cmd` 0, no
+player entity (0x03001FA8), the players' mode and asking bytes 0; slot 1, one player, the town; the warp to Dende and A 160 frames
+after: his talk, no crash. On the 2026-12-19 build 3 checks fail (Select Game's three).
 
 ## Super Saiyan ki out in a scene (headless, 2026-12-19, branch `rel-fix`)
 

@@ -150,6 +150,13 @@ Capsule Corp. World map back to Roshi's island: 17, 18 and 16 are waiting, the i
 5, 6), Cell's arrival, and the warp back to the Lookout where Vegeta comes out ("Vegeta has achieved
 Level %d", Tien: "Cell has swallowed up Android 17", Bulma's armour) and becomes player 1.
 
+**Goku joins (checked 2026-12-20).** No map script puts him in the party; the stock scene at 0x083DBDD4 ("Meanwhile... Goku and
+Gohan had emerged from the rigors of the Hyperbolic Time Chamber", Dende made Guardian on the Lookout, the Dragon model) does:
+`SetCharacterInPartyFlag 4`, the selectable bit, level 35, player 1, "Goku is now an available character! You are now playing as
+Goku.", flag 158 (154 at its start). Cell's broadcast (zone 6 area 16, entry 8) jumps to it when flag 156 (Bulma's Scouter) is set,
+and Bulma's Scouter talk (zone 6 area 5, record 3, entry 23) jumps to it when the broadcast (157) was seen: either order reaches it.
+The arena's NPCs and Dende's "all the Dragon Balls" scene branch on Goku being player 1.
+
 **The same, in quest order** (the ROM's quest table, each quest opened by the previous one's
 completion flag): "Check on Goku's progress at Master Roshi's island" (Trunks and Krillin fly there:
 Goku wakes, "Kamiccolo", Goku leaves to train; Piccolo is a scene actor here) -> "Meet Goku at Kami's
