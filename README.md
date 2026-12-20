@@ -6,7 +6,12 @@ A mod of *Dragon Ball Z: The Legacy of Goku II* (GBA, USA, `ALFE`) in two layers
   and EXP, a midpoint camera, stronger enemies and twin bosses, player-vs-player duels, and an
   optional wide view on big screens.
 - **The Legacy of Hercule**: a story mod on top, with Hercule as the hidden hero (Super Saiyan
-  Hercule, Krillin playable, new chapters, bosses and maps). *Buu's Fury* is a later phase.
+  Hercule, Krillin playable, new chapters, bosses and maps), the World Tournament on Papaya Island and the
+  Time Chamber mode. The story ends with the Cell saga and its post-game: the *Buu's Fury* campaign once
+  planned was dropped (2026-12-06); the art imported from *Buu's Fury* stays.
+
+**Playing it?** Read `release/README.md`, the player manual shipped with the patch (what you need, how to patch,
+two players on Windows and Mac, controls, the side modes). What is new is in `release/CHANGELOG.md`.
 
 It is not a rebuildable decomp. The build compiles our C (`src/coop/`) into a blob, drops it into the
 stock ROM padded to 16 MiB and patches the ROM to call it (vtable slots, entry jumps, relocated
@@ -85,7 +90,7 @@ A GBA game sees only its own 10 buttons, so player 2's pad reaches the ROM throu
 
 | transport | use | status |
 |---|---|---|
-| TCP bridge (`tools/p2_keys.py` + `tools/mgba/coop.lua`) | two players on one PC (Windows mGBA) | works |
+| TCP bridge (`tools/mgba/p2_input.lua` + `tools/p2_keys.py` on Windows or `tools/p2_pad.py` on macOS / Linux / Windows) | two players on one computer (mGBA); the release's way, with Parsec for a remote friend | works (`p2_pad.py` new 2026-12-19, on test on a Mac) |
 | lockstep netplay (`tools/mgba/netplay.lua` + `tools/netplay_relay.py`) | online, each player runs the ROM | works (tested on one PC, two instances) |
 | fork pad port (`MGBA_P2=1`, `tools/p2_keys.py --port`) | the WSL fork, wide view | works |
 | link cable (`P2_MODE` 0, a second GBA as pad) | real hardware | code in place; stalls under mGBA 0.10.5, untested on hardware |
@@ -93,15 +98,16 @@ A GBA game sees only its own 10 buttons, so player 2's pad reaches the ROM throu
 ### Two players on one PC
 
 1. Open `build\log2-coop.gba` in mGBA (the Qt `mGBA.exe`).
-2. Tools > Scripting, type `dofile("F:/MeltyCreations/log2/tools/mgba/coop.lua")` and Run. That
-   loads the player-2 bridge plus the console helpers `peek()`, `ents()` and `p2_force` (mGBA 0.10.5
-   has no command-line script option, so this step is manual).
+2. Tools > Scripting, File > Load script: `tools/mgba/p2_input.lua` (the bridge alone), or type
+   `dofile("<repo>/tools/mgba/coop.lua")` for the bridge plus the console helpers `peek()`, `ents()` and
+   `p2_force` (mGBA 0.10.5 has no command-line script option, so this step is manual).
 3. Run `python tools\p2_keys.py` in a terminal. Player 1 uses mGBA's normal keys; player 2 uses
    IJKL to move, O = A, U = B, [ ] = L R, N = Select, M = Start. `p2_keys.py` reads the keyboard
    globally (`GetAsyncKeyState`), and one XInput controller: the first pad to press a button after the
    start is player 2's (`--pad N` picks one, `--pad none` turns pads off; B / Y = A, A / X = B, LB / LT
    = L, RB / RT = R, Back = Select, `--swap-ab` swaps A and B). Player 1's pad is the one chosen in
-   mGBA's Settings > Controllers (mGBA reads only that one). `build\play\Player2-keys.bat` starts it.
+   mGBA's Settings > Controllers (mGBA reads only that one). On macOS or Linux use `python3 tools/p2_pad.py`
+   instead (pygame; `--keys` adds the keyboard through pynput).
 
 ### Two players over Parsec (one PC hosts, the other streams)
 
@@ -129,7 +135,7 @@ relay pairs the two connections, so only the relay's machine needs a forwarded p
    whoever runs it (or run it on a VPS); the players connect outbound only.
 2. **Host**: open the ROM in mGBA, get to where you want to start (fresh boot, or load a savestate
    made with this ROM build), then in Tools > Scripting run
-   `NETPLAY = { role = "host", relay = "127.0.0.1", port = 7778, delay = 2 }  dofile("F:/MeltyCreations/log2/tools/mgba/netplay.lua")`
+   `NETPLAY = { role = "host", relay = "127.0.0.1", port = 7778, delay = 2 }  dofile("<repo>/tools/mgba/netplay.lua")`
    (relay = the relay's address as seen from the host).
 3. **Guest**: open the ROM in mGBA (any state; it is replaced) and run
    `NETPLAY = { role = "guest", relay = "<relay ip>", port = 7778 }  dofile("<path>/tools/mgba/netplay.lua")`.
@@ -153,8 +159,8 @@ players separate and shrinks it back when they rejoin. It needs the mGBA fork in
 which Windows Smart App Control blocks when built natively, so it is built and run in WSL Ubuntu:
 
 ```
-wsl -d Ubuntu -u root -- bash /mnt/f/MeltyCreations/log2/tools/mgba-wide/build-wsl.sh
-wsl -d Ubuntu -u root -- bash -c "cd /root/mgba-build/sdl && MGBA_P2=1 MGBA_P2_PORT=7778 ./mgba -2 /mnt/f/MeltyCreations/log2/build/log2-wide.gba"
+wsl -d Ubuntu -u root -- bash /mnt/<drive>/<repo>/tools/mgba-wide/build-wsl.sh
+wsl -d Ubuntu -u root -- bash -c "cd /root/mgba-build/sdl && MGBA_P2=1 MGBA_P2_PORT=7778 ./mgba -2 /mnt/<drive>/<repo>/build/log2-wide.gba"
 python tools\p2_keys.py --port 7778
 ```
 

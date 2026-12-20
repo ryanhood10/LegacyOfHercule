@@ -1,0 +1,40 @@
+# Changelog
+
+## v1.0 (2026-12)
+
+The first public release. Compared with the original *Dragon Ball Z: The Legacy of Goku II* (USA):
+
+**Two players**
+- A second player on the same screen, with their own character, health bar, EXP and pause menu.
+- "How many players?" is asked each time a game starts or loads.
+- Most enemies come with a twin, and bosses come in pairs, when two play.
+- A downed player can be revived by their partner within 60 seconds.
+- Player 2 switches characters with Select; either player can use save pads, doors and flight spots.
+- Story duels between the two players.
+- Played with mGBA and a small helper program on Windows or Mac; a far-away friend joins through Parsec.
+
+**Characters**
+- Hercule is playable, with his own moves (Flash, Ki Blast, Gun) and a Super Saiyan form after the Cell Games.
+- Krillin is playable, and Android 16 for a while.
+- Super Saiyan 2 Gohan joins at the Cell Games.
+
+**Story**
+- A future prologue with old Hercule, new and re-staged scenes through every chapter.
+- Vegeta's duel with his clone, Android 13 with Dr. Gero, twin boss fights.
+- The ten days before the Cell Games: Master Roshi's gym and dojo, Cooler on New Namek, the Broly chapter on New
+  Planet Vegeta, and "Gero's computer" with Krillin and Android 16.
+- The Cell Games played out fight by fight.
+- After Cell: the Dragon Ball wishes, a climb through the Arctic, Super Android 13, and an ending.
+- Scenes show only the characters being played, alone or in co-op.
+
+**New modes**
+- The World Tournament on Papaya Island: 1 v 1, 2 v 2 and Royal Rumble, five tiers, fighters to unlock (many from
+  *Buu's Fury*), team combos for two players, and hidden challengers.
+- The Hyperbolic Time Chamber: a huge training area, six rooms with bosses, a gate with six lights, and Mr. Popo.
+- The trophy hall: statues for the trophies you find, each one a fight.
+- Krillin's cave, behind a level-50 barrier.
+
+**Other**
+- Easy, Normal and Hard difficulty, chosen at a new game.
+- The journal and a world-map star always show where to go next.
+- New portraits, sprites and maps.
