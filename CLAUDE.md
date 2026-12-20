@@ -3,7 +3,8 @@
 **What this is.** A shiftable "decomp" of *Dragon Ball Z: The Legacy of Goku II* (GBA, USA `ALFE`)
 turned into a two-player co-op mod, growing into **The Legacy of Hercule** (Hercule as the hero,
 Super Saiyan Hercule, co-op difficulty, twin bosses, story edits). Ryan plays it with his brother.
-Buu's Fury is a later phase. Nothing from the ROM is committed: code, tools and notes only.
+The Buu's Fury campaign was dropped; v1.0 is being released (below). Nothing from the ROM is committed: code, tools
+and notes only.
 
 ## Start here (pick by task)
 
@@ -41,45 +42,30 @@ Buu's Fury is a later phase. Nothing from the ROM is committed: code, tools and 
 - Keep these docs current: when a build flag, tool, address, id or test recipe changes, update
   `docs/INDEX.md`, `docs/ids.md` and the owning doc in the same commit.
 
-## Current phase (2026-11-01): the perfecting pass (finish the LoG2 half before the Buu campaign)
+## Current phase (2026-12-19): the public release (`docs/release.md`)
 
-Ryan: "perfect what we have FIRST". The plan and its state are `docs/perfect-pass.md`: the two-player playtest list
-(1), his decisions (2), the story polish (3), Super Saiyan Hercule (4), the tournament's and combos' open fixes (5),
-the team (7: six agents on `pp-*` branches in `F:/MeltyCreations/log2-<piece>`, numbers in `docs/ids.md`
-"Allocations for the perfecting pass"), his one-player notes (8) and bugs found on the way (9). Merged so far: the
-world-map landmark (24.6), the four portraits and Yakon (24.2-3), Super Saiyan Hercule by the stock rules, the combos'
-leftovers, Krillin stronger at level 1 with a Disc that hits in one-player games, the story polish and Ryan's notes
-(`pp-story`), the tournament fixes 24.1-24.7 (`pp-tny`), the soft-reset crash (`pp-reset`): all seven pieces merged,
-full regression clean (section 10). The two-player sessions started 2026-11-01 (Parsec; his brother's pad through
-`p2_keys.py`): player 2's pickups (`src/coop/pickup.c`) and resting heals (`src/coop/regen.c`) came out of the first
-(section 1 "First session", section 9); the second session's notes are section 11, built as a team (`pp2-*`, all merged 2026-11-02; agency.c, objroom.c), and
-section 12 is what Ryan will see, section 13 the loose ends cleaned up after it; then his notes on the tournament's screens (locked tiers listed, the bracket's layout, the champion's screen: `docs/tournament.md` 12) and on Hercule's kit and player 2's level-up box (`docs/hercule.md` 3, section 9), a playthrough of chapters 3 and 4 (section 9, `p2_scenes.txt`), and the balance of bosses and tournament tiers (section 9, `balance.txt`). In `build/play`, not yet played. Latest (2026-11-05): Ryan's cutscene rule and the staging passes (`docs/howto.md` "Stage a scene", `docs/log.md`); the Time Chamber game mode is built and merged (`docs/time-chamber.md` section 12: the 2048 x 2048 open area, seven tiers, six rooms with drawn entrances, the gate, Mr. Popo and the loop; the trophy hall and the panel are not built), with the 32-fighter Legend 2 v 2 and the tournament's scenes staged (`docs/tournament.md` 26, 27). Ryan played them alone on 2026-11-05/06 through the test drop-ins (`tools/headless/dropins_test.py`, `build/play/DROP-INS.txt`) and his notes are built: only who is played is in a scene (`docs/howto.md` rule 2), Gero dies once (13's revenge at the lab door), the Chamber's run (exit asks twice, rooms to explore, Frieza's three rooms), the mother dinosaur's portrait, the tournament's win poses and 2 v 2 talk (`docs/tournament.md` 28); the review page is `docs/review-2026-11-05.md`. Then (2026-11-06, Ryan away) the cutscene pass: rules `docs/cutscenes.md`, research `docs/cutscenes/`, the fight toolkit `CoopCall 37` (`src/coop/cine.c`), about 50 scenes re-staged, the art pass (`docs/art-audit.md`); review page `docs/review-2026-11-06-cutscenes.md`, showcase keys `tools/headless/dropins_showcase.py`. The combos' step tables wait for a longer session. The Buu campaign is decided as chapters inside our ROM and researched (`docs/story-buu-rom.md`), not planned.
+Ryan: "It is time to launch our ROM hack to the people." v1.0 ships as a BPS patch (`tools/bps.py`) on the USA ROM
+(CRC32 `204142e1`); players bring their own ROM. The decisions, research and plan are `docs/release.md`; the player
+manual is `release/README.md`, the changelog `release/CHANGELOG.md`, `PLAYING.md` the build-from-source notes. Two
+players: one computer hosts mGBA with `tools/mgba/p2_input.lua` plus `tools/p2_keys.py` (Windows) or `tools/p2_pad.py`
+(macOS / Linux / Windows); a remote friend joins through Parsec. The story ends with the Cell saga and its post-game:
+the Buu's Fury campaign is dropped (2026-12-06), its imported art is kept.
 
-The World Tournament on Papaya Island (`docs/tournament.md`: the plan, 9b-13 the build, 14-23 playtest rounds, 24 open
-points, 25 the team combos, 25.4 colours, 25.5 the leftovers) and its team combos (`docs/tournament-combos.md`, both
-Ryan's doc and the game's data via `tools/tnycombo.py`, as `docs/tournament-dialogue.md` is via `tools/tnytalk.py`).
-Contracts: `src/coop/tourney.h`, `src/coop/tny_combo.h`. Full regression: `bash tools/headless/regfull.sh build/<dir>`
-(`PLAY=<rom>` for a private play ROM; `docs/testing.md` "Full regression"; exit 0 = clean). Drop-ins F1-F9 (F8 Papaya
-Island early, F9 the waiting room with every tier open; `dropins.py` `boost`). Swapping a build into `build/play`: Ryan
-saves and closes mGBA first; if its window lingers, close it with `CloseMainWindow` (never kill it); back up the
-`.sav` and the `.ss1-.ss9` into `build/play/backup/` first.
+## Earlier phases
 
-## Earlier phase (2026-10-21): Ryan is playtesting; feedback rounds land as they come
+The playtest rounds (from 2026-10-21), the perfecting pass (2026-11-01, `docs/perfect-pass.md`), the tournament
+(`docs/tournament.md`), the Time Chamber (`docs/time-chamber.md`), the cutscene pass (`docs/cutscenes.md`) and the
+making-of video (`docs/making-of.md`) are in `docs/log.md`, newest first. What still holds from them:
 
-Built and merged: every chapter through the ten-day wait, the Cell Games, the post-game (wishes, the
-Arctic, Super 13, Peace Times, the ending), the journal entries, reviving a downed partner, the
-difficulty (Easy / Normal / Hard at a new game), one-player play and player 2 dropping in and out. All
-tested headless in both modes. Ryan plays alone through the drop-in savestates (F1-F7 in mGBA) in
-`build/play`; after each change: rebuild (`make` for the play ROM, `make BUILD=build/<dir> DEBUG_MENU=1`
-for the debug ROM and its `menu.ss`), rerun `tools/headless/dropins.py`, back up his `.sav` into
-`build/play/backup/`, copy the ROM and `.ss1-.ss7` over (mGBA closed; he saves and closes it first),
-update `build/play/DROP-INS.txt`, reopen mGBA on the play ROM. Status, the feedback done so far and the
-offered-but-not-taken polish: `docs/story.md` section 0. Next: more feedback, then the Buu's Fury phase,
-planned in chat. He wants a slow pace, one decision at a time, answers from the
-player's point of view grounded in ROM facts, and no suggestions he did not ask for. Do not build a part
-of the story until he says its plan is done. Nothing may reveal Hercule as the hero before the Buu phase.
-Lines Ryan dictated stay word for word. Facts about the game come from the script dump
-(`build/scripts/`), the quest table (reference notes) and Ghidra.
+- Full regression: `bash tools/headless/regfull.sh build/<dir>` (`PLAY=<rom>` for a private play ROM; `docs/testing.md`
+  "Full regression"; exit 0 = clean). The tournament's contracts: `src/coop/tourney.h`, `src/coop/tny_combo.h`. Drop-ins: `tools/headless/dropins.py` (F1-F9), `dropins_showcase.py` (filming).
+- Swapping a build into `build/play`: Ryan saves and closes mGBA first; if its window lingers, close it with
+  `CloseMainWindow` (never kill it); back up the `.sav` and the `.ss1-.ss9` into `build/play/backup/` first.
+- Working with Ryan: a slow pace, one decision at a time, answers from the player's point of view grounded in ROM
+  facts, no suggestions he did not ask for; build a part of the story only after he says its plan is done; lines he
+  dictated stay word for word; nothing reveals Hercule as the hero (the no-reveal rule stays as it is, 2026-12-06:
+  "Leave as is"); facts about the game come from the script dump (`build/scripts/`), the quest table and
+  Ghidra. Story status: `docs/story.md` section 0.
 
 ## Build (Windows, Git Bash)
 

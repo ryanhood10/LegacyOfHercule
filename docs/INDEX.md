@@ -9,7 +9,10 @@ taken (flags, stats, sprites, rows, portraits, abilities, CoopCall, test command
 
 | doc | what it holds | read when |
 |---|---|---|
-| `PLAYING.md` | the players' guide: build, connecting player 2, controls, difficulty, co-op rules, the story in short | before playing |
+| `release/README.md` | the player manual shipped in the release zip: what the mod is, the base ROM's checksums, patching (Rom Patcher JS, Flips, soft-patching), one player, two players on Windows and Mac, Parsec, both players' controls, the players question, difficulty, co-op rules, how to reach each side mode, known issues, credits and disclaimer | before a release; answering a player |
+| `release/CHANGELOG.md` | the player-facing list of what is new per version (v1.0, 2026-12) | before a release |
+| `docs/release.md` | the public release (2026-12-19): decisions (BPS, the base ROM, Buu's Fury art kept, two players hosted on one computer with Parsec), research, hazards found, the plan | release work |
+| `PLAYING.md` | points players to `release/README.md`; building from source, making the BPS patch, player 2 from a source checkout | building it yourself |
 | `CLAUDE.md` | rules, current phase, build and test commands, key addresses, where to start per task | every session |
 | `docs/voiceover.md` | the making-of video's read-aloud voiceover (draft for Ryan), segment by segment with picture cues | recording the voiceover |
 | `docs/making-of.md` | how the game was made, as an outline for Ryan's video (17 chapters in the order it happened, what to show for each) and the audit of 2026-11-24 (counts, what is finished, waiting, not built, where docs disagreed) | the video; a quick overall status |
@@ -57,7 +60,7 @@ taken (flags, stats, sprites, rows, portraits, abilities, CoopCall, test command
 | `docs/scripts.md` | story scripts: bytecode, dialogue, triggers, records, condition words, flags, lscript, story specs, chapters implemented | editing a scene or a map's records |
 | `docs/party-8-slots.md` | `PARTY_SLOTS`: the relocated N-entry party, every patched site, save layout, switch screen, verification, limits | before touching the party, saves or the switch screen |
 | `docs/roms.md` | reference ROM hashes | checking a dump |
-| `README.md` | user-facing: setup, playing two-player, netplay, wide view | onboarding a player |
+| `README.md` | the repo's front page: what the mod is (players go to `release/README.md`), ROMs, Ghidra, building, who player 2 is, player 2's input transports, netplay, wide view | onboarding a developer |
 
 ## Source (`src/coop/`, Thumb C linked at 0x08800000, hooked in by `tools/patch_rom.py`)
 
@@ -204,6 +207,7 @@ Keep-Goku byte, included text records); `hercule-text.json` holds dialogue recor
 | `mgba/coop.lua`, `peek.lua`, `ents.lua`, `force.lua`, `enemies.lua`, `p2_input.lua`, `wide_test.lua` | Lua helpers for Windows mGBA (console inspectors, player-2 pad bridge) |
 | `mgba/netplay.lua`, `netplay_relay.py` | frame-lockstep netplay (Windows mGBA) |
 | `headless/demo_readout.py` | one headless fight test with its readings in plain words (player 1's spot, the boss's HP, the scene) and a screenshot a second: the making-of's screen recording (B-roll 13) |
+| `bps.py` | BPS patches for the release (`docs/release.md`): `create BASE TARGET OUT` (applies it back and compares), `apply BASE PATCH OUT` (refuses a wrong base ROM by CRC32), `info PATCH`; our own writer because Smart App Control blocks Flips |
 | `p2_pad.py` | player 2's controller on macOS, Linux or Windows (pygame / SDL game controllers; `--keys` the keyboard through pynput), same wire format to `p2_input.lua`; the Mac test kit is `../log2/build/mac-test/MAC-TEST.txt` (`docs/release.md`) |
 | `p2_keys.py` | player-2 keyboard and XInput controller sender (IJKL / O U / [ ] / N M; the first pad to press a button; Parsec guests' pads too) over TCP (7777 Lua bridge, 7778 fork) |
 | `win_keys.ps1`, `win_shot.ps1`, `win_burst.ps1` | keys and screenshots for any window by title (used for the WSL fork window); `win_burst` takes N frames from one process |
