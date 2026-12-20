@@ -253,9 +253,88 @@ def st03_ch3_vegeta(s):
     s.save_at_pad(tag="s03")
 
 
+def st04_ch4_piccolo(s):
+    """Chapter 4, Piccolo's: Gero's three stages (zone 8 areas 13, 27, 40: flags 88-90), the lab cutaway (13 beside Gero, flag 124),
+    the lab door (17's blast, 13's revenge, on to area 47), the road (18 won, the stock ending: Piccolo leaves for the Lookout, the
+    world map)."""
+    for area, x, y, f in ((13, 192, 278, 90), (27, 500, 190, 89), (40, 12, 300, 88)):
+        s.warp(8, area, x, y, 300)
+        s.end_scene(80)                         # the scene to its fight (stepz stops pressing A when it ends: an idle player dies fast)
+        s.shot(f"s04_gero{area}")
+        s.on_map(8, area)
+        s.win(300)
+        s.out("frames 200")
+        s.end_scene()
+        s.flag(f)
+        s.on_map(8, area)
+    s.warp(8, 46, 192, 850, 300)                # the lab cutaway (area 46 -> 8/60 -> 46)
+    s.out("frames 200", "mash 10 140")
+    s.end_scene()
+    s.out("waitmap 8 46 600", "frames 60")
+    s.flag(124)
+    s.on_map(8, 46)
+    s.warp(8, 46, 190, 600, 300)                # the lab door: walk up
+    s.out(*(["keys 0x40", "frames 40", "keys 0", "frames 20"] * 10))
+    s.out("frames 300", "mash 44 90")
+    s.end_scene(250)
+    s.out("waitmap 8 47 600", "frames 200")
+    s.shot("s04_door")
+    s.on_map(8, 47)
+    s.warp(8, 49, 200, 700, 300)                # the road: 18
+    s.end_scene(80)
+    s.shot("s04_road")
+    s.out("frames 60")
+    s.win(400)
+    s.out("mash 50 160", "mashmap 6 99 400")   # the stock ending to the world map
+    s.end_scene(200)
+    s.out("frames 200")
+    s.shot("s04_road_end")
+    s.on_map(6, 99)
+    s.out("peek8 0x0203F000 1", "peek8 0x0203FF84 1", "peek FLAGS 20")
+    s.save_at_pad(tag="s04")
+
+
+def st05_ch5_lookout(s):
+    """Chapter 5: the Lookout's first visit (Kami defers; cut to Gohan's house, Trunks player 1), the fusion on the Lookout, Gingertown
+    (Imperfect Cell won, his story, the escape; Trunks player 1, Krillin player 2's)."""
+    s.warp(9, 6, 112, 224, 300)
+    s.out("mash 26 110")
+    s.end_scene(200)
+    s.out("waitmap 2 20 600", "frames 60")
+    s.shot("s05_lookout")
+    s.on_map(2, 20)
+    s.out("peek FLAGS 20", "peek8 0x0203F000 1")
+    s.gap("+129 +131", "Trunks' chapter in zone 10 (the time capsule and Cell's shed skin with Bulma)")
+    s.warp(10, 16, 96, 150, 100)                # the fusion
+    s.out("mash 72 80")
+    s.end_scene(300)
+    s.out("waitmap 6 99 600", "frames 60")
+    s.shot("s05_fusion")
+    s.on_map(6, 99)
+    s.out("peek FLAGS 20")
+    s.warp(10, 17, 280, 300, 100)               # Gingertown: Cell
+    s.out("mash 16 100")
+    s.end_scene()
+    s.shot("s05_gingertown")
+    s.on_map(10, 20)
+    s.win(120)
+    s.out("mash 130 60")                        # his story is long, and its boxes come in several sequences
+    s.end_scene(250)
+    s.out("frames 60")
+    s.shot("s05_gingertown_end")
+    s.p1_is(TRUNKS)
+    if s.two:
+        s.out("echo EXPECT 0203ff84: 06", "peek8 0x0203FF84 1")
+    s.on_map(10, 20)
+    s.out("peek FLAGS 20")
+    s.save_at_pad(tag="s05")
+
+
 STAGES = [("00_new_game", st00_new_game), ("01_ch1_present", st01_ch1_present),
           ("02_ch2_west_city", st02_ch2_west_city),
-          ("03_ch3_vegeta", st03_ch3_vegeta)]
+          ("03_ch3_vegeta", st03_ch3_vegeta),
+          ("04_ch4_piccolo", st04_ch4_piccolo),
+          ("05_ch5_lookout", st05_ch5_lookout)]
 
 
 def main():
