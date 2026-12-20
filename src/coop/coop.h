@@ -10,7 +10,6 @@
 #endif
 
 #define COOP_MAGIC 0xC00B0002u
-#define COOP_RAM_CLEARED 0xC00B0C1Eu   // coop.magic after coop_ram_power_on's clear, before coop_init_once sets COOP_MAGIC
 
 typedef struct CoopState {
     u32 magic;
@@ -227,7 +226,7 @@ extern u32 g_p2_vtable[PLAYER_VTABLE_SLOTS];   // player 2's private player vtab
 extern volatile u16 g_p1_remote;   // pinned at 0x0203FF02: netplay replaces KEYINPUT for player 1 (same format)
 
 void coop_init_once(void);
-void coop_ram_power_on(void);   // input.c: a power-on (coop.magic neither value) zeroes all our EWRAM once
+void coop_ram_power_on(void);   // input.c: coop_init_once's first run zeroes all our EWRAM and re-runs Party_Init
 void exp_init(void);         // build the EXP event vtable copy (called from coop_init_once)
 void exp_note_hit(const Entity *defender, const Entity *attacker);   // exp.c: the last hit per enemy
 void leash_p2(Entity *e);   // keep player 2 inside the camera view (shared screen)

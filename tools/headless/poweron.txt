@@ -8,6 +8,7 @@ poke32 0x0203E900 0xA5A5A5A5
 poke32 0x0203EA00 0xA5A5A5A5
 poke32 0x0203EC00 0xA5A5A5A5
 poke32 0x0203F108 0xFFFFFFFF
+poke32 0x0203F1B4 0xA5A5A5A5
 poke32 0x0203F600 0xA5A5A5A5
 poke32 0x0203FB00 0xA5A5A5A5
 poke32 0x0203FD08 5
@@ -54,6 +55,9 @@ echo EXPECT 0203f000: 00000003
 peek 0x0203F000
 echo EXPECT 0203f108: 00000000
 peek 0x0203F108
+echo --- the block's save position (+0x1B4 with 9 slots), which Party_Init does not write
+echo EXPECT 0203f1b4: 00000000
+peek 0x0203F1B4
 echo == Map Test: the town, one player, no warp from the junk command, no crash
 maptest 7
 frames 600

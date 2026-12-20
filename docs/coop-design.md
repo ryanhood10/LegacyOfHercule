@@ -186,11 +186,14 @@ from `coop.sym`). See also `ents.lua` and `force.lua` below.
   `0x03000E7C` and copies the code to `0x03000000`, nothing in EWRAM; junk poked into `0x0203E900..0x0203FFFF` before
   the first frame is still there at main's `Party_Init` (our `party_init_hook`, about 60 instructions after the reset)
   and at the first `coop_init_once`). Junk there ran a test command (`coop2.cmd`), put a phantom player 2 in (bit 15
-  of `g_p2_remote`) or replaced player 1's buttons (`g_p1_remote`). `input.c` `coop_ram_power_on`, first thing in
-  `party_init_hook` and in `coop_init_once`'s first run, zeroes `__coop_ram_start`..`__coop_ram_end` unless
-  `coop.magic` is `COOP_MAGIC` (a running game or a savestate) or `COOP_RAM_CLEARED` (0xC00B0C1E: cleared at this
-  boot, `coop_init_once` not yet run); the party block is written by `Party_Init` after the clear. Test:
-  `tools/headless/poweron.txt` (`docs/testing.md` "Power-on junk").
+  of `g_p2_remote`) or replaced player 1's buttons (`g_p1_remote`). `input.c` `coop_ram_power_on`, from `coop_init_once`'s
+  first run (`coop.magic` not `COOP_MAGIC`: a power-on, or a soft reset, which zeroed it all already), zeroes
+  `__coop_ram_start`..`__coop_ram_end` and runs `party_init_hook` again: the party block from zero as the stock one in
+  IWRAM was (crt0 clears IWRAM), then Party_Init's values (the block at the debug menu is byte for byte the old build's).
+  Not in `party_init_hook` itself: any cycles spent there, even a DMA fill, end the boot a frame earlier (`g_FrameCounter`
+  0x1775 instead of 0x1776 at the debug menu, the RNG state the same) and the headless tests' frame-seeded luck changes
+  with it (`cell_staging`'s Vegeta caught by a sabre-tooth at his warp). Test: `tools/headless/poweron.txt`
+  (`docs/testing.md` "Power-on junk").
 
 ## Soak results (2026-10-17)
 

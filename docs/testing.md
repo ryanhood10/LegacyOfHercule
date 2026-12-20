@@ -1271,7 +1271,7 @@ python tools/headless/st_expect.py tools/headless/poweron.txt build/<dir>/log2-c
 No savestate: the runner boots the `DEBUG_MENU=1` ROM, and the script's pokes before the first `frames` land in RAM before the
 first instruction runs (the stock boot never clears our EWRAM: `docs/coop-design.md` "Power-on clears our RAM too"). Junk
 in every region of ours, `coop2.cmd` 5 (a warp), both pad words with bit 15; then the intro skip, the debug menu, a Map
-Test in the town. 15 checks (about 2 minutes, in `regfull.sh`): the junk gone, the party block as `Party_Init` wrote it,
+Test in the town. 16 checks (about 2 minutes, in `regfull.sh`): the junk gone, the party block as `Party_Init` wrote it (its save position too, which `Party_Init` does not write),
 no warp, no player 2. Before the fix 10 failed (the menu was still reached). To probe what the boot writes before a
 hook, `breakpc <hook> 20000000` from boot, then `peek 0x0203E900 1472`. The same pokes in front of
 `prologue_companion.txt` on the play ROM gave the clean run's lines.

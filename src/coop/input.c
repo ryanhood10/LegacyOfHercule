@@ -35,17 +35,20 @@ static void poll_into(InputSystem *in, u16 now) {
 // crashed a few frames in: an enemy-death event's action pointer, 0x184 into the old entity, zeroed, and the
 // event's fire 0x080109AC jumped through it; docs/testing.md "Soft reset"). Clear it all first, as a power cycle does.
 extern u32 __coop_ram_start[], __coop_ram_end[];   // coop.ld
+void party_init_hook(PartyState *p);               // party.c
 
-// Power-on (release audit 2026-12-19): the stock boot never clears our EWRAM (crt0 0x080000C0 clears IWRAM only; junk poked
-// into 0x0203E900..0x0203FFFF before the first frame is still there at the first coop_init_once). mGBA zeroes RAM at power-on,
-// real hardware and some emulators need not: junk in coop2.cmd ran a test command, bit 15 of g_p2_remote / g_p1_remote put a
-// phantom player 2 in or replaced player 1's buttons. The first of our hooks to run (party_init_hook: main's Party_Init, a few
-// dozen instructions in) zeroes it all, as a soft reset does, and marks coop.magic so nothing clears it again until the next
-// boot. A savestate has COOP_MAGIC; a soft reset leaves 0, so it clears again (already zero).
+// Power-on (release audit 2026-12-19): the stock boot never clears our EWRAM (crt0 0x080000C0 clears IWRAM only, where the stock
+// party block lived; junk poked into 0x0203E900..0x0203FFFF before the first frame is still there at the first coop_init_once).
+// mGBA zeroes RAM at power-on, real hardware and some emulators need not: junk in coop2.cmd ran a test command, bit 15 of
+// g_p2_remote / g_p1_remote put a phantom player 2 in or replaced player 1's buttons. coop_init_once's first run (coop.magic not
+// yet COOP_MAGIC: a power-on, or a soft reset, which zeroed it all already) zeroes it all and runs Party_Init (our hook) again,
+// as main ran it a few dozen instructions after the reset: the party block from zero, as the stock one in IWRAM was. Here and not
+// in party_init_hook: any cycles spent there shift the boot by a frame (g_FrameCounter at the debug menu one lower), and the
+// headless tests' draws with it (cell_staging's Vegeta was caught by a sabre-tooth at his warp).
 void coop_ram_power_on(void) {
-    if (coop.magic == COOP_MAGIC || coop.magic == COOP_RAM_CLEARED) return;
+    if (coop.magic == COOP_MAGIC) return;
     for (volatile u32 *p = __coop_ram_start; p < __coop_ram_end; p++) *p = 0;
-    coop.magic = COOP_RAM_CLEARED;
+    party_init_hook(&g_party_block);
 }
 
 static void __attribute__((noreturn)) soft_reset(void) {
