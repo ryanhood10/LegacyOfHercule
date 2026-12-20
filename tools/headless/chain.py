@@ -567,9 +567,12 @@ def st12_finale(s):
     a_both(s, 1)
     s.out("frames 120", "frames 120")
     s.shot("s12_question")
-    s.out("key 2 6", "frames 150", "frames 120")
-    s.end_scene()                               # "Come talk to me when you're ready!" closed first: a warp poked under it waited
-    s.on_map(9, 1)                              # through the whole ending and ran on Select Game (2026-12-20)
+    # B on "Are you sure? This plays the ending.": the 6-frame press is not taken there (the old chain never answered no, its next
+    # A said yes), a 20-frame one 270 frames later is; two more close "Come talk to me when you're ready!" (A would talk to him
+    # again). A warp poked under that box waited through the whole ending and ran on Select Game (2026-12-20)
+    s.out("key 2 6", "frames 150", "frames 120", "key 2 20", "frames 120", "key 2 6", "frames 30", "key 2 6", "frames 120")
+    s.out("echo == no: the box closed, still on the Lookout", f"echo EXPECT {SCENE[2:].lower()}: 00000000", f"peek {SCENE} 1")
+    s.on_map(9, 1)
     dende(s)
     a_both(s, 1)
     s.out("frames 120", "frames 120", "frames 150")
@@ -646,6 +649,7 @@ def side_chamber(s):
     s.out("echo == Popo beaten: flag 513 (FLAGS+64 bit 1)", "echo EXPECT \\w+: [0-9a-f][2367abef]$", "peek8 FLAGS+64 1")
     s.out(*down, "waitmap 15 18 400", *stop, "frames 200")
     s.on_map(15, 18)
+    s.out("stepz 0x03001FDC 40", "frames 30")  # the training's end (Popo's line) is up on the way back: closed before the warp
     s.warp(15, 18, 0x3f4, 0x4ee, 150)           # the door home (chamber_run.txt's way out)
     s.out("frames 30", "deref P1 0x03001FA8", "poke32 P1+0x158 0x3f400", "poke32 P1+0x15C 0x4ee00")
     if s.two:
