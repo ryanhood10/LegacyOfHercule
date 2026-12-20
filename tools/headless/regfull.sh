@@ -7,6 +7,10 @@
 #   bash tools/headless/regfull.sh build/<dir>        (default build/tny; about 15 minutes)
 #   PLAY=build/<dir>/play/log2-coop.gba bash ...     the play ROM for the prologue (default build/log2-coop.gba)
 #   grep -nE "TIMEOUT|CRASH|FAIL" build/<dir>/hl/reg.log
+#   the release checks on PLAY too: release_smoke.py (BPS, power-on, saves; needs roms/log2.gba) and chain.py's story chain
+#   one player (about 40 minutes more; CHAIN=0 skips it); FILM=build/<dir>/log2-coop.gba (a FILM_BOT=1 build) runs the chain
+#   with two players as well. chamber_save loads SAVE (default Ryan's play save, else the chain's post-game save; none: FAIL).
+#   The runner needs `cartrw` (st_headless.c since 2026-12-19): rebuild /root/st_headless or point ST_HEADLESS at a new one.
 cd "$(dirname "$0")/../.." || exit 1
 DIR=${1:-build/tny}
 ROM=$DIR/log2-coop.gba; PLAY=${PLAY:-build/log2-coop.gba}; OUT=$DIR/hl; LOG=$OUT/reg.log; : > "$LOG"
@@ -63,8 +67,25 @@ done
 # sprites, missing bodies, the players as parties, a transformed player, a skip, the demo scene in both modes
 echo "## cine" >> "$LOG"
 python tools/headless/staging_run.py tools/headless/cine.txt "$ROM" "$OUT/menu.ss" --out "$OUT" --cols 6 2>&1 | grep -E "^==|^map zone|FAIL|rror|TIMEOUT|CRASH" >> "$LOG"
+# Krillin's trophy and the trophy hall, the arctic route (docs/testing.md "Trophy hall", "Arctic route")
+echo "## trophy" >> "$LOG"
+python tools/headless/st_expect.py tools/headless/trophy.txt "$ROM" "$OUT/menu.ss" --out "$OUT" --cols 6 2>&1 | grep -E "^==|^map zone|FAIL|rror|TIMEOUT|CRASH" >> "$LOG"
+run arctic_route tools/headless/arctic_route.txt
+# The release checks on the play ROM (docs/testing.md "Release smoke", "Story chain")
+echo "## release_smoke (play ROM)" >> "$LOG"
+python -I tools/headless/release_smoke.py "$PLAY" roms/log2.gba --out "$DIR/smoke" 2>&1 | grep -E "^##|FAIL|rror|TIMEOUT|CRASH" >> "$LOG"
+if [ "${CHAIN:-1}" != 0 ]; then
+  echo "## chain 1p (play ROM)" >> "$LOG"
+  python -I tools/headless/chain.py 1p "$PLAY" --out "$DIR/chain1" 2>&1 | grep -E "^##|FAIL|TIMEOUT|CRASH" >> "$LOG"
+fi
+if [ -n "$FILM" ]; then
+  echo "## chain 2p (FILM_BOT ROM)" >> "$LOG"
+  python -I tools/headless/chain.py 2p "$FILM" --out "$DIR/chain2" 2>&1 | grep -E "^##|FAIL|TIMEOUT|CRASH" >> "$LOG"
+fi
 echo "## chamber_save" >> "$LOG"
-python tools/headless/chamber_save.py load "$ROM" "${SAVE:-F:/MeltyCreations/log2/build/play/legacy-of-hercule.sav}" --out "$OUT" 2>&1 | grep -E "^slot|FAIL|skipped|^chamber_save|rror|TIMEOUT|CRASH" >> "$LOG"
+SAVE=${SAVE:-F:/MeltyCreations/log2/build/play/legacy-of-hercule.sav}
+[ -f "$SAVE" ] || SAVE=$DIR/chain1/chain_1p_11_arctic.sav
+python tools/headless/chamber_save.py load "$ROM" "$SAVE" --out "$OUT" 2>&1 | grep -E "^slot|FAIL|^chamber_save|rror|TIMEOUT|CRASH" >> "$LOG"
 echo "## prologue (play ROM)" >> "$LOG"
 python tools/headless/st_test.py tools/headless/prologue_companion.txt "$PLAY" --out "$DIR/play" 2>&1 | grep -E "^==|^0[0-9a-f]{7}:|stepnz|rror" >> "$LOG"
 echo done >> "$LOG"
