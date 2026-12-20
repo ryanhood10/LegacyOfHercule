@@ -5,7 +5,13 @@ makes Hercule playable, and adds new chapters, bosses and side modes.
 
 This zip holds a patch, not a game. You need your own copy of the original game (see "What you need").
 
-<!-- TODO(lead): list the zip's real file names here once the zip is built (the .bps, the three player-2 files and their folder). -->
+In the zip:
+
+- `legacy-of-hercule-v1.0.bps`: the patch
+- `README.md`: this manual; `CHANGELOG.md`: what changed; `CHECKSUMS.txt`: the checksums of the original game, the
+  patch and the patched game
+- `two-player/`: player 2's files: `p2_input.lua` (the mGBA script), `p2_keys.py` and `Player2-Windows.bat` (Windows),
+  `p2_pad.py` and `Player2-Mac.command` (Mac, also Linux and Windows)
 
 ## Contents
 
@@ -132,7 +138,8 @@ controllers off (keyboard only), `--pad 1` picks controller number 1.
 
 ### On a Mac
 
-<!-- TODO(lead): these steps mirror build/mac-test/MAC-TEST.txt; confirm them once Ryan has run the test on his Mac (controller found by --list, player 2 moves, L / R / Select / Start, lag). -->
+Two players on a Mac is new in v1.0 and has not been played through yet. If something here does not work, please
+report it (section 11).
 
 1. Install mGBA (0.10 or newer) for macOS from mgba.io. If macOS blocks it the first time: right-click mGBA, then
    Open.
@@ -180,8 +187,7 @@ streams the host's screen to them and sends their controller back.
 4. The friend presses a button on their controller. It reaches the host as an Xbox controller, so the helper takes
    it as player 2's. The friend's I J K L keys work too.
 
-This is how the game was played in testing, with the host on Windows.
-<!-- TODO(lead): Parsec with a Mac as the host is not yet tried (MAC-TEST.txt's optional step); say so or remove this note once known. -->
+This is how the game was played in testing, with the host on Windows. A Mac as the host has not been tried.
 
 ## 6. Controls
 
@@ -324,8 +330,8 @@ the place.
 - **The trophy hall with two players** has not been played: a statue sends one fighter whatever the player count.
 - **Saves from the original game** do not work with this mod (section 3).
 
-To report a problem, say what you did, where you were, and whether you played alone or with two players.
-<!-- TODO(lead): where players report problems (the itch.io page or the GitHub release repo's issues). -->
+To report a problem, post on the page where you downloaded the patch. Say what you did, where you were, and whether
+you played alone or with two players.
 
 ## 12. Credits and disclaimer
 
