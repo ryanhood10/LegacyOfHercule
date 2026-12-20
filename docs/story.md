@@ -735,17 +735,18 @@ epilogue, then the title screen; the talk-show bonus ending).
   (or talking to him) plays the finale (`pg_finale_cond`). (2026-10-20 to 11-25 the scene faded and warped below Dende.) The players' characters say they are happy to finally
   have time to relax with no enemies to fight. Dende's last line: "Talk to me if you want to discuss
   our times of peace!"
-- **Dende's prompt (Ryan), from then on whenever he is talked to:** "Enter Peace Times and start
-  'Dragon Ball Z: Buu's Fury' co-op?" Yes / No.
+- **Dende's prompt, from then on whenever he is talked to:** "Are you ready to see how it all ends?" Yes / No.
+  (Ryan's first wording offered to "start 'Dragon Ball Z: Buu's Fury' co-op"; reworded 2026-12-19 for the release, the Buu
+  campaign being dropped.)
   - No: DENDE: "Okay. Come talk to me when you're ready!"
-  - Yes: a second prompt, "Are you sure you want to start the Buu's Fury campaign?" Yes / No; Yes plays the
-    ending and the game ends.
+  - Yes: a second prompt, "Are you sure?  This plays the ending." Yes / No; Yes plays the
+    ending and the game returns to the title screen (nothing saves on the way).
   - To build: stock dialogue has no yes/no choice (a search of every map script found none); the
     closest UI is the save pad's two-option menu (Save / Switch Characters).
 - **The ending (Ryan):** the credits that originally followed the Dragon Ball wishes, and the bonus
   ending (Hercule's "Late Night with Rob Howard") always plays too, no statues or level 50 needed.
-  Draft order (Claude's): the talk show, the credits, the Trunks epilogue, "The End". This is where
-  the game will later hand over to the Buu's Fury campaign (not planned yet).
+  Draft order (Claude's): the talk show, the credits, the Trunks epilogue, "The End". (The Buu's Fury campaign that
+  was to follow is dropped, 2026-12-06.)
 - **The arctic (Ryan):** the Vegeta barrier is removed. The arctic is reachable only in this post-game
   (today nothing in normal play leads there: it needs a world-map landing that appears with the
   explosion, plus the star), and it is reworked into a slightly new map with a somewhat different size

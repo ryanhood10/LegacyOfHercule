@@ -472,7 +472,7 @@ places: `krillinsprites.py` asserts the index.
 | 0x0203FE00 | 0xC0 | player 2's vtable copy |
 | 0x0203FEC0 | | wide-view descriptor (`wide.h`) |
 | 0x0203FF00 | 2 + 2 | `g_p2_remote`, `g_p1_remote` pad words |
-| 0x0203FF04 | 0xE4 | `coop` (`CoopState`): `p2` +4, `p2_slot` +0x80, `exp_awards` +0xD8 |
+| 0x0203FF04 | 0xE4 | `coop` (`CoopState`): `magic` +0 (`COOP_MAGIC` 0xC00B0002 once `coop_init_once` ran; until then its first run zeroes all our EWRAM: `docs/coop-design.md` "Power-on clears our RAM too"), `p2` +4, `p2_slot` +0x80, `exp_awards` +0xD8 |
 
 All of it, 0x0203E900-0x02040000 (`coop.ld` `__coop_ram_start` / `__coop_ram_end`), is zeroed before a soft reset
 (`input.c` `soft_reset`, `docs/coop-design.md` "Session logic"), as a power cycle leaves it.

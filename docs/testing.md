@@ -29,6 +29,8 @@ inspection goes through the GDB stub.
 | Team combos: the leftovers | the kits' own moves in their colours filmed, Android 16 and Super 13 held as bystanders, Cell Jr.'s copies' facings |
 | Gero's computer / Broly chapter / Time Chamber waves and Roshi's sparring | the three ten-day-wait features, end to end |
 | Hercule's beam pose | a sprite pose seen in a stock scene, other facings, player 2 in a control state |
+| The ending to the title, Player 2 joins in a scene | the ending's return to the title, then Load / New Game in both modes; player 2's pad on mid-scene |
+| Power-on junk | our EWRAM full of junk at power-on (real hardware): cleared before use |
 | Soft reset | A+B+Select+Start then a load (two players, one player) or a new game; the stale player-2 crash it fixed |
 | Several fork instances at once (slots) | running the WSL fork beside other sessions |
 | WSL fork (wide ROM), Fork helpers | real-time play, the wide view, gdb peeks, pad keys, teleport |
@@ -1259,6 +1261,64 @@ meter PARTY+8 := 0. `S` = `find S 0x53534A48` (`.party.ssj`, `docs/ids.md`).
 - C3 used `reset` (a power cycle) while a soft reset then a load crashed (fixed 2026-11-01, "Soft reset" below); it
   is the soft reset again. `ssj2_save.txt` (an `SSJ2_TEST` build, not in `regfull.sh`) uses the soft reset too.
 - `SSJ_TEST=1` builds: player 2's Start uses ability 18 (`input.c`).
+
+## Power-on junk (headless, 2026-12-19, branch `rel-fix`)
+
+```
+python tools/headless/st_expect.py tools/headless/poweron.txt build/<dir>/log2-coop.gba --out build/<dir>/hl --cols 2
+```
+
+No savestate: the runner boots the `DEBUG_MENU=1` ROM, and the script's pokes before the first `frames` land in RAM before the
+first instruction runs (the stock boot never clears our EWRAM: `docs/coop-design.md` "Power-on clears our RAM too"). Junk
+in every region of ours, `coop2.cmd` 5 (a warp), both pad words with bit 15; then the intro skip, the debug menu, a Map
+Test in the town. 16 checks (about 2 minutes, in `regfull.sh`): the junk gone, the party block as `Party_Init` wrote it (its save position too, which `Party_Init` does not write),
+no warp, no player 2. Before the fix 10 failed (the menu was still reached). To probe what the boot writes before a
+hook, `breakpc <hook> 20000000` from boot, then `peek 0x0203E900 1472`. The same pokes in front of
+`prologue_companion.txt` on the play ROM gave the clean run's lines.
+
+## The ending to the title (headless, 2026-12-19, branch `rel-fix`)
+
+```
+python tools/headless/st_expect.py tools/headless/ending_title.txt build/<dir>/log2-coop.gba build/<dir>/hl/menu.ss --out build/<dir>/hl --cols 4
+```
+
+Dende's question (yes, yes) plays the talk show, the credits and the epilogue, and `ReturnToTitleScreen` brings the title back.
+Four runs (28 checks, about 4 minutes, in `regfull.sh`), each from the town's pad saved to slot 1 with the finale's flags (`+382 +483`):
+the ending with player 2 in, then Load and B (two players): a new player 2 on `g_p2_vtable`, the town; the same, then New Game
+(Down, A) and B: player 2 in the prologue; the ending alone, then Load with player 2's pad turned on and B: he joins; the ending
+alone, New Game, A: one player (`coop.p2` is then old Hercule, the prologue's companion). On Select Game `coop.p2` reads 0. The
+players' mode byte (`players.c`, 0x0203FA48) is poked nonzero after the Map Test; after the epilogue's map (`mashmap 1 2`)
+`stepz 0x0203FA48 60` presses A every 100 frames (The End, Thanks for playing!, the intro video, the title) until Select
+Game's slot load clears it (`players_reset`). A fixed count of presses broke when the boot's timing moved by a frame (the
+power-on clear's first try). Clean (2026-12-19): nothing to fix.
+
+## Super Saiyan ki out in a scene (headless, 2026-12-19, branch `rel-fix`)
+
+```
+python -I tools/headless/summit_ssj_gen.py      # writes tools/headless/summit_ssj.txt
+python tools/headless/st_expect.py tools/headless/summit_ssj.txt build/<dir>/log2-coop.gba build/<dir>/hl/menu.ss --out build/<dir>/hl --cols 8
+```
+
+The "screen stuck after the Super 13 win" report (`docs/log.md` 2026-12-07) against the audit's guess: a Super Saiyan whose ki
+runs out as a scene starts would hang in the turn back (`ssj.c` ends the form at once only in the tournament ring). 80 runs
+(512 checks, about 11 minutes; not in `regfull.sh`): Gohan (teen row 2), Vegeta, Trunks, Goku and Hercule (flag 480) as player 1,
+alone and with player 2 (Hercule transformed too, Piccolo when player 1 is Hercule), transformed on the summit, the fight won
+by the queued boss win with 1 and 6-12 EP left; after the end scene: the scene byte clear, player 1's row back to the base
+form, his state idle, and he walks. **Not reproduced: all pass.** Facts found: no EP drains while a scene runs (the class
+update does not run: EP held at 21 through the whole end scene), so the ki can only run out in the 160-200 frames between the
+win and the scene; with 9 EP Goku's turn back (state `0x03002180`) starts 10 frames before the scene and finishes inside it
+(row 0x13, idle again before the scene ends). Outside the ring the bodies' states keep running in a story scene.
+
+## Player 2 joins in a scene (headless, 2026-12-19, branch `rel-fix`)
+
+```
+python tools/headless/staging_run.py tools/headless/p2_join_scene.txt build/<dir>/log2-coop.gba build/<dir>/hl/menu.ss --out build/<dir>/hl --cols 4
+```
+
+A scene started alone, player 2's pad turned on (`p2 0`) a few lines in: the summit's arrival (cinematic moves), West City's
+arrival (the camera's pan), the Lookout's finale (Hercule an actor until then). `ensure_p2` runs from player 1's idle update,
+and player 1 is not idle while a scene holds him, so player 2 is built when the scene ends, 12 px to player 1's left (seen
+in all three); no crash, sane entity lists, the summit's fight then runs with both. 13 checks, about a minute, in `regfull.sh`.
 
 ## Soft reset (headless, 2026-11-01, branch `pp-reset`)
 

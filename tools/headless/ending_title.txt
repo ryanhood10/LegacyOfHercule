@@ -1,0 +1,290 @@
+# The ending back to the title, then a Load and a New Game (release audit 2026-12-19; docs/testing.md "The ending to the title").
+# Dende's question (postgame.lscript): yes, yes plays the talk show, the credits and the epilogue, then ReturnToTitleScreen.
+# The old soft-reset crash came from co-op state left over into the next game (docs/perfect-pass.md section 9): here the
+# ending's own way back is checked. Four runs from the debug-menu state, the town's pad saved first (slot 1, as softreset.txt):
+#   A the ending with player 2 in, the title, Load slot 1, B (two players): a new player 2 on g_p2_vtable, the town, no crash
+#   B the ending with player 2 in, the title, New Game (slot 2), B: player 2 joins in the prologue
+#   C the ending alone, the title, Load, player 2's pad on, B: player 2 joins
+#   D the ending alone, the title, New Game, A (one player): the prologue, old Hercule the companion as coop.p2
+# The players' mode byte (players.c, 0x0203FA48) is set after the Map Test; after the epilogue's map (zone 1 area 2) `stepz`
+# presses A every 100 frames (The End, Thanks for playing!, the intro video, the title) until Select Game opens and its slot
+# load clears that byte (players_reset): fixed press counts broke when the boot's timing moved by a frame.
+# Self-checking: python tools/headless/st_expect.py tools/headless/ending_title.txt build/<dir>/log2-coop.gba build/<dir>/hl/menu.ss --out build/<dir>/hl --cols 6
+echo === A the ending with player 2 in, Load, two players
+load menu.ss
+p2 0
+preset +195 +191 +480 +381 +382 +483
+maptest 7
+frames 300
+poke32 0x0203FA44 0x91A7E250
+poke8 0x0203FA48 2
+poke32 0x0203FD0C 0x0102
+poke32 0x0203FD54 0x0100021C
+poke32 0x0203FD08 5
+frames 200
+mash 6 50
+frames 60
+key 1 4
+frames 80
+key 1 4
+frames 80
+key 1 4
+frames 80
+key 1 4
+frames 60
+poke32 0x0203FD0C 0x0109
+poke32 0x0203FD54 0x01C002F8
+poke32 0x0203FD08 5
+frames 200
+echo EXPECT map zone 9 area 1
+map
+key 0x40 12
+frames 30
+key 1 6
+frames 90
+frames 120
+key 1 6
+frames 120
+key 1 6
+frames 150
+key 1 6
+frames 300
+mashmap 1 2 400
+echo EXPECT map zone 1 area 2
+map
+echo --- A every 100 frames until Select Game opens (save_menu_load_hook: players_reset clears the mode byte)
+echo EXPECT stepz 0203fa48: zero
+stepz 0x0203FA48 60
+frames 100
+echo --- Select Game: no player 2 left over
+echo EXPECT 0203ff08: 00000000
+peek 0x0203FF08
+shot et_a_select
+key 1 6
+frames 100
+stepnz 0x0203FA49 10
+find PS 0x91A7E250
+frames 60
+key 2 6
+frames 100
+key 1 6
+frames 300
+echo EXPECT \w+: 91a7e250 00\w{2}0002
+peek PS 2
+deref P2 0x0203FF08
+echo EXPECT \w+: {g_p2_vtable}
+peek P2
+frames 600
+echo EXPECT map zone 2 area 1
+map
+shot et_a_loaded
+echo === B the ending with player 2 in, New Game, two players
+load menu.ss
+p2 0
+preset +195 +191 +480 +381 +382 +483
+maptest 7
+frames 300
+poke32 0x0203FA44 0x91A7E250
+poke8 0x0203FA48 2
+poke32 0x0203FD0C 0x0102
+poke32 0x0203FD54 0x0100021C
+poke32 0x0203FD08 5
+frames 200
+mash 6 50
+frames 60
+key 1 4
+frames 80
+key 1 4
+frames 80
+key 1 4
+frames 80
+key 1 4
+frames 60
+poke32 0x0203FD0C 0x0109
+poke32 0x0203FD54 0x01C002F8
+poke32 0x0203FD08 5
+frames 200
+echo EXPECT map zone 9 area 1
+map
+key 0x40 12
+frames 30
+key 1 6
+frames 90
+frames 120
+key 1 6
+frames 120
+key 1 6
+frames 150
+key 1 6
+frames 300
+mashmap 1 2 400
+echo EXPECT map zone 1 area 2
+map
+echo --- A every 100 frames until Select Game opens (save_menu_load_hook: players_reset clears the mode byte)
+echo EXPECT stepz 0203fa48: zero
+stepz 0x0203FA48 60
+frames 100
+echo --- Select Game: no player 2 left over
+echo EXPECT 0203ff08: 00000000
+peek 0x0203FF08
+shot et_b_select
+key 0x80 6
+frames 60
+key 1 6
+frames 200
+stepnz 0x0203FA49 40
+find PS 0x91A7E250
+frames 60
+key 2 6
+frames 100
+key 1 6
+frames 300
+echo EXPECT \w+: 91a7e250 00\w{2}0002
+peek PS 2
+deref P2 0x0203FF08
+echo EXPECT \w+: {g_p2_vtable}
+peek P2
+frames 600
+echo EXPECT map zone 1 area 1
+map
+shot et_b_new
+echo === C the ending alone, Load, player 2's pad on, two players
+load menu.ss
+p2 off
+preset +195 +191 +480 +381 +382 +483
+maptest 7
+frames 300
+poke32 0x0203FA44 0x91A7E250
+poke8 0x0203FA48 1
+poke32 0x0203FD0C 0x0102
+poke32 0x0203FD54 0x0100021C
+poke32 0x0203FD08 5
+frames 200
+mash 6 50
+frames 60
+key 1 4
+frames 80
+key 1 4
+frames 80
+key 1 4
+frames 80
+key 1 4
+frames 60
+poke32 0x0203FD0C 0x0109
+poke32 0x0203FD54 0x01C002F8
+poke32 0x0203FD08 5
+frames 200
+echo EXPECT map zone 9 area 1
+map
+key 0x40 12
+frames 30
+key 1 6
+frames 90
+frames 120
+key 1 6
+frames 120
+key 1 6
+frames 150
+key 1 6
+frames 300
+mashmap 1 2 400
+echo EXPECT map zone 1 area 2
+map
+echo --- A every 100 frames until Select Game opens (save_menu_load_hook: players_reset clears the mode byte)
+echo EXPECT stepz 0203fa48: zero
+stepz 0x0203FA48 60
+frames 100
+echo --- Select Game: no player 2 left over
+echo EXPECT 0203ff08: 00000000
+peek 0x0203FF08
+shot et_c_select
+key 1 6
+frames 100
+p2 0
+stepnz 0x0203FA49 10
+find PS 0x91A7E250
+frames 60
+key 2 6
+frames 100
+key 1 6
+frames 300
+echo EXPECT \w+: 91a7e250 00\w{2}0002
+peek PS 2
+deref P2 0x0203FF08
+echo EXPECT \w+: {g_p2_vtable}
+peek P2
+frames 600
+echo EXPECT map zone 2 area 1
+map
+shot et_c_loaded
+echo === D the ending alone, New Game, one player
+load menu.ss
+p2 off
+preset +195 +191 +480 +381 +382 +483
+maptest 7
+frames 300
+poke32 0x0203FA44 0x91A7E250
+poke8 0x0203FA48 1
+poke32 0x0203FD0C 0x0102
+poke32 0x0203FD54 0x0100021C
+poke32 0x0203FD08 5
+frames 200
+mash 6 50
+frames 60
+key 1 4
+frames 80
+key 1 4
+frames 80
+key 1 4
+frames 80
+key 1 4
+frames 60
+poke32 0x0203FD0C 0x0109
+poke32 0x0203FD54 0x01C002F8
+poke32 0x0203FD08 5
+frames 200
+echo EXPECT map zone 9 area 1
+map
+key 0x40 12
+frames 30
+key 1 6
+frames 90
+frames 120
+key 1 6
+frames 120
+key 1 6
+frames 150
+key 1 6
+frames 300
+mashmap 1 2 400
+echo EXPECT map zone 1 area 2
+map
+echo --- A every 100 frames until Select Game opens (save_menu_load_hook: players_reset clears the mode byte)
+echo EXPECT stepz 0203fa48: zero
+stepz 0x0203FA48 60
+frames 100
+echo --- Select Game: no player 2 left over
+echo EXPECT 0203ff08: 00000000
+peek 0x0203FF08
+shot et_d_select
+key 0x80 6
+frames 60
+key 1 6
+frames 200
+stepnz 0x0203FA49 40
+find PS 0x91A7E250
+frames 60
+key 1 6
+frames 100
+key 1 6
+frames 300
+echo EXPECT \w+: 91a7e250 00\w{2}0001
+peek PS 2
+frames 600
+echo --- one player in the prologue: coop.p2 is old Hercule, the companion (prologue_companion.txt), on g_p2_vtable
+deref P2 0x0203FF08
+echo EXPECT \w+: {g_p2_vtable}
+peek P2
+echo EXPECT map zone 1 area 1
+map
+shot et_d_new
