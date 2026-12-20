@@ -171,9 +171,11 @@ Not played, set by flags (the "gap" lines in each log): the lessons and the para
 entrance, the wait's opening at Capsule Corp (155, 156: 16's memory, Bulma's Scouter), the Dragon Ball hunt (191), the stock trophies
 (302, 303, 305, 306) and Krillin's (383, which needs him at level 50), the Broly chapter's opening (400; x5 only).
 
-Every test warp checks its command was taken (`coop2.cmd` reads 0 afterwards): test commands are taken at the entity list's next
-update (`enemies.c` `coop_debug_tick`), which a story scene holds still, so a warp poked under a box waited (2026-12-20: under
-Dende's "Come talk to me" box it waited through the whole ending and ran on Select Game; `ending_select.txt`).
+Every test warp checks its command was taken (`coop2.cmd` reads 0 afterwards), pressing A while it waits (`stepz` on the command:
+no press when it was taken): test commands are taken at the entity list's next update (`enemies.c` `coop_debug_tick`), which a
+story scene or a box holds still, the scene word or not (a narration, Gohan's Super Saiyan 2 notice, King Triceratops' end), so a
+warp poked under a box waited (2026-12-20: under Dende's "Come talk to me" box it waited through the whole ending and ran on
+Select Game; `ending_select.txt`). Where A would answer a question (Dende's), the stage closes the box itself first.
 
 **Findings of 2026-12-20 (branch `rel-fix`):** the "crash after the ending" and "Goku never joins before the Cell Games" were the
 chain's own doing. Goku joins in the stock scene at 0x083DBDD4 ("Meanwhile... Goku and Gohan had emerged...": `SetCharacterInPartyFlag

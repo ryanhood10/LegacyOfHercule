@@ -41,10 +41,11 @@ class S:
         self.L.extend(a)
 
     def warp(self, zone, area, x, y, frames=300):
-        # the command is taken at the entity list's next update (enemies.c coop_debug_tick), which a story scene holds still: checked
-        # taken, so a warp poked under a scene fails here instead of waiting (it ran on Select Game after the ending, 2026-12-20)
+        # the command is taken at the entity list's next update (enemies.c coop_debug_tick), which a story scene or a box holds still
+        # (a narration or a notice holds it without the scene word): A is pressed while it waits (none when it was taken), then it
+        # is checked taken, so a warp never waits on (one poked under the ending ran on Select Game, 2026-12-20)
         self.out(f"poke32 {ARG} {zone | area << 8:#x}", f"poke32 {ARG2} {x | y << 16:#x}", f"poke32 {CMD} 5", f"frames {frames}",
-                 f"echo EXPECT {CMD[2:].lower()}: 00000000", f"peek {CMD} 1")
+                 f"stepz {CMD} 12", f"echo EXPECT {CMD[2:].lower()}: 00000000", f"peek {CMD} 1")
 
     def end_scene(self, mx=150):
         # twice: a scene's sequence can end and the next (a journal line, the map's next trigger) start within a few frames
@@ -172,7 +173,9 @@ def st01_ch1_present(s):
     s.end_scene()
     s.flag(9)
     s.on_map(2, 3)
-    s.out("frames 60")
+    # "The two figures melted away into the mist..." and Gohan's "They're gone..." hold the entity list without the scene word:
+    # pressed through before the warp (it waited behind them)
+    s.out("mash 6 90", "frames 60")
     s.warp(3, 4, 200, 120, 280)                 # Frieza's landing (zone 3 area 4)
     s.out("mash 130 110")
     s.end_scene(200)
