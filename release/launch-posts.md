@@ -29,8 +29,9 @@ posts, each pointing to itch.io.
 - **Tags:** romhack, gba, game-boy-advance, co-op, local-co-op, dragon-ball-z, fan-game, action-rpg, 2-player,
   pixel-art
 - **Community:** turn on Comments, which is where players report problems (the manual sends them there).
-- **Screenshots:** 3 to 5 stills from the B-roll: two players fighting, Hercule, the tournament, the Time Chamber, a
-  boss pair. The cover image can be the "Legacy of Hercule" logo from the Shorts.
+- **Screenshots and cover:** the upload kit, `build/release/upload-kit/` in the play checkout (not in git). It has
+  `cover-630x500.png`, `social-preview-1280x640.png`, nine stills in `screenshots/`, the public repo's files in
+  `github-repo/`, and `UPLOAD-STEPS.md`.
 
 **Description (paste as is)**
 
