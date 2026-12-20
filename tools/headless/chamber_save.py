@@ -5,7 +5,7 @@ r"""Is a save file safe for the Time Chamber's flags (docs/time-chamber.md 12, d
                                                                                  as the file's; --base: the block as ROM2's load gives it
 Reads a 9-slot build's 8 KiB EEPROM file. The file holds each 8 bytes reversed (the chip's bit order, as mGBA keeps it); a slot is at
 0x10 + n * 0x1C0: PartyState (0x1B8 bytes), its checksum (Adler-32, 0x0802153E), padding. Prints FAIL on a miss, exit 1. A missing
-SAVE.sav in `load` prints "skipped" and exits 0 (a worktree without Ryan's build/play).
+SAVE.sav in `load` prints FAIL and exits 1 (regfull.sh falls back on chain.py's post-game save when Ryan's build/play has none).
 What a load changes on purpose in a save from before those fixes (LOAD_FIXES below, all older than the Time Chamber): hercule_lock
 (Hercule's entry), krillin_lift and flag 462 (Krillin's), the slot 8 row. (`cartout` does not work on this runner's save type; the
 load writes the chip only for an eight-slot save, party_save.c `store.migrated`.)"""
@@ -49,8 +49,8 @@ def check(paths):
 
 def load(rom, save, out, base_rom=None):
     if not os.path.exists(save):
-        print(f"chamber_save: {save} is not here: skipped")
-        return 0
+        print(f"FAIL chamber_save: {save} is not here (SAVE= a real save, or run chain.py for its post-game save)")
+        return 1
     os.makedirs(out, exist_ok=True)
     copy = os.path.abspath(os.path.join(out, "chamber_save_copy.sav"))
     shutil.copyfile(save, copy)                    # never the original

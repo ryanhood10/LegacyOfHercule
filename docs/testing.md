@@ -114,6 +114,59 @@ TIMEOUT / CRASH / FAIL line (the script greps them at the end; 37 blocks on 2026
 list. Known flaky: `tny_artbuu`'s hit test (one fighter may take no punch). Tests that depend on a seeded draw break
 when code adds `rnd()` calls in the engine (2026-10-25: the Rumble announcer's variety now uses the frame counter).
 
+**Release checks (2026-12-19):** the script also runs `trophy.txt`, `arctic_route.txt`, `release_smoke.py` and `chain.py 1p` on
+the play ROM (`CHAIN=0` skips the chain, about 40 minutes), `chain.py 2p` when `FILM=<a FILM_BOT=1 build>` is given, and
+`chamber_save.py load` on `SAVE` (default Ryan's play save, else the chain's `chain_1p_11_arctic.sav`; a missing file is a FAIL,
+no longer "skipped"). The chain and the smoke need a runner with `cartrw` (below): `ST_HEADLESS=<it>` (from Git Bash also
+`MSYS2_ENV_CONV_EXCL=ST_HEADLESS`, or the path is rewritten).
+
+## Release smoke (headless, 2026-12-19, `tools/headless/release_smoke.py`)
+
+What a player of the v1.0 patch does first, on the play ROM:
+
+```
+python -I tools/headless/release_smoke.py build/<dir>/play/log2-coop.gba roms/log2.gba --out build/<dir>/smoke
+```
+
+It makes `release.bps` with `tools/bps.py` (create, apply, SHA-1 of the result against the ROM), then four runs through
+`st_expect.py`: `smoke_1p` (power-on with no savestate and an empty cartridge file, new game, difficulty Hard, 1 Player, free
+movement, a warp to the town's save pad, a save, `reset`, the Select Game load, the map, party and difficulty checked),
+`smoke_2p` (the same with player 2's pad: Easy, 2 Players, player 2's entity before the save and after the load, `coop.p2` set),
+`smoke_lr` (L+R held at power-on: the game starts as usual) and `smoke_lrs` (L+R+Select: the controller mode's loop,
+`controller_main`'s pc range from `coop.sym`). Exit 0 = clean; about a minute.
+
+**`cartrw PATH` (st_headless.c, 2026-12-19):** the cartridge file the game writes, read at power-on and written by every save
+(mGBA's `mCoreLoadSaveFile`, writable, then a reset), so a test can save, reset and load like a player and keep the file.
+`cartout` does not work on this libmgba (its `savedataClone` reads the wrong slot of the core struct); use `cartrw`.
+Rebuild the runner after pulling (`gcc ... tools/headless/st_headless.c`, the command at the top of the file).
+
+## Story chain (headless, 2026-12-19, `tools/headless/chain.py`)
+
+A new game played forward chapter by chapter on the play ROM (one player) and on a `FILM_BOT=1` build (two players), each stage
+starting from the cartridge file the stage before saved: power-on, Select Game, the players question, then the chapter's
+triggers by test warps, A through the dialogue, bosses won by test command 7 (or the Cell Games' queued wins), its end flags
+checked, a save at the town's pad, and the file checked (slot 0's checksum, the pad's map, written by this stage).
+
+```
+python -I tools/headless/chain.py 1p build/<dir>/play/log2-coop.gba --out build/<dir>/chain1 [--from 05] [--to 09] [--list]
+python -I tools/headless/chain.py 2p build/<film>/log2-coop.gba --out build/<dir>/chain2
+```
+
+Stages: 00 the new game to Krillin's visit, 01 chapter 1 (the spirit, Frieza's landing, Goku's arrival), 02 West City, 03
+Vegeta (the space duel with two players), 04 Piccolo (Gero's stages, the lab, the road), 05 the Lookout, the fusion, Gingertown,
+06 the basement, Goku's waking, the chamber duel, the island and the Lookout, 07 Semi-Perfect and Perfect Cell, 08 Gero's
+computer, 09 the Cell Games, 10 the wishes, 11 the Arctic summit, 12 the finale, the epilogue, the title and a load. The side
+modes branch off a stage's save and write none: x1 Papaya Island (landing, welcome, flight spot back), x2 the Time Chamber (door,
+gate with six lights, Popo's room, Popo won, the door home), x3 Krillin's cliff (the beach pad there, the cliff's pad back), x4
+the trophy hall (the door's question, six statues, its door back), x5 the Broly ride (from 08's save: the ship there and home).
+Out: `chain_<mode>_<stage>.txt / .log / .png / .sav`; the saves are fixtures for other tests (`chamber_save.py` uses 11's).
+Run times (2026-12-19): 1-4 minutes a stage, about 40 minutes a mode.
+
+Not played, set by flags (the "gap" lines in each log): the lessons and the parade, Trunks' zone 10 capsule, the basement's
+entrance, the wait's opening at Capsule Corp (155-157), the Dragon Ball hunt (191), the stock trophies (302, 303, 305, 306) and
+Krillin's (383, which needs him at level 50), the Broly chapter's opening (400). Goku is put in the party for the Cell Games at
+Trunks' level-27 numbers: no in-game way to make him player 1 before the ring's barrier was found (reported 2026-12-19).
+
 ## Frame time and OAM probe (headless, 2026-11-02, `docs/perfect-pass.md` 11.4, 11.6)
 
 Reads the emulated machine's own clock, so the numbers are what any mGBA runs the game at. mGBA caps at 60 fps: a frame

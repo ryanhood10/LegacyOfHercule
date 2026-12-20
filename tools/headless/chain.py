@@ -780,7 +780,8 @@ def main():
         if r.returncode or fails or "ALIVE" not in log:
             print(f"FAIL chain {mode} {name}")
             bad = 1
-            break
+            if name not in BASE:                  # a main stage's save is the next one's start: stop; a side mode: go on
+                break
     return bad
 
 
