@@ -1290,6 +1290,23 @@ alone, New Game, A: one player (`coop.p2` is then old Hercule, the prologue's co
 the epilogue's map (`mashmap 1 2`) thirteen A presses 150 frames apart reach the title in both modes (The End, Thanks for
 playing!, the intro video, the title). Clean on the first run (2026-12-19): nothing to fix.
 
+## Super Saiyan ki out in a scene (headless, 2026-12-19, branch `rel-fix`)
+
+```
+python -I tools/headless/summit_ssj_gen.py      # writes tools/headless/summit_ssj.txt
+python tools/headless/st_expect.py tools/headless/summit_ssj.txt build/<dir>/log2-coop.gba build/<dir>/hl/menu.ss --out build/<dir>/hl --cols 8
+```
+
+The "screen stuck after the Super 13 win" report (`docs/log.md` 2026-12-07) against the audit's guess: a Super Saiyan whose ki
+runs out as a scene starts would hang in the turn back (`ssj.c` ends the form at once only in the tournament ring). 80 runs
+(512 checks, about 11 minutes; not in `regfull.sh`): Gohan (teen row 2), Vegeta, Trunks, Goku and Hercule (flag 480) as player 1,
+alone and with player 2 (Hercule transformed too, Piccolo when player 1 is Hercule), transformed on the summit, the fight won
+by the queued boss win with 1 and 6-12 EP left; after the end scene: the scene byte clear, player 1's row back to the base
+form, his state idle, and he walks. **Not reproduced: all pass.** Facts found: no EP drains while a scene runs (the class
+update does not run: EP held at 21 through the whole end scene), so the ki can only run out in the 160-200 frames between the
+win and the scene; with 9 EP Goku's turn back (state `0x03002180`) starts 10 frames before the scene and finishes inside it
+(row 0x13, idle again before the scene ends). Outside the ring the bodies' states keep running in a story scene.
+
 ## Player 2 joins in a scene (headless, 2026-12-19, branch `rel-fix`)
 
 ```

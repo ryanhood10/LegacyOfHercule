@@ -1,0 +1,5024 @@
+# Generate tools/headless/summit_ssj.txt: Super 13's summit fight won by a Super Saiyan whose ki runs out in the end scene
+# (docs/testing.md "Super Saiyan ki out in a scene"; the "screen stuck after the win" report, docs/log.md 2026-12-07).
+# For each Super Saiyan as player 1 (Gohan 0, Vegeta 2, Trunks 3, Goku 4, Hercule 5 with flag 480), alone and with player 2
+# (Hercule transformed too, or Piccolo when player 1 is Hercule): transform on the summit before the fight's scene, walk into
+# the scene, the fight starts, EP := N, the boss win queued; the end scene runs out the ki at some point of it (N EP = 20 N
+# frames). Then: the scene over, player 1 untransformed, his state back to idle, and he walks (Right for 40 frames: x grows).
+#     python -I tools/headless/summit_ssj_gen.py         (from the repo root; rewrites tools/headless/summit_ssj.txt)
+#     python tools/headless/st_expect.py tools/headless/summit_ssj.txt build/<dir>/log2-coop.gba build/<dir>/hl/menu.ss --out build/<dir>/hl --cols 6
+echo === Gohan alone, 1 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 0
+poke8 0x0203F014 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F015 2
+poke16 0x0203F010 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f014: (?!02)
+peek8 0x0203F014
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F010 1
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f014: 02
+peek8 0x0203F014
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_0a_1
+echo === Gohan alone, 6 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 0
+poke8 0x0203F014 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F015 2
+poke16 0x0203F010 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f014: (?!02)
+peek8 0x0203F014
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F010 6
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f014: 02
+peek8 0x0203F014
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_0a_6
+echo === Gohan alone, 7 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 0
+poke8 0x0203F014 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F015 2
+poke16 0x0203F010 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f014: (?!02)
+peek8 0x0203F014
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F010 7
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f014: 02
+peek8 0x0203F014
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_0a_7
+echo === Gohan alone, 8 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 0
+poke8 0x0203F014 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F015 2
+poke16 0x0203F010 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f014: (?!02)
+peek8 0x0203F014
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F010 8
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f014: 02
+peek8 0x0203F014
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_0a_8
+echo === Gohan alone, 9 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 0
+poke8 0x0203F014 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F015 2
+poke16 0x0203F010 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f014: (?!02)
+peek8 0x0203F014
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F010 9
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f014: 02
+peek8 0x0203F014
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_0a_9
+echo === Gohan alone, 10 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 0
+poke8 0x0203F014 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F015 2
+poke16 0x0203F010 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f014: (?!02)
+peek8 0x0203F014
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F010 10
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f014: 02
+peek8 0x0203F014
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_0a_10
+echo === Gohan alone, 11 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 0
+poke8 0x0203F014 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F015 2
+poke16 0x0203F010 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f014: (?!02)
+peek8 0x0203F014
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F010 11
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f014: 02
+peek8 0x0203F014
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_0a_11
+echo === Gohan alone, 12 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 0
+poke8 0x0203F014 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F015 2
+poke16 0x0203F010 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f014: (?!02)
+peek8 0x0203F014
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F010 12
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f014: 02
+peek8 0x0203F014
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_0a_12
+echo === Gohan with player 2, 1 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 0
+poke8 0x0203F014 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F015 2
+poke16 0x0203F010 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f014: (?!02)
+peek8 0x0203F014
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F010 1
+poke16 0x0203F09C 1
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f014: 02
+peek8 0x0203F014
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_0b_1
+echo === Gohan with player 2, 6 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 0
+poke8 0x0203F014 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F015 2
+poke16 0x0203F010 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f014: (?!02)
+peek8 0x0203F014
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F010 6
+poke16 0x0203F09C 6
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f014: 02
+peek8 0x0203F014
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_0b_6
+echo === Gohan with player 2, 7 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 0
+poke8 0x0203F014 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F015 2
+poke16 0x0203F010 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f014: (?!02)
+peek8 0x0203F014
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F010 7
+poke16 0x0203F09C 7
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f014: 02
+peek8 0x0203F014
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_0b_7
+echo === Gohan with player 2, 8 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 0
+poke8 0x0203F014 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F015 2
+poke16 0x0203F010 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f014: (?!02)
+peek8 0x0203F014
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F010 8
+poke16 0x0203F09C 8
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f014: 02
+peek8 0x0203F014
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_0b_8
+echo === Gohan with player 2, 9 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 0
+poke8 0x0203F014 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F015 2
+poke16 0x0203F010 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f014: (?!02)
+peek8 0x0203F014
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F010 9
+poke16 0x0203F09C 9
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f014: 02
+peek8 0x0203F014
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_0b_9
+echo === Gohan with player 2, 10 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 0
+poke8 0x0203F014 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F015 2
+poke16 0x0203F010 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f014: (?!02)
+peek8 0x0203F014
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F010 10
+poke16 0x0203F09C 10
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f014: 02
+peek8 0x0203F014
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_0b_10
+echo === Gohan with player 2, 11 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 0
+poke8 0x0203F014 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F015 2
+poke16 0x0203F010 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f014: (?!02)
+peek8 0x0203F014
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F010 11
+poke16 0x0203F09C 11
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f014: 02
+peek8 0x0203F014
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_0b_11
+echo === Gohan with player 2, 12 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 0
+poke8 0x0203F014 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F015 2
+poke16 0x0203F010 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f014: (?!02)
+peek8 0x0203F014
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F010 12
+poke16 0x0203F09C 12
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f014: 02
+peek8 0x0203F014
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_0b_12
+echo === Vegeta alone, 1 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F04D 2
+poke16 0x0203F048 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f04c: (?!08)
+peek8 0x0203F04C
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F048 1
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f04c: 08
+peek8 0x0203F04C
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_2a_1
+echo === Vegeta alone, 6 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F04D 2
+poke16 0x0203F048 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f04c: (?!08)
+peek8 0x0203F04C
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F048 6
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f04c: 08
+peek8 0x0203F04C
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_2a_6
+echo === Vegeta alone, 7 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F04D 2
+poke16 0x0203F048 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f04c: (?!08)
+peek8 0x0203F04C
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F048 7
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f04c: 08
+peek8 0x0203F04C
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_2a_7
+echo === Vegeta alone, 8 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F04D 2
+poke16 0x0203F048 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f04c: (?!08)
+peek8 0x0203F04C
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F048 8
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f04c: 08
+peek8 0x0203F04C
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_2a_8
+echo === Vegeta alone, 9 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F04D 2
+poke16 0x0203F048 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f04c: (?!08)
+peek8 0x0203F04C
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F048 9
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f04c: 08
+peek8 0x0203F04C
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_2a_9
+echo === Vegeta alone, 10 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F04D 2
+poke16 0x0203F048 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f04c: (?!08)
+peek8 0x0203F04C
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F048 10
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f04c: 08
+peek8 0x0203F04C
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_2a_10
+echo === Vegeta alone, 11 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F04D 2
+poke16 0x0203F048 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f04c: (?!08)
+peek8 0x0203F04C
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F048 11
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f04c: 08
+peek8 0x0203F04C
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_2a_11
+echo === Vegeta alone, 12 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F04D 2
+poke16 0x0203F048 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f04c: (?!08)
+peek8 0x0203F04C
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F048 12
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f04c: 08
+peek8 0x0203F04C
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_2a_12
+echo === Vegeta with player 2, 1 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F04D 2
+poke16 0x0203F048 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f04c: (?!08)
+peek8 0x0203F04C
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F048 1
+poke16 0x0203F09C 1
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f04c: 08
+peek8 0x0203F04C
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_2b_1
+echo === Vegeta with player 2, 6 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F04D 2
+poke16 0x0203F048 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f04c: (?!08)
+peek8 0x0203F04C
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F048 6
+poke16 0x0203F09C 6
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f04c: 08
+peek8 0x0203F04C
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_2b_6
+echo === Vegeta with player 2, 7 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F04D 2
+poke16 0x0203F048 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f04c: (?!08)
+peek8 0x0203F04C
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F048 7
+poke16 0x0203F09C 7
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f04c: 08
+peek8 0x0203F04C
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_2b_7
+echo === Vegeta with player 2, 8 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F04D 2
+poke16 0x0203F048 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f04c: (?!08)
+peek8 0x0203F04C
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F048 8
+poke16 0x0203F09C 8
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f04c: 08
+peek8 0x0203F04C
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_2b_8
+echo === Vegeta with player 2, 9 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F04D 2
+poke16 0x0203F048 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f04c: (?!08)
+peek8 0x0203F04C
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F048 9
+poke16 0x0203F09C 9
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f04c: 08
+peek8 0x0203F04C
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_2b_9
+echo === Vegeta with player 2, 10 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F04D 2
+poke16 0x0203F048 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f04c: (?!08)
+peek8 0x0203F04C
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F048 10
+poke16 0x0203F09C 10
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f04c: 08
+peek8 0x0203F04C
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_2b_10
+echo === Vegeta with player 2, 11 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F04D 2
+poke16 0x0203F048 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f04c: (?!08)
+peek8 0x0203F04C
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F048 11
+poke16 0x0203F09C 11
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f04c: 08
+peek8 0x0203F04C
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_2b_11
+echo === Vegeta with player 2, 12 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 2
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F04D 2
+poke16 0x0203F048 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f04c: (?!08)
+peek8 0x0203F04C
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F048 12
+poke16 0x0203F09C 12
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f04c: 08
+peek8 0x0203F04C
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_2b_12
+echo === Trunks alone, 1 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 3
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F069 2
+poke16 0x0203F064 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f068: (?!0c)
+peek8 0x0203F068
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F064 1
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f068: 0c
+peek8 0x0203F068
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_3a_1
+echo === Trunks alone, 6 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 3
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F069 2
+poke16 0x0203F064 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f068: (?!0c)
+peek8 0x0203F068
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F064 6
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f068: 0c
+peek8 0x0203F068
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_3a_6
+echo === Trunks alone, 7 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 3
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F069 2
+poke16 0x0203F064 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f068: (?!0c)
+peek8 0x0203F068
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F064 7
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f068: 0c
+peek8 0x0203F068
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_3a_7
+echo === Trunks alone, 8 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 3
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F069 2
+poke16 0x0203F064 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f068: (?!0c)
+peek8 0x0203F068
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F064 8
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f068: 0c
+peek8 0x0203F068
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_3a_8
+echo === Trunks alone, 9 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 3
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F069 2
+poke16 0x0203F064 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f068: (?!0c)
+peek8 0x0203F068
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F064 9
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f068: 0c
+peek8 0x0203F068
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_3a_9
+echo === Trunks alone, 10 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 3
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F069 2
+poke16 0x0203F064 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f068: (?!0c)
+peek8 0x0203F068
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F064 10
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f068: 0c
+peek8 0x0203F068
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_3a_10
+echo === Trunks alone, 11 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 3
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F069 2
+poke16 0x0203F064 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f068: (?!0c)
+peek8 0x0203F068
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F064 11
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f068: 0c
+peek8 0x0203F068
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_3a_11
+echo === Trunks alone, 12 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 3
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F069 2
+poke16 0x0203F064 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f068: (?!0c)
+peek8 0x0203F068
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F064 12
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f068: 0c
+peek8 0x0203F068
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_3a_12
+echo === Trunks with player 2, 1 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 3
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F069 2
+poke16 0x0203F064 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f068: (?!0c)
+peek8 0x0203F068
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F064 1
+poke16 0x0203F09C 1
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f068: 0c
+peek8 0x0203F068
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_3b_1
+echo === Trunks with player 2, 6 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 3
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F069 2
+poke16 0x0203F064 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f068: (?!0c)
+peek8 0x0203F068
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F064 6
+poke16 0x0203F09C 6
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f068: 0c
+peek8 0x0203F068
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_3b_6
+echo === Trunks with player 2, 7 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 3
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F069 2
+poke16 0x0203F064 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f068: (?!0c)
+peek8 0x0203F068
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F064 7
+poke16 0x0203F09C 7
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f068: 0c
+peek8 0x0203F068
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_3b_7
+echo === Trunks with player 2, 8 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 3
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F069 2
+poke16 0x0203F064 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f068: (?!0c)
+peek8 0x0203F068
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F064 8
+poke16 0x0203F09C 8
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f068: 0c
+peek8 0x0203F068
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_3b_8
+echo === Trunks with player 2, 9 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 3
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F069 2
+poke16 0x0203F064 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f068: (?!0c)
+peek8 0x0203F068
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F064 9
+poke16 0x0203F09C 9
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f068: 0c
+peek8 0x0203F068
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_3b_9
+echo === Trunks with player 2, 10 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 3
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F069 2
+poke16 0x0203F064 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f068: (?!0c)
+peek8 0x0203F068
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F064 10
+poke16 0x0203F09C 10
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f068: 0c
+peek8 0x0203F068
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_3b_10
+echo === Trunks with player 2, 11 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 3
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F069 2
+poke16 0x0203F064 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f068: (?!0c)
+peek8 0x0203F068
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F064 11
+poke16 0x0203F09C 11
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f068: 0c
+peek8 0x0203F068
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_3b_11
+echo === Trunks with player 2, 12 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 3
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F069 2
+poke16 0x0203F064 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f068: (?!0c)
+peek8 0x0203F068
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F064 12
+poke16 0x0203F09C 12
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f068: 0c
+peek8 0x0203F068
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_3b_12
+echo === Goku alone, 1 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 4
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F085 2
+poke16 0x0203F080 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f084: (?!13)
+peek8 0x0203F084
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F080 1
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f084: 13
+peek8 0x0203F084
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_4a_1
+echo === Goku alone, 6 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 4
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F085 2
+poke16 0x0203F080 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f084: (?!13)
+peek8 0x0203F084
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F080 6
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f084: 13
+peek8 0x0203F084
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_4a_6
+echo === Goku alone, 7 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 4
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F085 2
+poke16 0x0203F080 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f084: (?!13)
+peek8 0x0203F084
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F080 7
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f084: 13
+peek8 0x0203F084
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_4a_7
+echo === Goku alone, 8 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 4
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F085 2
+poke16 0x0203F080 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f084: (?!13)
+peek8 0x0203F084
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F080 8
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f084: 13
+peek8 0x0203F084
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_4a_8
+echo === Goku alone, 9 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 4
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F085 2
+poke16 0x0203F080 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f084: (?!13)
+peek8 0x0203F084
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F080 9
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f084: 13
+peek8 0x0203F084
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_4a_9
+echo === Goku alone, 10 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 4
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F085 2
+poke16 0x0203F080 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f084: (?!13)
+peek8 0x0203F084
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F080 10
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f084: 13
+peek8 0x0203F084
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_4a_10
+echo === Goku alone, 11 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 4
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F085 2
+poke16 0x0203F080 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f084: (?!13)
+peek8 0x0203F084
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F080 11
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f084: 13
+peek8 0x0203F084
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_4a_11
+echo === Goku alone, 12 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 4
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F085 2
+poke16 0x0203F080 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f084: (?!13)
+peek8 0x0203F084
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F080 12
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f084: 13
+peek8 0x0203F084
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_4a_12
+echo === Goku with player 2, 1 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 4
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F085 2
+poke16 0x0203F080 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f084: (?!13)
+peek8 0x0203F084
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F080 1
+poke16 0x0203F09C 1
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f084: 13
+peek8 0x0203F084
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_4b_1
+echo === Goku with player 2, 6 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 4
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F085 2
+poke16 0x0203F080 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f084: (?!13)
+peek8 0x0203F084
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F080 6
+poke16 0x0203F09C 6
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f084: 13
+peek8 0x0203F084
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_4b_6
+echo === Goku with player 2, 7 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 4
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F085 2
+poke16 0x0203F080 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f084: (?!13)
+peek8 0x0203F084
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F080 7
+poke16 0x0203F09C 7
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f084: 13
+peek8 0x0203F084
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_4b_7
+echo === Goku with player 2, 8 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 4
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F085 2
+poke16 0x0203F080 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f084: (?!13)
+peek8 0x0203F084
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F080 8
+poke16 0x0203F09C 8
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f084: 13
+peek8 0x0203F084
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_4b_8
+echo === Goku with player 2, 9 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 4
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F085 2
+poke16 0x0203F080 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f084: (?!13)
+peek8 0x0203F084
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F080 9
+poke16 0x0203F09C 9
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f084: 13
+peek8 0x0203F084
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_4b_9
+echo === Goku with player 2, 10 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 4
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F085 2
+poke16 0x0203F080 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f084: (?!13)
+peek8 0x0203F084
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F080 10
+poke16 0x0203F09C 10
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f084: 13
+peek8 0x0203F084
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_4b_10
+echo === Goku with player 2, 11 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 4
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F085 2
+poke16 0x0203F080 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f084: (?!13)
+peek8 0x0203F084
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F080 11
+poke16 0x0203F09C 11
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f084: 13
+peek8 0x0203F084
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_4b_11
+echo === Goku with player 2, 12 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 4
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F085 2
+poke16 0x0203F080 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+p2 2
+frames 4
+p2 0
+frames 220
+echo EXPECT 0203f084: (?!13)
+peek8 0x0203F084
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F080 12
+poke16 0x0203F09C 12
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f084: 13
+peek8 0x0203F084
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_4b_12
+echo === Hercule alone, 1 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 5
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f0a0: (?!15)
+peek8 0x0203F0A0
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F09C 1
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_5a_1
+echo === Hercule alone, 6 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 5
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f0a0: (?!15)
+peek8 0x0203F0A0
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F09C 6
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_5a_6
+echo === Hercule alone, 7 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 5
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f0a0: (?!15)
+peek8 0x0203F0A0
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F09C 7
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_5a_7
+echo === Hercule alone, 8 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 5
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f0a0: (?!15)
+peek8 0x0203F0A0
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F09C 8
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_5a_8
+echo === Hercule alone, 9 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 5
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f0a0: (?!15)
+peek8 0x0203F0A0
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F09C 9
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_5a_9
+echo === Hercule alone, 10 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 5
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f0a0: (?!15)
+peek8 0x0203F0A0
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F09C 10
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_5a_10
+echo === Hercule alone, 11 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 5
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f0a0: (?!15)
+peek8 0x0203F0A0
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F09C 11
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_5a_11
+echo === Hercule alone, 12 EP at the win
+load menu.ss
+p2 off
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 5
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f0a0: (?!15)
+peek8 0x0203F0A0
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F09C 12
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_5a_12
+echo === Hercule with player 2, 1 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 5
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f0a0: (?!15)
+peek8 0x0203F0A0
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F09C 1
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_5b_1
+echo === Hercule with player 2, 6 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 5
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f0a0: (?!15)
+peek8 0x0203F0A0
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F09C 6
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_5b_6
+echo === Hercule with player 2, 7 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 5
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f0a0: (?!15)
+peek8 0x0203F0A0
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F09C 7
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_5b_7
+echo === Hercule with player 2, 8 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 5
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f0a0: (?!15)
+peek8 0x0203F0A0
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F09C 8
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_5b_8
+echo === Hercule with player 2, 9 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 5
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f0a0: (?!15)
+peek8 0x0203F0A0
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F09C 9
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_5b_9
+echo === Hercule with player 2, 10 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 5
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f0a0: (?!15)
+peek8 0x0203F0A0
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F09C 10
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_5b_10
+echo === Hercule with player 2, 11 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 5
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f0a0: (?!15)
+peek8 0x0203F0A0
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F09C 11
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_5b_11
+echo === Hercule with player 2, 12 EP at the win
+load menu.ss
+p2 0
+preset +195 +191 +480 +381
+maptest 261
+frames 200
+poke8 PARTY 5
+frames 10
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01D00150
+poke32 0x0203FD08 5
+frames 240
+poke8 0x0203F0B2 18
+poke8 0x0203F0A1 2
+poke16 0x0203F09C 200
+poke32 PARTY+8 0
+poke32 0x0300208C 1
+key 2 4
+frames 220
+echo EXPECT 0203f0a0: (?!15)
+peek8 0x0203F0A0
+poke32 0x0203FD0C 0x080F
+poke32 0x0203FD54 0x01AE0150
+poke32 0x0203FD08 5
+frames 200
+mash 4 100
+frames 60
+stepz 0x03001FDC 120
+frames 30
+poke16 0x0203F09C 12
+poke32 0x0203F9B0 0xCE11CA3E
+poke8 0x0203F9B5 146
+poke8 0x0203F9B6 0
+stepz 0x0203F9B5 60
+frames 200
+stepz 0x03001FDC 150
+frames 120
+echo --- the scene over, player 1 turned back, his state idle (0x03001F64)
+echo EXPECT 03001fdc: 00
+peek8 0x03001FDC
+echo EXPECT 0203f0a0: 15
+peek8 0x0203F0A0
+findent PL 0x08025604
+echo EXPECT \w+: 03001f64
+peek PL+0x18
+deref P2 0x0203FF08
+echo EXPECT \w+: (?!00000000)
+peek 0x0203FF08
+echo EXPECT \w+: 03001f64
+peek P2+0x18
+poke32 PL+0x158 0x11800
+poke32 PL+0x15C 0x1B800
+frames 10
+keys 0x10
+frames 40
+keys 0
+frames 10
+map
+echo EXPECT \w+: 0001[2-9a-f][0-9a-f]{3}
+peek PL+0x158
+shot ss_5b_12
