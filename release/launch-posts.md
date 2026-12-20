@@ -1,5 +1,8 @@
 # Launch posts for v1.0
 
+The click-and-paste version of everything below, with step-by-step instructions per site, is `LAUNCH.html` in the upload
+kit (`build/release/upload-kit/` in the play checkout).
+
 Drafts for each site. Before posting, replace the placeholders:
 
 - `[ITCH_URL]`: the itch.io page, once made.
@@ -21,7 +24,7 @@ posts, each pointing to itch.io.
 - **Project URL:** `legacy-of-hercule`
 - **Short description / tagline:** A two-player co-op ROM hack of Dragon Ball Z: The Legacy of Goku II for the GBA.
   Hercule is playable.
-- **Classification:** Game. **Kind of project:** Downloadable.
+- **Classification:** Game mods (where itch lists other ROM hacks). **Kind of project:** Downloadable.
 - **Release status:** Released.
 - **Pricing:** No payments. It is a free fan project, so leave donations off as well.
 - **Uploads:** `legacy-of-hercule-v1.0.zip`. Tick Windows, macOS and Linux (the patch is the same everywhere).
@@ -147,7 +150,10 @@ Turn on Issues. That makes "report on the download page" work here too.
 
 ---
 
-## 4. ROMhack.ing
+## 4. Romhack Plaza (and ROMhack.ing)
+
+Romhacking.net closed submissions in 2024. Romhack Plaza (romhackplaza.org/submit) is the active database; ROMhack.ing was
+read-only when last checked, so look for a submit option there and skip it if there is none.
 
 **Submit a hack.** Fill in these fields:
 
@@ -194,7 +200,7 @@ play as Hercule*. Use the same body without the technical paragraph.
 
 ## 6. Kanzenshuu
 
-**Forum:** Video Games (or the fan-works board, if they ask for it there).
+**Forum:** Fan-Created Works (viewforum.php?f=6). New accounts are approved by hand, which can take days: register early.
 **Thread title:** The Legacy of Hercule: a two-player co-op hack of The Legacy of Goku II (v1.0)
 
 > I've released a fan ROM hack of *The Legacy of Goku II*. It adds same-screen co-op for two players and makes Hercule
