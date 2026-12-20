@@ -1191,10 +1191,10 @@ Every line is Claude's (DRAFT).
   hall where it now stands (as the stock trophies cut to Capsule Corp's pedestals), back in the cave; gone from the ledge (flag 383).
 - **The trophy hall.** Kami's Lookout's Time Chamber door now asks "Where to? (A: Time Chamber  B: Trophy Hall)": A as
   before, B the hall (15/34): exactly one screen (240 x 160, every statue always in view), a warm white room, the carpet,
-  eight pedestals in two rows; its door leads back in front of the Time Chamber's. A statue stands only
+  six pedestals (four at the back, two in front beside the carpet); its door leads back in front of the Time Chamber's. A statue stands only
   once its trophy is found: Gohan (302), Piccolo (303), Vegeta (306), Trunks (305) the stock four from their chests, Goku the
-  stock Super Saiyan statue after the Cell Games (195, as at Capsule Corp), Krillin (383), Hercule (385) and Android 16 (386):
-  **these two have no quest yet** (no way to set the flags in play; the video's drop-ins set them).
+  stock Super Saiyan statue after the Cell Games (195, as at Capsule Corp), Krillin (383). **Hercule's and Android 16's statues were removed on 2026-12-19** (Ryan: "Remove the pedestals"): no
+  quest gave their trophies, so their pedestals stood empty in play; flags 385 / 386 / 388 / 389 are free again.
 - **A statue comes alive.** A facing it: the character's line in a box, the statue goes, the character stands beside the
   pedestal (the side away from player 1) as a fighter with a boss bar and his signature moves; down, his last line, he blinks
   out, the statue is back. The first win against each pays a +3 capsule (Strength, Power or Endurance by statue); later wins
@@ -1206,10 +1206,10 @@ Every line is Claude's (DRAFT).
 |---|---|
 | the hall's states (line, fight, fall, last line, blink, the prize), CoopCall 38, test command 51, stat 157 | `src/coop/trophy.c`, `trophy.h`; RAM `.combo.th` (0xC, comboram's last bytes) |
 | the statues' fighters: the story playables' kits (never tournament opponents before), the spawn | `src/coop/tny_moves.c` `tny_kits[TF_GOHAN..TF_P_A16]`, `tny_moves_statue_spawn` |
-| ratings (the opponents' curve): Gohan 360, Piccolo 370, Vegeta 380, Trunks 370, Goku 400, Krillin 360, Hercule 330, 16 390 | `trophy.c` `statues[]` |
+| ratings (the opponents' curve): Gohan 360, Piccolo 370, Vegeta 380, Trunks 370, Goku 400, Krillin 360 | `trophy.c` `statues[]` |
 | scripts: the barrier's line, the cave's on-load and the trophy, the hall's on-load, the eight statue triggers, the prize | `data/story/trophy.lscript` |
 | maps | `data/maps/krillin_cliff.json` (its pad: the 1/5 sheet joined to the barrier's, `"priority": 56`), `krillin_cave.json`, `trophy_hall.json`; the island's pad `data/story/krillin_route.json` (`tools/wmlandmark.py` `flypad`: 1/5's frame from the stock ROM; `"like": 5` for the ground priority); the door's question `data/story/wait_chamber.lscript` `lk_tc_door` |
-| art: the Krillin, Hercule and Android 16 statues (stone from their stock sprites 76, 72, 8), the hall's carpet and pedestals | `tools/statueart.py` (preview: `python -I tools/statueart.py roms/log2.gba out.png`) |
+| art: the Krillin statue (stone from his stock sprite 76; `statueart.py` can still draw Hercule's and 16's from 72 and 8, unused), the hall's carpet and pedestals | `tools/statueart.py` (preview: `python -I tools/statueart.py roms/log2.gba out.png`) |
 
 The barrier is the `barrier` block of `mapbuild.py` (character 6, level 50, flag 384) on the kept 8/28 decoration and gate (gate
 colour 39, the orange of Goku's and Krillin's gi), plus a new `"message"` key that replaces the kept "Only Vegeta" trigger's text.
@@ -1240,5 +1240,5 @@ test no longer uses it there.
 ### 14.4 Not verified, open
 
 - Played only headless and in the video drop-ins; two players not tried (the hall spawns one fighter whatever the count).
-- Hercule's and Android 16's trophies have no quest; the statues' ratings are guesses, untuned.
+- The statues' ratings are guesses, untuned.
 - The fights' moves are first numbers (`tny_kits` rows), not tuned in play.

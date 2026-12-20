@@ -100,18 +100,7 @@ sequence th_statue5
         CoopCall 38, 1, 5, seq:th_won
   [1] stop 0x0
 end
-sequence th_statue6
-  [0] script
-        CoopCall 38, 1, 6, seq:th_won
-  [1] stop 0x0
-end
-sequence th_statue7
-  [0] script
-        CoopCall 38, 1, 7, seq:th_won
-  [1] stop 0x0
-end
-
-; After a statue's fighter is down and gone: the first win against him pays a +3 capsule (flags 525-529, 387-389), later
+; After a statue's fighter is down and gone: the first win against him pays a +3 capsule (flags 525-529, 387), later
 ; wins nothing. Absolute indexes: trophy.c TH_ROUTE answers 1 / 3 / 5 / 7.
 sequence th_won
   [0] script

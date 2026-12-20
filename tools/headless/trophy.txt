@@ -116,15 +116,15 @@ echo EXPECT map zone 15 area 34
 map
 frames 120
 shot th2_hall
-echo every statue standing
-echo EXPECT 0203fd0c: 000000ff
+echo every statue standing: six (385 and 386, the old Hercule and Android 16 trophies, set on purpose: nothing shows for them)
+echo EXPECT 0203fd0c: 0000003f
 poke32 0x0203FD0C 2
 poke32 0x0203FD08 51
 frames 2
 peek 0x0203FD0C
-echo --- Krillin's statue (row 2, the second pedestal, (56, 96)): A
+echo --- Krillin's statue (the front row's right pedestal, (152, 96)): A
 poke32 0x0203FD0C 0x220F
-poke32 0x0203FD54 0x008E0048
+poke32 0x0203FD54 0x008E00A8
 poke32 0x0203FD08 5
 frames 300
 key 0x40 4

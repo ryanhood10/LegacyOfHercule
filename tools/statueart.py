@@ -3,7 +3,7 @@ stone in the stock statues' style (the Capsule Corp pedestals' Vegeta, Piccolo, 
 greyscale, light from the top left, a dark rim). Our art, drawn from the stock ROM's own sprite frames.
 
 obj(NAME) -> a 16 x 32 RGBA frame for mapbuild's "objects" parts ({"draw": "statueart", "arg": NAME}); NAME is one of
-STATUES. draw("hall") -> the trophy hall's BG2 (its carpet and eight pedestals; a png op). Preview: python -I
+STATUES. draw("hall") -> the trophy hall's BG2 (its carpet and six pedestals; a png op). Preview: python -I
 tools/statueart.py roms/log2.gba OUT.png (the new statues beside the stock five, 4x).
 """
 import os
@@ -70,7 +70,7 @@ def obj(name):
     return im
 
 
-PEDESTALS = [(x, y) for y in (24, 96) for x in (8, 56, 152, 200)]   # top-left px, 32 x 32 each (trophy_hall.json)
+PEDESTALS = [(x, 24) for x in (8, 56, 152, 200)] + [(56, 96), (152, 96)]   # top-left px, 32 x 32 each (trophy_hall.json)
 HALL_W, HALL_H = 240, 160
 
 
@@ -114,7 +114,7 @@ def carpet(h):
 
 
 def draw(name="hall"):
-    """BG art for mapbuild's png op: "hall" the whole trophy hall's BG2 (the carpet from the door to the back, the eight
+    """BG art for mapbuild's png op: "hall" the whole trophy hall's BG2 (the carpet from the door to the back, the six
     pedestals)."""
     if name != "hall":
         raise ValueError(name)

@@ -1,7 +1,7 @@
 // The Time Chamber's trophy hall (docs/time-chamber.md 14; Ryan 2026-12-05: "only the trophies you found", every playable
-// character a statue). Zone 15 area 34 (data/maps/trophy_hall.json): eight pedestals, decorations 0-7 the statues (the four
-// stock trophies' stone figures from Capsule Corp's sheet, the stock Super Saiyan for Goku, tools/statueart.py's Krillin,
-// Hercule and Android 16), all hidden at load; the on-load (CoopCall 38, 0) shows each whose trophy flag is set.
+// character a statue). Zone 15 area 34 (data/maps/trophy_hall.json): six pedestals, decorations 0-5 the statues (the four
+// stock trophies' stone figures from Capsule Corp's sheet, the stock Super Saiyan for Goku, tools/statueart.py's Krillin;
+// Hercule's and Android 16's were removed 2026-12-19: no quest gave them), all hidden at load; the on-load (CoopCall 38, 0) shows each whose trophy flag is set.
 //
 // A facing a standing statue (its trigger: CoopCall 38, 1, n, seq:th_won): the character's line, then the statue is gone and
 // the character stands in front of the pedestal as a fighter (his kit from tny_kits[], his stat TH_STAT on the opponents'
@@ -43,7 +43,7 @@ typedef struct Statue {
     const char *open, *won;     // his lines (DRAFT)
 } Statue;
 
-// Pedestals at (8 | 56 | 152 | 200, 24 | 96) px, 32 x 32 (the hall is one screen, 240 x 160); the fighter stands 48 px below the pedestal's top, centred
+// Pedestals at (8 | 56 | 152 | 200, 24) and (56 | 152, 96) px, 32 x 32 (the hall is one screen, 240 x 160); the fighter stands 48 px below the pedestal's top, centred
 static const Statue statues[TH_STATUES] = {
     { TF_GOHAN, 302, 525, 24, 72, 360, ITEM_STR3,
       "GOHAN: Mr. Piccolo always told me never to hold back.\x0b" "So I won't!",
@@ -57,18 +57,12 @@ static const Statue statues[TH_STATUES] = {
     { TF_TRUNKS, 305, 528, 216, 72, 370, ITEM_STR3,
       "TRUNKS: I've been waiting for a real fight.\x0b" "Here I come!",
       "TRUNKS: You're the real deal. Thanks for the match." },
-    { TF_GOKU, 195, 529, 24, 144, 400, ITEM_PWR3,
+    { TF_GOKU, 195, 529, 72, 144, 400, ITEM_PWR3,
       "GOKU: Hey! You wanna fight? Alright!\x0b" "I'm all fired up!",
       "GOKU: Ha ha! That was great! Let's do it again sometime!" },
-    { TF_KRILLIN, KR_FLAG_TROPHY, 387, 72, 144, 360, ITEM_END3,
+    { TF_KRILLIN, KR_FLAG_TROPHY, 387, 168, 144, 360, ITEM_END3,
       "KRILLIN: Me? Heh... okay.\x0b" "But don't expect me to go easy on you!",
       "KRILLIN: Ow ow ow... Okay, you win!" },
-    { TF_P_HERCULE, TH_FLAG_HERCULE, 388, 168, 144, 330, ITEM_STR3,
-      "HERCULE: Ha ha ha! You want a piece of the World Champ?!\x0b" "Step right up!",
-      "HERCULE: That was... a warm-up! A warm-up, I tell you!" },
-    { TF_P_A16, TH_FLAG_A16, 389, 216, 144, 390, ITEM_PWR3,
-      "ANDROID 16: A challenger.\x0b" "Combat mode engaged.",
-      "ANDROID 16: ...Well fought." },
 };
 
 enum { T_IDLE, T_TALK, T_FIGHT, T_FALL, T_WON_TALK, T_CLEAR };

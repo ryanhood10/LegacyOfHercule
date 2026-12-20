@@ -99,7 +99,7 @@ old saves read them as clear, `docs/time-chamber.md` 12.2). Each flag's meaning 
 | 363-375 | Roshi's gym (`ch8_gym`) | 363-375 |
 | 376 | the removed arctic Android 13 encounter | free since 2026-10-18 (the scene is kept in `data/archive/ch8_arctic.lscript`, not built) |
 | 377-379 | the Broly chapter's ship ride | 377 the players may board (Paragus' offer taken; his scene does not replay), 378 the ship landed on New Planet Vegeta, 379 out of the ship at home after the ride back (the room's door no longer leads anywhere) |
-| 380-399 | new maps (`data/maps/*.json`, `data/story/arctic_route.*`) | 380 free (the arctic's Vegeta barrier, removed 2026-10-19); **381 the arctic is open** (the world-map landing and its star; the post-game chapter sets it at the explosion); **382 Super 13 beaten** (the star turns into the plain marker; the post-game chapter sets it); since 2026-12-05 (`trophy.h`, `docs/time-chamber.md` 14): **383 the Krillin Trophy found**, **384 Krillin's barrier open**, 385 / 386 the Hercule / Android 16 Trophy (kept: no quest yet), 387-389 the trophy hall's first wins against Krillin, Hercule, 16 |
+| 380-399 | new maps (`data/maps/*.json`, `data/story/arctic_route.*`) | 380 free (the arctic's Vegeta barrier, removed 2026-10-19); **381 the arctic is open** (the world-map landing and its star; the post-game chapter sets it at the explosion); **382 Super 13 beaten** (the star turns into the plain marker; the post-game chapter sets it); since 2026-12-05 (`trophy.h`, `docs/time-chamber.md` 14): **383 the Krillin Trophy found**, **384 Krillin's barrier open**, 387 the trophy hall's first win against Krillin; 385, 386, 388, 389 free since 2026-12-19 (Hercule's and Android 16's statues removed: no quest) |
 | 400-419 | Broly chapter (`broly`) | 400 ship landed, 401 trip under way, 402 done, 403 confrontation seen, 404-419 party kept by CoopCall 10 |
 | 420-439 | Gero's computer (`ch9_gero`, `src/coop/a16player.h`) | 420 running, 421 over, 422 rubble punched, 423 / 424 west / east generator down, 425 bunker done, 430-438 saved "available" bits of slots 0-8 (all but 6 and 7) |
 | 440 | Lookout / dojo (`wait_spar`) | 440 Roshi's dojo booked for a spar |
@@ -402,7 +402,7 @@ Full argument notes: `docs/scripts.md` 2.2b and the header of `vmcall.c`.
 | 31 | `chamber_saiyan_lounge.json` | the Time Chamber: the Saiyan ship's lounge, north of its round room (needs `roms/buu.gba`) |
 | 32 | `krillin_cliff.json` | Krillin's barrier: 8/28's cliff and cave mouth, the level-50 barrier for Krillin (flag 384), a fly pad back; from the fly pad on Master Roshi's island's east beach (`data/story/krillin_route.json`) (`docs/time-chamber.md` 14) |
 | 33 | `krillin_cave.json` | Krillin's cave (4/62): strong enemies, his statue (the Krillin Trophy, flag 383) |
-| 34 | `trophy_hall.json` | the Time Chamber's trophy hall (240 x 160, one screen): eight statues on pedestals, each comes alive and fights (`trophy.c`); reached by the Time Chamber door's question on Kami's Lookout (B) |
+| 34 | `trophy_hall.json` | the Time Chamber's trophy hall (240 x 160, one screen): six statues on pedestals, each comes alive and fights (`trophy.c`); reached by the Time Chamber door's question on Kami's Lookout (B) |
 
 ## World-map landmarks (decorations of zone 6 area 99, `docs/maps.md` 9e)
 

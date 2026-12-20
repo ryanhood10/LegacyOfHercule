@@ -2,6 +2,14 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-19: the trophy hall has six statues
+
+Ryan, asked whether to give Hercule and Android 16 trophy quests or drop their pedestals: "Remove the pedestals". Their
+statues, pedestals, triggers and fights are gone (`trophy.c` `TH_STATUES` 6, `trophy_hall.json`, `trophy.lscript`,
+`statueart.py`); Goku and Krillin move to the front row's inner pedestals beside the carpet, so the room stays even. Flags
+385, 386, 388, 389 are free. Before it, the full regression of the current code was clean (103 blocks); `trophy.txt` after
+it (nine checks, six statues standing with the old flags set, Krillin's fight at his new pedestal).
+
 ## 2026-12-12: B-roll set 2, the tournament
 
 Ryan filmed set 1; the Time Chamber and Popo requests are closed ("enough footage"). Set 2, `dropins_showcase.py --broll2`, is
