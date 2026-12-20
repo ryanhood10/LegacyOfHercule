@@ -52,9 +52,11 @@ class S:
 
     def fight_through(self, cycles):
         """dialogue and fights mixed, where the scene word is not set through a stock sequence's boxes: each cycle sends the win
-        (it only acts while a fight stands) and presses A twice"""
+        (it only acts while a fight stands) and presses A twice (on both pads with two players: a solo fight's boxes listen to its
+        fighter's pad)"""
+        a = ["p2 1", "key 1 6", "p2 0"] if self.two else ["key 1 6"]
         for _ in range(cycles):
-            self.out(f"poke32 {CMD} 7", "frames 20", "key 1 6", "frames 100", "key 1 6", "frames 100")
+            self.out(f"poke32 {CMD} 7", "frames 20", *a, "frames 100", *a, "frames 100")
 
     def flag(self, n, on=True):
         """flag n set (or clear): a character class on the one hex digit that holds its bit (a short EXPECT)"""
@@ -420,7 +422,7 @@ def st07_ch7_cell(s):
     s.end_scene()
     s.shot("s07_semi")
     s.on_map(12, 4)
-    s.fight_through(110)                        # Semi-Perfect Cell, 18 absorbed, the kick; Perfect Cell to half health; the announcement
+    s.fight_through(130)                        # Semi-Perfect Cell, 18 absorbed, the kick; Perfect Cell to half health; the announcement
     s.out("frames 200")
     s.shot("s07_announced")
     s.flag(151)
@@ -429,12 +431,43 @@ def st07_ch7_cell(s):
     s.save_at_pad(tag="s07")
 
 
+def st08_gero_computer(s):
+    """The ten-day wait, Gero's computer (data/story/ch9_gero): Dr. Briefs' workshop (16 wakes: Krillin player 1, 16 player 2's), the
+    two generators (Gero's old stages), area 47's top exit, the rubble at the cave mouth (16 punches through), the basement to the
+    bunker, the two 19s won, home (flag 421)."""
+    s.gap("+155 +156 +157", "the ten-day wait's opening at Capsule Corp (the receptionist, Roshi in the atrium, Bulma and Dr. Briefs over "
+          "16's memory, Cell's broadcast)")
+    s.warp(6, 5, 200, 250, 150)                 # Dr. Briefs' workshop: the scene's trigger covers the room
+    s.out("mash 1 80", "mash 4 90", "mash 8 90", "mash 9 90", "frames 300")
+    s.end_scene()
+    s.shot("s08_workshop")
+    s.flag(420)
+    s.out("echo EXPECT 0203f000: 0[67]", "peek8 0x0203F000 1")   # Krillin, or 16 alone
+    for za, xy, pre in (("0x1B08", "0x00BE01DC", "mash 3 120;frames 120;mash 4 90"), ("0x2808", "0x012C001E", "mash 3 120;frames 120;mash 4 90"),
+                        ("0x2F08", "0x003C00AC", "keys 0x40;frames 150;keys 0;frames 200"),
+                        ("0x3008", "0x0122008C", "mash 3 200;frames 100;mash 4 90;keys 0x40;frames 150;keys 0;frames 150"),
+                        ("0x3D08", "0x00A50050", "keys 0x40;frames 90;keys 0;frames 150"),
+                        ("0x4008", "0x00B400F0", "keys 0x40;frames 90;keys 0;frames 200")):
+        s.out(f"poke32 {ARG} {za}", f"poke32 {ARG2} {xy}", f"poke32 {CMD} 5", "frames 200", *pre.split(";"), "map")
+    s.out("waitnz 0x03001FDC 200", "stepz 0x03001FDC 100", "frames 20")   # the bunker's scene to the fight (an idle 16 dies fast)
+    s.shot("s08_bunker")
+    s.on_map(8, 63)
+    s.fight_through(60)                         # the two 19s, the way home
+    s.out("frames 300")
+    s.end_scene()
+    s.shot("s08_home")
+    s.flag(421)
+    s.out("map", "peek FLAGS 0x3C", "peek8 0x0203F000 1", "peek8 0x0203FF84 1")
+    s.save_at_pad(tag="s08")
+
+
 STAGES = [("00_new_game", st00_new_game), ("01_ch1_present", st01_ch1_present),
           ("02_ch2_west_city", st02_ch2_west_city),
           ("03_ch3_vegeta", st03_ch3_vegeta),
           ("04_ch4_piccolo", st04_ch4_piccolo),
           ("05_ch5_lookout", st05_ch5_lookout),
-          ("06_ch6_basement", st06_ch6_basement), ("07_ch7_cell", st07_ch7_cell)]
+          ("06_ch6_basement", st06_ch6_basement), ("07_ch7_cell", st07_ch7_cell),
+          ("08_gero_computer", st08_gero_computer)]
 
 
 def main():
