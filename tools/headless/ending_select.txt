@@ -1,0 +1,97 @@
+# A test command left over from the ending must not run on Select Game (release chain, 2026-12-20; docs/testing.md "The ending to
+# Select Game"). The chain poked a warp (coop2.cmd 5) while Dende's box was open: coop_debug_tick (enemies.c) takes commands at the
+# entity list's update, which a story scene holds still, so the warp waited through the talk show, the credits and the epilogue,
+# and ran on Select Game, whose screen updates the entity list too: Map_Enter built the Lookout under the menu, the players question
+# came up there, and a press in front of Dende 160 frames after the answer jumped to E92D4FF0. save_menu_load_hook (party_save.c)
+# now drops a pending command. Here the warp is poked under Dende's question on purpose (checked still pending at the epilogue),
+# then: Select Game waits (no question, no player entity, no command), slot 1 loads, one player, the press in front of Dende.
+# Self-checking: python tools/headless/st_expect.py tools/headless/ending_select.txt build/<dir>/log2-coop.gba build/<dir>/hl/menu.ss --out build/<dir>/hl --cols 4
+load menu.ss
+p2 off
+preset +195 +191 +480 +381 +382 +483
+maptest 7
+frames 300
+poke32 0x0203FA44 0x91A7E250
+poke8 0x0203FA48 1
+echo --- the town's pad: slot 1 saved
+poke32 0x0203FD0C 0x0102
+poke32 0x0203FD54 0x0100021C
+poke32 0x0203FD08 5
+frames 200
+mash 6 50
+frames 60
+key 1 4
+frames 80
+key 1 4
+frames 80
+key 1 4
+frames 80
+key 1 4
+frames 60
+poke32 0x0203FD0C 0x0109
+poke32 0x0203FD54 0x01C002F8
+poke32 0x0203FD08 5
+frames 200
+echo EXPECT map zone 9 area 1
+map
+key 0x40 12
+frames 30
+key 1 6
+frames 90
+echo --- a warp poked under Dende's question (as the chain did)
+poke32 0x0203FD0C 0x0109
+poke32 0x0203FD54 0x01C002F8
+poke32 0x0203FD08 5
+frames 120
+key 1 6
+frames 120
+key 1 6
+frames 150
+key 1 6
+frames 300
+mashmap 1 2 400
+echo EXPECT map zone 1 area 2
+map
+echo --- still pending in the epilogue: a scene holds the entity list still
+echo EXPECT 0203fd08: 00000005
+peek 0x0203FD08 1
+echo --- A every 100 frames until Select Game opens (players_reset clears the mode byte)
+echo EXPECT stepz 0203fa48: zero
+stepz 0x0203FA48 60
+frames 300
+echo --- Select Game waits: the command dropped, no player entity, no question
+echo EXPECT 0203fd08: 00000000
+peek 0x0203FD08 1
+echo EXPECT 03001fa8: 00000000
+peek 0x03001FA8 1
+echo EXPECT 0203fa48: 0000
+peek16 0x0203FA48 1
+shot es_select
+echo --- slot 1, one player, the town
+key 1 6
+frames 300
+stepnz 0x0203FA49 40
+frames 60
+key 1 6
+frames 100
+key 1 6
+frames 300
+echo EXPECT 0203fa44: 91a7e250 00\w{2}0001
+peek 0x0203FA44 2
+echo EXPECT map zone 2 area 1
+map
+shot es_town
+echo --- in front of Dende, A 160 frames after the box (the old crash)
+poke32 0x0203FD0C 0x0109
+poke32 0x0203FD54 0x01C002F8
+poke32 0x0203FD08 5
+frames 200
+key 0x40 12
+frames 30
+frames 160
+key 1 6
+frames 300
+echo --- his talk runs (the post-game question): no crash, still the Lookout
+echo EXPECT map zone 9 area 1
+map
+shot es_dende

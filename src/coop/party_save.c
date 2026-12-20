@@ -171,6 +171,10 @@ static CharacterEntry *view_member(int slot, int i) {
 // 0x08001960(handle): read the three slots and list their members.
 void *save_menu_load_hook(void *handle) {
     players_reset();                  // a game is about to start: ask 1 / 2 players again (players.c)
+    // ...and no test command of the last game carries over. coop_debug_tick (enemies.c) runs from the entity list's update, which
+    // this screen runs too, while a story scene holds the list still: a warp poked during the ending's scenes waited through them
+    // and ran here, Map_Enter built the old map under Select Game, and a press there jumped to E92D4FF0 (release chain, 2026-12-19)
+    coop2.cmd = 0;
     store.migrated = 0;
     for (int s = 0; s < SAVE_SLOTS; s++) {
         load_slot_hook(&store.slot[s].party, s);

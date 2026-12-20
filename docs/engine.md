@@ -21,6 +21,14 @@ vtable address + word), invoked through `Ptr_InvokeHandler` (`0x08021D2C`, just 
 - `GameLoop_Tick` `0x0801F294`: loop { update; `Audio_MixerUpdate`; `IntrWait(VBlank)`; **`Input_Poll`**; late update } until nonzero.
 - `GameLoop_VBlankHandler` `0x0801F230`: `g_FrameCounter++`, slot 4.
 - `GameLoop_ExecuteAndWait` `0x0801F2F4` / `Coroutine_SwitchTo` `0x0801F2CE`: push/pop on `g_CoroutineStack`.
+- `g_CoroutineStack` 0x03000E1C: +0 the current object, +8 the depth, +0xC the pushed ones. `ExecuteAndWait` (r0 = the new
+  object) pushes the current one, enters the new one, runs `GameLoop_Tick`, then leaves it and pops; `SwitchTo` (r0) leaves the
+  current one and enters the new one. Main `0x08000158` loops intro (`0x0801ED3C`) -> title for ever; the save menu's start action
+  (`0x0800180C`) runs the game inside a pushed `ExecuteAndWait` (stock too). `ReturnToTitleScreen` (VM step 97, `0x0800A3E8`)
+  leaves the current object and every pushed one (`0x0801F346`, depth to 0) and switches to the intro, without unwinding the C
+  stack: the game's nested loop runs on until the intro's late update ends it, then returns through the save menu's start action
+  into main's loop (seen 2026-12-20, `docs/testing.md` "The ending to Select Game"). The save menu's update runs the entity list's
+  update (0x0800145B), so our `entity_list_update_hook` ticks (test commands, `players_tick`) run on Select Game too.
 - `0x08021388`: fade/sleep routine (30 frames, `swi 3`), then waits until A/B/Start-ish keys (`0x304`) are released.
 
 ## Input
