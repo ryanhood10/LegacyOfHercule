@@ -29,6 +29,7 @@ inspection goes through the GDB stub.
 | Team combos: the leftovers | the kits' own moves in their colours filmed, Android 16 and Super 13 held as bystanders, Cell Jr.'s copies' facings |
 | Gero's computer / Broly chapter / Time Chamber waves and Roshi's sparring | the three ten-day-wait features, end to end |
 | Hercule's beam pose | a sprite pose seen in a stock scene, other facings, player 2 in a control state |
+| The ending to the title, Player 2 joins in a scene | the ending's return to the title, then Load / New Game in both modes; player 2's pad on mid-scene |
 | Power-on junk | our EWRAM full of junk at power-on (real hardware): cleared before use |
 | Soft reset | A+B+Select+Start then a load (two players, one player) or a new game; the stale player-2 crash it fixed |
 | Several fork instances at once (slots) | running the WSL fork beside other sessions |
@@ -1274,6 +1275,31 @@ Test in the town. 15 checks (about 2 minutes, in `regfull.sh`): the junk gone, t
 no warp, no player 2. Before the fix 10 failed (the menu was still reached). To probe what the boot writes before a
 hook, `breakpc <hook> 20000000` from boot, then `peek 0x0203E900 1472`. The same pokes in front of
 `prologue_companion.txt` on the play ROM gave the clean run's lines.
+
+## The ending to the title (headless, 2026-12-19, branch `rel-fix`)
+
+```
+python tools/headless/st_expect.py tools/headless/ending_title.txt build/<dir>/log2-coop.gba build/<dir>/hl/menu.ss --out build/<dir>/hl --cols 4
+```
+
+Dende's question (yes, yes) plays the talk show, the credits and the epilogue, and `ReturnToTitleScreen` brings the title back.
+Four runs (23 checks, about 4 minutes, in `regfull.sh`), each from the town's pad saved to slot 1 with the finale's flags (`+382 +483`):
+the ending with player 2 in, then Load and B (two players): a new player 2 on `g_p2_vtable`, the town; the same, then New Game
+(Down, A) and B: player 2 in the prologue; the ending alone, then Load with player 2's pad turned on and B: he joins; the ending
+alone, New Game, A: one player (`coop.p2` is then old Hercule, the prologue's companion). On the title `coop.p2` reads 0. After
+the epilogue's map (`mashmap 1 2`) thirteen A presses 150 frames apart reach the title in both modes (The End, Thanks for
+playing!, the intro video, the title). Clean on the first run (2026-12-19): nothing to fix.
+
+## Player 2 joins in a scene (headless, 2026-12-19, branch `rel-fix`)
+
+```
+python tools/headless/staging_run.py tools/headless/p2_join_scene.txt build/<dir>/log2-coop.gba build/<dir>/hl/menu.ss --out build/<dir>/hl --cols 4
+```
+
+A scene started alone, player 2's pad turned on (`p2 0`) a few lines in: the summit's arrival (cinematic moves), West City's
+arrival (the camera's pan), the Lookout's finale (Hercule an actor until then). `ensure_p2` runs from player 1's idle update,
+and player 1 is not idle while a scene holds him, so player 2 is built when the scene ends, 12 px to player 1's left (seen
+in all three); no crash, sane entity lists, the summit's fight then runs with both. 13 checks, about a minute, in `regfull.sh`.
 
 ## Soft reset (headless, 2026-11-01, branch `pp-reset`)
 

@@ -31,6 +31,12 @@ python tools/headless/st_expect.py tools/headless/softreset.txt "$ROM" "$OUT/men
 # Power-on with junk in our EWRAM (docs/testing.md "Power-on junk"): boots the ROM itself, no savestate; self-checking
 echo "## poweron" >> "$LOG"
 python tools/headless/st_expect.py tools/headless/poweron.txt "$ROM" --out "$OUT" --cols 2 2>&1   | grep -E "^==|^map zone|^0[0-9a-f]{7}:|FAIL|rror|TIMEOUT|CRASH" >> "$LOG"
+# The ending back to the title, then Load / New Game (docs/testing.md "The ending to the title"): self-checking
+echo "## ending_title" >> "$LOG"
+python tools/headless/st_expect.py tools/headless/ending_title.txt "$ROM" "$OUT/menu.ss" --out "$OUT" --cols 4 2>&1   | grep -E "^==|^map zone|^0[0-9a-f]{7}:|FAIL|rror|TIMEOUT|CRASH" >> "$LOG"
+# Player 2's pad on during a scene (docs/testing.md "Player 2 joins in a scene"): self-checking, the `ents` lists too
+echo "## p2_join_scene" >> "$LOG"
+python tools/headless/staging_run.py tools/headless/p2_join_scene.txt "$ROM" "$OUT/menu.ss" --out "$OUT" --cols 4 2>&1   | grep -E "^==|^map zone|FAIL|rror|TIMEOUT|CRASH" >> "$LOG"
 # Resting heals, player 2's pickups, West City's arrival, the tournament in co-op, player 2's agency (docs/testing.md "Resting heals", "Player 2's pickups", "West City's arrival", "Tournament in co-op", "Player 2's agency"): self-checking
 for t in regen pickup wc_arrival corn_maze ssj_lock ssj_ring hercule_kit tny_coop p2_agency p2_cases p2_scenes balance p2_levelup tny_pools tny_xp eggbot tny_sizes ch4_eggs ch4_staging tny_bracket tny_n32 cell_staging gohan_ssj1 hercule_fly hercule_shoot summit_flight map_visits island_cell; do
   echo "## $t" >> "$LOG"
