@@ -50,6 +50,12 @@ class S:
     def win(self, frames=240):
         self.out(f"poke32 {CMD} 7", f"frames {frames}")
 
+    def fight_through(self, cycles):
+        """dialogue and fights mixed, where the scene word is not set through a stock sequence's boxes: each cycle sends the win
+        (it only acts while a fight stands) and presses A twice"""
+        for _ in range(cycles):
+            self.out(f"poke32 {CMD} 7", "frames 20", "key 1 6", "frames 100", "key 1 6", "frames 100")
+
     def flag(self, n, on=True):
         """flag n set (or clear): a character class on the one hex digit that holds its bit (a short EXPECT)"""
         bit = n & 7
@@ -330,11 +336,105 @@ def st05_ch5_lookout(s):
     s.save_at_pad(tag="s05")
 
 
+def st06_ch6_basement(s):
+    """Chapter 6: the lab basement as Trunks (the larva, the master computer, the self-destruct), Goku wakes at Kame House, the Time
+    Chamber on the Lookout (alone Vegeta spars with Trunks' actor; with two players the duel, won by player 1), the androids at Kame
+    House (Piccolo player 1), the island: 16 won to 75 % and to half health, Cell arrives, the fight as 16 and Piccolo, Tien's Tri-Beam,
+    Goku's rescue to the Lookout."""
+    s.gap("+136", "Piccolo's order after Gingertown: Trunks and Krillin back to Gero's lab (the zone 10 walk)")
+    s.out("peek FLAGS 20")
+    for tag, area, x, y in (("larva", 62, 128, 240), ("computer", 63, 200, 320)):
+        s.warp(8, area, x, y, 150)
+        s.out("mash 6 120")
+        s.end_scene(150)
+        s.shot(f"s06_{tag}")
+        s.out("map", "peek FLAGS 20")
+    s.out("mash 10 100", "frames 300")
+    s.end_scene()
+    s.flag(140)
+    s.on_map(8, 65)
+    s.warp(8, 48, 140, 290, 150)                # out of the lab (area 48's trigger 1): "head back to Master Roshi's Island"
+    s.out("mash 6 100")
+    s.end_scene()
+    s.flag(141)
+    s.warp(11, 3, 136, 100, 100)                # Kame House upstairs: Goku wakes
+    s.out("mash 45 80", "frames 60")
+    s.end_scene()
+    s.out("waitmap 11 1 600", "frames 60")
+    s.shot("s06_wakes")
+    s.on_map(11, 1)
+    s.flag(143)
+    s.warp(9, 3, 128, 230, 100)                 # the Lookout: the Time Chamber
+    s.out("mash 34 60", "frames 400", "mash 5 100", "frames 200")
+    s.shot("s06_chamber")
+    s.on_map(15, 2)
+    if s.two:                                   # the duel: Vegeta (player 1) and Trunks (player 2's): Trunks at 1 HP, player 1's combo
+        s.out("echo EXPECT 0203fd5c: 01", "peek8 0x0203FD5C 1", "poke16 0x0203F060 1", "findent PL 0x08025604", "findent p2e 0x0203FE00",
+              "poke32 PL+0x158 0x00010000", "poke32 PL+0x15C 0x00014000", "poke32 p2e+0x158 0x00011400", "poke32 p2e+0x15C 0x00014000",
+              "key 0x10 4", "frames 4", "key 1 4", "frames 6", "key 1 4", "frames 6", "key 1 4", "frames 60")
+        s.out("echo == the duel won by player 1", "echo EXPECT 0203fd5c: 00 01", "peek8 0x0203FD5C 2")
+    s.out("mash 20 100", "mashmap 9 3 200")
+    s.end_scene()
+    s.shot("s06_chamber_end")
+    s.on_map(9, 3)
+    s.p1_is(PICCOLO)
+    s.out("peek FLAGS 20")
+    s.warp(11, 1, 640, 432, 100)                # Kame House: the androids land
+    s.out("mash 13 100")
+    s.end_scene()
+    s.shot("s06_kame")
+    s.p1_is(PICCOLO)
+    s.on_map(11, 1)
+    s.warp(11, 1, 384, 564, 120)                # the flight pad to the fight island
+    s.out("key 1 6", "frames 330", "mashmap 11 4 40", "frames 60", "waitnz 0x03001FDC 400")
+    s.end_scene()                               # the landing's scene walks player 1 into the clearing, 16's fight starts
+    s.on_map(11, 4)
+    s.flag(145)
+    s.win(120)                                  # 16 (an idle player dies fast): to 75 %, the break, area 5, area 6, half health
+    s.out("mash 3 110", "mashmap 11 5 60", "frames 300", "mashmap 11 6 30", "frames 200")
+    s.win(60)                                   # half health: the scene runs to the fight with Cell (stepz stops at it)
+    s.out("stepz 0x03001FDC 250", "frames 60")
+    s.shot("s06_cell")
+    s.fight_through(40)                         # Cell, as 16 and Piccolo; 16's blows, 17 absorbed, Tien, Goku's rescue
+    s.out("mashmap 9 1 100")
+    s.end_scene()
+    s.out("frames 120")
+    s.shot("s06_lookout")
+    s.on_map(9, 1)
+    s.flag(148)
+    s.p1_is(PICCOLO)
+    s.save_at_pad(tag="s06")
+
+
+def st07_ch7_cell(s):
+    """Chapter 7: out of the Time Chamber (Vegeta player 1), Semi-Perfect Cell won (zone 12 area 4), Cell absorbs 18, the kick,
+    Perfect Cell (Trunks, and Krillin with two players) to half health, Krillin's one-hit KO, the tournament announced (flag 151)."""
+    s.warp(9, 3, 100, 200, 200)                 # outside the chamber: Trunks and Vegeta come out
+    s.out("mash 30 100")
+    s.end_scene()
+    s.shot("s07_out")
+    s.p1_is(VEGETA)
+    s.out("peek FLAGS 20")
+    s.warp(12, 4, 208, 420, 200)                # zone 12 area 4: Semi-Perfect Cell (the trigger is the whole map)
+    s.out("waitnz 0x03001FDC 300")
+    s.end_scene()
+    s.shot("s07_semi")
+    s.on_map(12, 4)
+    s.fight_through(110)                        # Semi-Perfect Cell, 18 absorbed, the kick; Perfect Cell to half health; the announcement
+    s.out("frames 200")
+    s.shot("s07_announced")
+    s.flag(151)
+    s.on_map(12, 6)
+    s.p1_is(TRUNKS)
+    s.save_at_pad(tag="s07")
+
+
 STAGES = [("00_new_game", st00_new_game), ("01_ch1_present", st01_ch1_present),
           ("02_ch2_west_city", st02_ch2_west_city),
           ("03_ch3_vegeta", st03_ch3_vegeta),
           ("04_ch4_piccolo", st04_ch4_piccolo),
-          ("05_ch5_lookout", st05_ch5_lookout)]
+          ("05_ch5_lookout", st05_ch5_lookout),
+          ("06_ch6_basement", st06_ch6_basement), ("07_ch7_cell", st07_ch7_cell)]
 
 
 def main():
