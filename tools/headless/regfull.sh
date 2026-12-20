@@ -38,6 +38,9 @@ python tools/headless/st_expect.py tools/headless/poweron.txt "$ROM" --out "$OUT
 # The ending back to the title, then Load / New Game (docs/testing.md "The ending to the title"): self-checking
 echo "## ending_title" >> "$LOG"
 python tools/headless/st_expect.py tools/headless/ending_title.txt "$ROM" "$OUT/menu.ss" --out "$OUT" --cols 4 2>&1   | grep -E "^==|^map zone|^0[0-9a-f]{7}:|FAIL|rror|TIMEOUT|CRASH" >> "$LOG"
+# A test command left over from the ending dropped by Select Game (docs/testing.md "The ending to Select Game"): self-checking
+echo "## ending_select" >> "$LOG"
+python tools/headless/st_expect.py tools/headless/ending_select.txt "$ROM" "$OUT/menu.ss" --out "$OUT" --cols 4 2>&1   | grep -E "^==|^map zone|^0[0-9a-f]{7}:|FAIL|rror|TIMEOUT|CRASH" >> "$LOG"
 # Player 2's pad on during a scene (docs/testing.md "Player 2 joins in a scene"): self-checking, the `ents` lists too
 echo "## p2_join_scene" >> "$LOG"
 python tools/headless/staging_run.py tools/headless/p2_join_scene.txt "$ROM" "$OUT/menu.ss" --out "$OUT" --cols 4 2>&1   | grep -E "^==|^map zone|FAIL|rror|TIMEOUT|CRASH" >> "$LOG"
