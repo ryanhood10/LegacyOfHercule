@@ -2,6 +2,22 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-20: v1.0 built
+
+The release tests (`rel-tests`: `release_smoke.py`, `chain.py` playing a new game forward chapter by chapter, saving and
+reloading the cartridge between stages, plus the side modes) found four things. A real trap: the trophy hall had no way
+out (its bottom border stopped the player short of the exit door; opened under it). A real map bug: Krillin's cliff's
+bottom exit never fired (now a door exit; the fly pad worked, so no trap). Two came from the test itself: the "crash after
+the ending" was a test warp left pending through the ending's scenes and run on Select Game (Select Game now drops any
+pending test command, `ending_select.txt`), and Goku joins the party by the stock "Meanwhile..." scene, which the chain had
+skipped by setting a flag. Ryan, on the untested Mac two-player kit: "fuck it i say we just upload it"; the manual marks
+two players on a Mac and a Mac Parsec host as untried. Built: `tools/release.py` on the play ROM, the patch applied to a
+clean USA ROM gives the play ROM exactly (SHA-1 in the zip's `CHECKSUMS.txt`); release smoke clean. The story chain on the merged code: 1P all
+18 stages clean (play ROM); 2P (FILM_BOT build) every stage but 12's two checks at Select Game after the ending (the
+players' asking byte and player 1's entity pointer not zero: the 1P chain's expectations, not met on the filming build,
+whose autopilot pad stays on); `ending_title.txt` (player 2 in and alone) and `ending_select.txt` are clean on the same
+code, so it is left as a chain expectation to revisit.
+
 ## 2026-12-19: release fixes (rel-fix)
 
 The release audit's open items, done in `log2-rel-fix` and merged. Dende's finale question no longer offers the dropped
