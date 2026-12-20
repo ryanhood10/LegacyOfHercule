@@ -1,0 +1,333 @@
+r"""The story played forward from a new game, chapter by chapter, on a release-like ROM (docs/testing.md "Story chain").
+usage: python -I tools/headless/chain.py 1p|2p ROM --out DIR [--from STAGE] [--to STAGE] [--list]
+  1p: the play ROM (`make BUILD=build/<dir>/play`), "How many players?" answered 1 Player, no second pad.
+  2p: a FILM_BOT=1 ROM (`make BUILD=build/<dir>f FILM_BOT=1`): player 2 always present and on autopilot, answered 2 Players.
+Each stage is one run of the headless runner: the previous stage's .sav copied to DIR/chain_<mode>_<NN>_<stage>.sav and
+attached as the cartridge (`cartrw`), power-on, Select Game, slot 1, the players question; the stage plays its chapter
+(test warps to the scene's trigger: test commands work on every build; A through the dialogue with stepz; the boss
+win test command where a fight blocks), checks its end flags, saves at a pad through the pad's menu. The .sav files
+are kept as fixtures (the stage's name says where it stands). Stage 00 is the new game itself (an empty cartridge).
+Gaps (the stock errands between our chapters, which the chain does not play) are set with `flags` and listed in
+GAPS; each stage's checks are `echo EXPECT` lines (st_expect.py). Stops at the first failing stage: later stages load
+its save. --from resumes (the stage before must have its .sav in DIR)."""
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCENE = "0x03001FDC"            # a dialogue sequence runs
+CMD, ARG, ARG2 = "0x0203FD08", "0x0203FD0C", "0x0203FD54"
+FLAGS = 0x0203F108              # 9 party slots
+GOHAN, PICCOLO, VEGETA, TRUNKS, GOKU, HERCULE, KRILLIN, A16, SS2 = range(9)
+
+
+def wsl(p):
+    p = os.path.abspath(p).replace("\\", "/")
+    return "/mnt/" + p[0].lower() + p[2:]
+
+
+class S:
+    """One stage's script body."""
+
+    def __init__(self, mode):
+        self.mode = mode
+        self.two = mode == "2p"
+        self.L = []
+        self.saved_map = None
+
+    def out(self, *a):
+        self.L.extend(a)
+
+    def warp(self, zone, area, x, y, frames=300):
+        self.out(f"poke32 {ARG} {zone | area << 8:#x}", f"poke32 {ARG2} {x | y << 16:#x}", f"poke32 {CMD} 5", f"frames {frames}")
+
+    def end_scene(self, mx=150):
+        # twice: a scene's sequence can end and the next (a journal line, the map's next trigger) start within a few frames
+        self.out(f"stepz {SCENE} {mx}", "frames 60", f"stepz {SCENE} {mx}", "frames 30", f"echo EXPECT {SCENE[2:].lower()}: 00000000", f"peek {SCENE} 1")
+
+    def win(self, frames=240):
+        self.out(f"poke32 {CMD} 7", f"frames {frames}")
+
+    def flag(self, n, on=True):
+        """flag n set (or clear): a character class on the one hex digit that holds its bit (a short EXPECT)"""
+        bit = n & 7
+        digits = "".join(f"{v:x}" for v in range(16) if ((v >> (bit & 3)) & 1) == (1 if on else 0))
+        rx = rf"\w+: [0-9a-f][{digits}]$" if bit < 4 else rf"\w+: [{digits}][0-9a-f]$"
+        self.out(f"echo == flag {n} {'set' if on else 'clear'}", f"echo EXPECT {rx}", f"peek8 {FLAGS + n // 8:#x} 1")
+
+    def on_map(self, zone, area):
+        self.out(f"echo EXPECT map zone {zone} area {area}\\b", "map")
+
+    def p1_is(self, slot):
+        self.out(f"echo EXPECT 0203f000: 0{slot}", "peek8 0x0203F000 1")
+
+    def shot(self, name):
+        self.out(f"shot {name}")
+
+    def gap(self, flags, why):
+        """a stock errand the chain does not play: its flags set (GAPS lists them)"""
+        GAPS.setdefault(why, flags)
+        self.out(f"echo == gap: {why}: flags {flags}", f"flags {flags}")
+
+    def switch_to(self, slot):
+        """player 1 becomes `slot`, as the pad's Switch Characters does (the active slot byte, then a map load)"""
+        self.out(f"poke8 0x0203F000 {slot}")
+
+    def save_at_pad(self, zone=2, area=1, x=0x21C, y=0x100, tag="pad"):
+        """a test warp onto a save pad, then its menu: Save (the town's pad by default)"""
+        self.warp(zone, area, x, y, 200)
+        self.out("mash 6 50", "frames 60")
+        for _ in range(4):
+            self.out("key 1 4", "frames 80")
+        self.out("frames 300")
+        self.shot(f"{tag}_saved")
+        self.saved_map = (zone, area)
+        self.on_map(zone, area)
+
+
+def boot_new(s):
+    """power-on, the title, Select Game, slot 1 of an empty cartridge"""
+    s.out("frames 1500", "key 8 6", "frames 200", "key 1 6", "frames 300", "key 1 6", "frames 600")
+
+
+def boot_load(s):
+    """power-on, Select Game, slot 1's save, the players question"""
+    s.out("frames 1500", "key 8 6", "frames 200", "key 1 6", "frames 300", "key 1 6", "frames 300",
+          "stepnz 0x0203FA49 20", "frames 60", f"key {2 if s.two else 1} 6", "frames 100", "key 1 6", "frames 300")
+    s.out("find PS 0x91A7E250", f"echo EXPECT \\w+: 91a7e250 00\\w{{2}}000{2 if s.two else 1}", "peek PS 2")
+
+
+# ---- the stages --------------------------------------------------------------------------------------------------------
+GAPS = {}
+
+
+def st00_new_game(s):
+    """A new game: the opening's captions, Normal difficulty (A), the players question once Trunks can move, the future
+    prologue's training, the knock-out (Future Gohan's talk), Gohan's death, the present (Gohan's room), the Mathbook
+    (the stock tutorial: flags 3, 4), Krillin's visit (flag 360, Krillin joins)."""
+    boot_new(s)
+    s.out("stepnz 0x0203FA49 40", "frames 60", f"key {2 if s.two else 1} 6", "frames 120", "key 1 6", "frames 120")
+    s.out("find PS 0x91A7E250", f"echo EXPECT \\w+: 91a7e250 00\\w{{2}}000{2 if s.two else 1}", "peek PS 2")
+    s.flag(460, False)
+    s.flag(461, False)
+    s.on_map(1, 1)
+    s.p1_is(TRUNKS)
+    # the training's lines, then Future Gohan's talk; the two lessons (flags 0, 1: the stock's melee and flight tutorials) are a gap
+    s.out("mash 20 120", "flags +0 +1", "findent PL 0x08025604", "poke32 PL+0x158 0x9000", "poke32 PL+0x15C 0x25000",
+          "frames 30", "key 0x40 30", "frames 20", "mash 9 150", "frames 750", "mash 3 120")
+    s.end_scene()
+    s.shot("s00_knockout")
+    s.on_map(1, 5)
+    s.out("frames 200")
+    s.warp(1, 2, 272, 432, 330)                 # Gohan's death (zone 1 area 2's trigger), on into the present
+    s.out("frames 1250", "mash 7 120")
+    s.end_scene(200)
+    s.shot("s00_present")
+    s.on_map(2, 22)
+    s.p1_is(GOHAN)
+    s.flag(2)
+    s.warp(2, 23, 176, 260, 200)                # the Mathbook's room: the tutorial line (flag 3), the book picked up (flag 4)
+    s.out("mash 3 100", "key 0x20 8", "frames 20", "key 1 6", "frames 120", "mash 3 100")
+    s.end_scene()
+    s.flag(3)
+    s.flag(4)
+    s.warp(2, 22, 136, 170, 150)                # Gohan's room: Krillin's visit
+    s.out("stepnz 0x0203F135 60")               # flag 360 (FLAGS+45 bit 0): he has joined
+    s.end_scene()
+    s.shot("s00_visit")
+    s.flag(360)
+    s.out("echo EXPECT 0203f0c8: [0-9a-f][37bf]", "peek8 0x0203F0C8 1")   # Krillin's entry flags: in the party, selectable
+    if s.two:
+        s.out("frames 120", "deref P2 0x0203FF08", "echo EXPECT \\w+: {g_p2_vtable}", "peek P2", "echo EXPECT 0203ff84: 06", "peek8 0x0203FF84 1")
+    s.save_at_pad(tag="s00")
+
+
+def st01_ch1_present(s):
+    """Chapter 1 in the present: the forest spirit (Frieza and Cooler in the dream's clearing, flag 9), Frieza's landing (Trunks and
+    old Hercule, flag 22), Goku's arrival site (Trunks' warning, back to the town)."""
+    s.warp(2, 8, 96, 220, 100)                  # the forest's clearing (zone 2 area 8): the spirit
+    s.out("mash 8 110")
+    s.end_scene()
+    s.shot("s01_spirit")
+    s.on_map(2, 8)
+    s.win(300)
+    s.out("mash 3 90", "waitmap 2 3 900")       # the white fade moves the scene to the real clearing (a warp sent before it crashes)
+    s.end_scene()
+    s.out("frames 120")
+    s.end_scene()
+    s.flag(9)
+    s.on_map(2, 3)
+    s.out("frames 60")
+    s.warp(3, 4, 200, 120, 280)                 # Frieza's landing (zone 3 area 4)
+    s.out("mash 130 110")
+    s.end_scene(200)
+    s.shot("s01_landing")
+    s.flag(22)
+    s.flag(21, False)
+    s.on_map(3, 4)
+    s.warp(3, 6, 416, 456, 500)                 # the arrival site: walk into the talk
+    s.out("keys 0x20", "frames 200", "keys 0", "key 1 4", "frames 300")
+    s.end_scene(250)
+    s.out("frames 120")
+    s.shot("s01_arrival")
+    s.on_map(2, 1)
+    s.out("peek FLAGS 8")
+    s.save_at_pad(tag="s01")
+
+
+def st02_ch2_west_city(s):
+    """Chapter 2, West City: Piccolo's talk and the mansion deal (Piccolo and Hercule join, flag 362); Triceratops Jungle as
+    Piccolo (switched to at a pad), King Triceratops won, his end and Hercule's credit (flag 60, back to the farmers)."""
+    s.gap("+34 +43", "West City's parade before Piccolo's talk (the Mayor, the key to the city)")
+    s.warp(4, 3, 280, 984, 200)
+    s.out("key 0x40 4", "frames 10", "mash 9 100")
+    s.end_scene()
+    s.shot("s02_deal")
+    s.flag(362)
+    for slot in (PICCOLO, HERCULE):
+        s.out(f"echo EXPECT \\w+: [0-9a-f][37bf]", f"peek8 {0x0203F020 + slot * 0x1C:#x} 1")
+    s.on_map(4, 3)
+    s.switch_to(PICCOLO)
+    s.warp(4, 58, 112, 420, 100)                # King Triceratops (zone 4 area 58)
+    s.out("frames 230")
+    s.end_scene()
+    s.shot("s02_triceratops")
+    s.win(200)
+    s.out("mash 9 90", "frames 100", "waitmap 4 56 900")
+    s.end_scene()
+    s.out("frames 60")
+    s.flag(60)
+    s.on_map(4, 56)
+    s.save_at_pad(tag="s02")
+
+
+def st03_ch3_vegeta(s):
+    """Chapter 3: Amenbo Island (20's volley, the burning street, Yamcha found), "Meanwhile..." into space (Vegeta and his clone:
+    alone the fight is a scene, with two players the duel, won by player 1), the landing (Hercule meets Vegeta: player 2 with two
+    players), the cutaway (Goku's heart), 19's battlefield (Vegeta's debut, the fight won, 19's end, 13 flees, flag 76)."""
+    s.warp(5, 3, 144, 300, 60)                  # Amenbo Island's trigger
+    s.out("mash 23 112", "waitmap 5 4 600")
+    s.on_map(5, 4)
+    s.out("mash 40 110", "waitmap 6 50 2000", "frames 120")
+    s.shot("s03_space")
+    s.on_map(6, 50)
+    s.p1_is(VEGETA)
+    if s.two:                                   # the duel (duel.c): the clone (slot 7, player 2) at 1 HP, player 1's combo
+        s.out("stepnz 0x0203FD5C 60", "frames 120", "echo EXPECT 0203fd5c: 01", "peek8 0x0203FD5C 1",
+              "poke16 0x0203F0D0 1", "findent PL 0x08025604", "deref PX PL+0x158", "deref PY PL+0x15C", "findent p2e 0x0203FE00")
+        s.out("poke32 p2e+0x158 0x0000E400", "poke32 p2e+0x15C 0x00024000", "poke32 PL+0x158 0x0000D000", "poke32 PL+0x15C 0x00024000",
+              "key 0x10 4", "frames 4", "key 1 4", "frames 6", "key 1 4", "frames 6", "key 1 4", "frames 60")
+        s.out("echo == the duel won by player 1", "echo EXPECT 0203fd5c: 00 01", "peek8 0x0203FD5C 2")
+    s.out("mash 40 110", "waitmap 6 22 3000", "frames 100")
+    s.shot("s03_space_end")
+    s.on_map(6, 22)
+    s.out("mash 6 110")                         # the landing: Hercule meets Vegeta (with two players he becomes player 2)
+    s.end_scene()
+    s.shot("s03_landing")
+    s.on_map(6, 22)
+    if s.two:
+        s.out("frames 120", "echo EXPECT 0203ff84: 05", "peek8 0x0203FF84 1")
+    s.warp(7, 1, 200, 310, 200)                 # zone 7: the cutaway (Goku and 20)
+    s.out("mash 30 100")
+    s.end_scene()
+    s.shot("s03_cutaway")
+    s.flag(76)
+    s.on_map(7, 1)
+    s.warp(7, 15, 468, 556, 300)                # 19's battlefield
+    s.out("mash 50 110")
+    s.end_scene(200)
+    s.shot("s03_19fight")
+    s.p1_is(VEGETA)
+    s.on_map(7, 15)
+    s.win(300)
+    s.out("frames 300", "mash 8 100")
+    s.end_scene()
+    s.out("frames 60")
+    s.shot("s03_19end")
+    s.on_map(7, 16)
+    s.p1_is(PICCOLO)                            # control passes to Piccolo
+    if s.two:
+        s.out("echo EXPECT 0203ff84: 05", "peek8 0x0203FF84 1")
+    s.save_at_pad(tag="s03")
+
+
+STAGES = [("00_new_game", st00_new_game), ("01_ch1_present", st01_ch1_present),
+          ("02_ch2_west_city", st02_ch2_west_city),
+          ("03_ch3_vegeta", st03_ch3_vegeta)]
+
+
+def main():
+    args = sys.argv[1:]
+    out, frm, to = "build/chain", None, None
+    for opt in ("--out", "--from", "--to"):
+        if opt in args:
+            i = args.index(opt)
+            v = args[i + 1]
+            del args[i:i + 2]
+            if opt == "--out":
+                out = v
+            elif opt == "--from":
+                frm = v
+            else:
+                to = v
+    if "--list" in args:
+        for n, f in STAGES:
+            print(n, "-", (f.__doc__ or "").split("\n")[0])
+        return 0
+    mode, rom = args[0], os.path.abspath(args[1])
+    out = os.path.abspath(out)
+    os.makedirs(out, exist_ok=True)
+    names = [n for n, _ in STAGES]
+    i0 = next(i for i, n in enumerate(names) if n.startswith(frm)) if frm else 0
+    i1 = next(i for i, n in enumerate(names) if n.startswith(to)) if to else len(names) - 1
+    bad = 0
+    for i in range(i0, i1 + 1):
+        name, fn = STAGES[i]
+        sav = os.path.join(out, f"chain_{mode}_{name}.sav")
+        if i:
+            prev = os.path.join(out, f"chain_{mode}_{names[i - 1]}.sav")
+            if not os.path.exists(prev):
+                print(f"FAIL {name}: {prev} is missing (run the stage before)")
+                return 1
+            shutil.copyfile(prev, sav)
+        elif os.path.exists(sav):
+            os.remove(sav)
+        s = S(mode)
+        s.out(f"# GENERATED by tools/headless/chain.py: stage {name} ({mode})", f"cartrw {wsl(sav)}", "p2 0" if s.two else "p2 off")
+        if i:
+            boot_load(s)
+        fn(s)
+        s.out("echo ALIVE")
+        path = os.path.join(out, f"chain_{mode}_{name}.txt")
+        open(path, "w", newline="\n").write("\n".join(s.L) + "\n")
+        r = subprocess.run([sys.executable, os.path.join(HERE, "st_expect.py"), path, rom, "--out", out, "--cols", "6"],
+                           capture_output=True, text=True)
+        log = r.stdout
+        open(os.path.join(out, f"chain_{mode}_{name}.log"), "w").write(log + r.stderr)
+        fails = [l for l in log.splitlines() if l.startswith("FAIL") or "TIMEOUT" in l or "CRASH" in l]
+        summ = next((l for l in log.splitlines() if l.startswith("== expect")), "== expect: no summary")
+        print(f"## chain {mode} {name}: {summ[3:]}")
+        for l in log.splitlines():
+            if l.startswith("map zone") or l.startswith("FAIL") or "TIMEOUT" in l or "CRASH" in l:
+                print("  " + l)
+        # the game's own save in the file: slot 0's checksum good, on the pad's map, written by this stage
+        sys.path.insert(0, HERE)
+        from chamber_save import slots
+        n, blk, good = next(slots(sav))
+        want = s.saved_map
+        print(f"  sav {os.path.basename(sav)}: slot 0 checksum {'good' if good else 'BAD'}, map {blk[2]}/{blk[3]}, "
+              f"player 1 slot {blk[0]}, flags set {sum(bin(b).count('1') for b in blk[0x108:0x108 + 0x66])}")
+        if not good or (want and (blk[2], blk[3]) != want) or (i and open(sav, 'rb').read() == open(prev, 'rb').read()):
+            print(f"FAIL {name}: the save in {sav} is not this stage's (want map {want})")
+            fails.append("sav")
+        if r.returncode or fails or "ALIVE" not in log:
+            print(f"FAIL chain {mode} {name}")
+            bad = 1
+            break
+    return bad
+
+
+if __name__ == "__main__":
+    sys.exit(main())
