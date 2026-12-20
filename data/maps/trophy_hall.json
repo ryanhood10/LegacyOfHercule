@@ -139,6 +139,12 @@
    "op": "border",
    "width": 1,
    "mask": "both"
+  },
+  {
+   "op": "walk",
+   "rect": [13, 19, 4, 1],
+   "mask": "both",
+   "_": "the border opened under the exit door (tiles 13-16 of the bottom row): with it closed the player stopped at y 143 and never reached the door's rect (y 148), so the hall had no way out (release tests, 2026-12-19)"
   }
  ],
  "sources": [
