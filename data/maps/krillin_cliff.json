@@ -61,7 +61,7 @@
    "_": "the cave mouth: Krillin's cave"
   },
   {
-   "type": "edge",
+   "type": "door",
    "rect": [
     104,
     248,
@@ -79,7 +79,7 @@
     370
    ],
    "facing": 2,
-   "_": "back to Master Roshi's island's east shore"
+   "_": "back to Master Roshi's island's east shore: a door exit (fires while Down is held inside the rect); as an edge exit it never fired, the player stops at y 264 at the map's bottom border (release chain x3_krillin, 2026-12-20)"
   }
  ],
  "spawn": [
