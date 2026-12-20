@@ -26,6 +26,13 @@ turn it into a patch i can release and download and they can play. we would have
   (`input.c`, `controller.c`): **fixed 2026-12-19, it now takes L+R+Select**; `coop2.cmd` is not cleared at power-on (only matters on real hardware); the bridge
   listens on 0.0.0.0 (should be 127.0.0.1 unless remote).
 
+## Building the release
+
+`python -I tools/release.py <play ROM> v1.0` writes `build/release/legacy-of-hercule-v1.0.zip`: the `.bps` (applied back and
+compared), `release/README.md` and `CHANGELOG.md`, `two-player/` (the Lua script, `p2_keys.py`, `p2_pad.py`, a Windows `.bat`
+and a Mac `.command`) and `CHECKSUMS.txt`. It checks the base ROM's CRC32 and that no ROM-like file is in the zip. The play
+ROM is a plain `make BUILD=build/<dir>` (no DEBUG_MENU, FILM_BOT or `*_TEST`).
+
 ## Plan
 
 1. Research team (four audits): packaging, two-player access, gameplay open items for one and two players, test coverage
