@@ -39,7 +39,10 @@
 //   flags +N -N ...        story flags now (the bank at FLAGS)
 //   ssave NAME             a savestate without the cartridge save (a drop-in for mGBA's F1-F9 slots)
 //   cart PATH              a battery save (.sav) into the cartridge (read-only copy), then reset
-//   cartout PATH           write the cartridge's battery save to PATH
+//   cartout PATH           write the cartridge's battery save to PATH (fails on this libmgba: the savedataClone slot
+//                          of struct mCore differs from the headers, it prints a garbage size and FAILED: use cartrw)
+//   cartrw PATH            PATH (created if missing) becomes the cartridge's writable battery file, then reset: the
+//                          game's saves go into it (the release tests' .sav fixtures)
 //   reset                  power-cycle the ROM; the cartridge save stays (a savestate of another build
 //                          followed by reset boots this ROM with that build's EEPROM: old-save tests)
 // Predefined variables: PARTY = 0x0203F000 (the party block), FLAGS = its story-flag bank, which moves with
@@ -717,6 +720,12 @@ int main(int argc, char **argv) {
             int ok = mCoreLoadSaveFile(core, tok[1], true);
             core->reset(core); p2_on = 0;
             printf("cart %s: %s (frame %lu)\n", tok[1], ok ? "ok" : "FAILED", frame_no);
+        }
+        else if (!strcmp(c, "cartrw")) {    // cartrw PATH: PATH (created if missing) becomes the cartridge's battery
+                                            // file, then reset: the game's own saves write into it
+            int ok = mCoreLoadSaveFile(core, tok[1], false);
+            core->reset(core); p2_on = 0;
+            printf("cartrw %s: %s (frame %lu)\n", tok[1], ok ? "ok" : "FAILED", frame_no);
         }
         else if (!strcmp(c, "cartout")) {   // cartout PATH: the cartridge's battery save as a .sav file
             void *buf = 0; size_t sz = core->savedataClone(core, &buf);
