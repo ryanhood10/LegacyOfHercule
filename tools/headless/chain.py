@@ -578,6 +578,120 @@ def st12_finale(s):
     s.end_done = True                           # no save of its own: the ending does not write the cartridge
 
 
+# ---- the side modes, each from the post-game save after the Arctic (11_arctic): in and back out, no save of their own ----
+
+def side_papaya(s):
+    """The World Tournament's island (Papaya Island, docs/tournament.md "The grounds"): the world map's landing, the welcome (flag
+    441), the waiting room and back, the flight spot back to the world map."""
+    s.warp(6, 99, 0x4EC, 0x71C, 150)
+    s.out("key 1 10", "waitmap 15 11 600", "frames 200")
+    s.on_map(15, 11)
+    for _ in range(14):
+        s.out("key 1 10", "frames 60")
+    s.out("frames 200")
+    s.shot("x_papaya")
+    s.out("echo == the welcome seen: flag 441 (FLAGS+55 bit 1)", "echo EXPECT \\w+: [0-9a-f][2367abef]$", "peek8 FLAGS+55 1")
+    s.warp(15, 11, 0xF0, 0x168, 300)            # the flight spot: the sign on the cloud above the beach
+    s.out("key 0x80 10", "key 1 10", "waitmap 6 99 600", "frames 120")
+    s.shot("x_papaya_back")
+    s.on_map(6, 99)
+    s.end_done = True
+
+
+def side_chamber(s):
+    """The Time Chamber (docs/time-chamber.md 12-13): its door on Kami's Lookout, the question (A), the open area, the gate with six
+    lights out (test command 48 before the door: its op 0 also skips a run's opening), Mr. Popo's hidden room and back out, the
+    door home and its question (A). Popo's fight itself: chamber_popo.txt."""
+    s.out(f"poke32 {ARG} 0", f"poke32 {ARG2} 0x3f", f"poke32 {CMD} 48", "frames 2")   # the six rooms' levers thrown (flags 504-509)
+    s.out(f"poke32 {ARG} 7", f"poke32 {ARG2} 0", f"poke32 {CMD} 48", "frames 2")      # flag 510 clear again: a new run's opening
+    s.warp(9, 3, 0x60, 0xA0, 150)
+    s.out("keys 0x40", "frames 20", "keys 0", "key 1 6", "frames 90", "key 1 6", "waitmap 15 18 600", "frames 260")
+    s.on_map(15, 18)
+    s.out("waitnz 0x03001FDC 300", "frames 40", "key 8 6", "frames 200", "stepz 0x03001FDC 60", "frames 100")   # the opening, skipped by Start
+    s.shot("x_chamber")
+    up, down, stop = (["p2 0x40", "keys 0x40"], ["p2 0x80", "keys 0x80"], ["keys 0", "p2 0"]) if s.two else \
+        (["keys 0x40"], ["keys 0x80"], ["keys 0"])
+    s.out("deref P1 0x03001FA8", "poke32 P1+0x158 0x40400", "poke32 P1+0x15C 0x15a00", "frames 4")
+    if s.two:
+        s.out("deref P2 0x0203FF08", "poke32 P2+0x158 0x3f400", "poke32 P2+0x15C 0x15a00", "frames 4")
+    s.out(*up, "waitmap 15 25 300", *stop, "frames 200")
+    s.shot("x_popo_room")
+    s.on_map(15, 25)
+    s.out("waitnz 0x03001FDC 200", "stepz 0x03001FDC 80", "frames 20")      # Popo's first scene, to his fight
+    s.shot("x_popo")
+    s.win(300)                                  # Popo (his fight itself: chamber_popo.txt)
+    s.out("waitnz 0x03001FDC 200", "stepz 0x03001FDC 80", "frames 100")
+    s.shot("x_popo_won")
+    s.out("echo == Popo beaten: flag 513 (FLAGS+64 bit 1)", "echo EXPECT \\w+: [0-9a-f][2367abef]$", "peek8 FLAGS+64 1")
+    s.out(*down, "waitmap 15 18 400", *stop, "frames 200")
+    s.on_map(15, 18)
+    s.warp(15, 18, 0x3f4, 0x4ee, 150)           # the door home (chamber_run.txt's way out)
+    s.out("frames 30", "deref P1 0x03001FA8", "poke32 P1+0x158 0x3f400", "poke32 P1+0x15C 0x4ee00")
+    if s.two:
+        s.out("deref P2 0x0203FF08", "poke32 P2+0x158 0x3e400", "poke32 P2+0x15C 0x4ee00")
+    s.out("stepz 0x03001FDC 40", *up, "frames 60", *stop, "frames 30")   # the training's end (Popo's line), then the door
+    s.shot("x_chamber_leave")
+    s.out("mashmap 9 3 20", "frames 120")      # out at once after Popo (before him: "Leave the Time Chamber?", "Are you sure?")
+    s.shot("x_chamber_home")
+    s.on_map(9, 3)
+    s.end_done = True
+
+
+def side_krillin(s):
+    """Krillin's cave: Master Roshi's island's east beach pad (A) flies him to his barrier (zone 15 area 32), the cliff's own pad (A)
+    flies him back to the island (11/1). Breaking the barrier needs him at level 50 (trophy.txt)."""
+    s.switch_to(KRILLIN)
+    s.warp(11, 1, 0x362, 0x17C, 300)            # the east beach's flight pad
+    s.out("key 0x40 4", "frames 10", "key 1 6", "frames 340")
+    s.shot("x_krillin_barrier")
+    s.on_map(15, 32)
+    for _ in range(3):                          # up onto the cliff's fly pad and A (the first A lands as a punch): back to the shore
+        s.out("key 0x40 3", "frames 10", "key 1 6", "frames 60")
+    s.out("waitmap 11 1 400", "frames 200")
+    s.shot("x_krillin_back")
+    s.on_map(11, 1)
+    s.end_done = True
+
+
+def side_trophy(s):
+    """The trophy hall (the Time Chamber door's question on Kami's Lookout, B: zone 15 area 34, six statues standing) and its door back
+    to the Lookout."""
+    s.gap("+302 +303 +305 +306 +383 +510", "the trophies (the stock four and Krillin's, which needs him at level 50; trophy.txt's flags)")
+    s.warp(9, 3, 0x60, 0xA0, 150)
+    s.out("keys 0x40", "frames 20", "keys 0", "key 1 6", "frames 90")
+    s.shot("x_hall_question")
+    s.out("key 2 6", "frames 300")
+    s.shot("x_hall")
+    s.on_map(15, 34)
+    s.out("echo == the statues standing (test command 51, 2)", f"poke32 {ARG} 2", f"poke32 {CMD} 51", "frames 2",
+          f"echo EXPECT 0203fd0c: 0000003f", f"peek {ARG} 1")
+    s.warp(15, 34, 0x78, 0x8c, 150)            # above the door at the bottom
+    s.out("keys 0x80", "waitmap 9 3 300", "keys 0", "frames 120")
+    s.shot("x_hall_back")
+    s.on_map(9, 3)
+    s.end_done = True
+
+
+def side_broly(s):
+    """The Broly chapter (docs/story.md 4g, data/story/broly): Capsule Corp's backyard with Vegeta, Paragus' scene (377), the ship to
+    New Planet Vegeta (zone 15 area 3) and the fight (test win), the ride home and the debrief (FLAGS+47 = 0e, FLAGS+50 = ff):
+    broly_ride.txt's walk from its warp on, from the chain's save in the ten-day wait (after Gero's computer)."""
+    s.switch_to(VEGETA)
+    s.gap("+400", "the Broly chapter's opening (Paragus' ship in the backyard, from the ten-day wait)")
+    lines = [l.strip() for l in open(os.path.join(HERE, "broly_ride.txt"))]
+    i = next(k for k, l in enumerate(lines) if l == f"poke32 {CMD} 5")
+    s.warp(6, 21, 0xA8, 0x110, 200)
+    for l in lines[i + 2:]:
+        if l and not l.startswith("#") and not l.startswith("shot") and not l.startswith("echo"):
+            s.out(l)
+    s.shot("x_broly_home")
+    s.out("echo == New Planet Vegeta reached: 378 (FLAGS+47 bit 2)", "echo EXPECT \\w+: [0-9a-f][4-7c-f]$", "peek8 FLAGS+47 1")
+    if not s.two:                               # broly_ride.txt's walks are one player's: home and the debrief checked alone
+        s.out("echo == home (379) and the chapter done (400-403)", "echo EXPECT \\w+: [0-9a-f][e-f]$", "peek8 FLAGS+47 1",
+              "echo EXPECT \\w+: [0-9a-f]f$", "peek8 FLAGS+50 1")
+    s.end_done = True
+
+
 STAGES = [("00_new_game", st00_new_game), ("01_ch1_present", st01_ch1_present),
           ("02_ch2_west_city", st02_ch2_west_city),
           ("03_ch3_vegeta", st03_ch3_vegeta),
@@ -586,7 +700,11 @@ STAGES = [("00_new_game", st00_new_game), ("01_ch1_present", st01_ch1_present),
           ("06_ch6_basement", st06_ch6_basement), ("07_ch7_cell", st07_ch7_cell),
           ("08_gero_computer", st08_gero_computer),
           ("09_cell_games", st09_cell_games),
-          ("10_wishes", st10_wishes), ("11_arctic", st11_arctic), ("12_finale", st12_finale)]
+          ("10_wishes", st10_wishes), ("11_arctic", st11_arctic), ("12_finale", st12_finale),
+          ("x1_papaya", side_papaya), ("x2_chamber", side_chamber), ("x3_krillin", side_krillin), ("x4_trophy", side_trophy),
+          ("x5_broly", side_broly)]
+BASE = {n: "11_arctic" for n in ("x1_papaya", "x2_chamber", "x3_krillin", "x4_trophy")}   # the side modes branch off the post-game
+BASE["x5_broly"] = "08_gero_computer"           # the Broly chapter belongs to the ten-day wait (its ship is gone after the Games)
 
 
 def main():
@@ -618,7 +736,7 @@ def main():
         name, fn = STAGES[i]
         sav = os.path.join(out, f"chain_{mode}_{name}.sav")
         if i:
-            prev = os.path.join(out, f"chain_{mode}_{names[i - 1]}.sav")
+            prev = os.path.join(out, f"chain_{mode}_{BASE.get(name, names[i - 1])}.sav")
             if not os.path.exists(prev):
                 print(f"FAIL {name}: {prev} is missing (run the stage before)")
                 return 1
