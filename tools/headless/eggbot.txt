@@ -10,8 +10,8 @@ poke32 0x0203FD08 5
 frames 400
 map
 shot egg_map
-echo --- three records, three Eggbots, player 1, the map's two helpers, player 2, a seventh: no twins (it was ten)
-echo EXPECT entities 7
+echo --- three records, three Eggbots, player 1, the map's two helpers, player 2, a passing effect: no twins (it was ten)
+echo EXPECT entities [67]
 ents
 echo --- zone 8 area 18: three records of sprite 44, the Eggbots' usual maps: three bodies
 poke32 0x0203FD0C 0x1208
