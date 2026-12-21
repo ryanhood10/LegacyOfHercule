@@ -1,0 +1,75 @@
+# Items used from the pause menu (docs/party-8-slots.md "The use step"): the count falls, no story flag moves, player 2's menu
+# gives it to player 2's character. In regfull.sh. Slot 0 plays (str at PARTY+0x16), player 2 is Hercule (slot 5, PARTY+0xA2).
+#   python tools/headless/st_expect.py tools/headless/items.txt build/<dir>/log2-coop.gba build/<dir>/hl/menu.ss --out build/<dir>/hl
+load menu.ss
+p2 0
+maptest 261
+frames 300
+poke8 PARTY+0x17F 1
+poke8 PARTY+0x181 3
+poke8 PARTY+0x182 1
+poke8 PARTY 0
+poke16 PARTY+0x16 0x1000
+poke16 PARTY+0xA2 0x1000
+echo === player 1: Start, R, down to the +1 strength capsule, A, A: 3 -> 2, his strength + 1
+key 8 6
+frames 60
+key 0x100 4
+frames 40
+key 0x80 4
+frames 20
+key 1 4
+frames 60
+key 1 4
+frames 60
+echo EXPECT \w+: 01 00 02 01
+peek8 PARTY+0x17F 4
+echo EXPECT \w+: 00 00 00 00 00 00 00 00
+peek8 FLAGS+0x23 8
+echo EXPECT \w+: 1100
+peek16 PARTY+0x16 1
+echo === the only +3: gone from the bag and from the list
+key 0x80 4
+frames 20
+key 1 4
+frames 60
+key 1 4
+frames 60
+echo EXPECT \w+: 01 00 02 00
+peek8 PARTY+0x17F 4
+echo EXPECT \w+: 1400
+peek16 PARTY+0x16 1
+key 2 4
+frames 60
+key 2 4
+frames 60
+echo === player 2: his Start, the same capsule: his strength, not player 1's
+p2 8
+frames 6
+p2 0
+frames 60
+p2 0x100
+frames 4
+p2 0
+frames 40
+p2 0x80
+frames 4
+p2 0
+frames 20
+p2 1
+frames 4
+p2 0
+frames 60
+p2 1
+frames 4
+p2 0
+frames 60
+shot items_p2
+echo EXPECT \w+: 01 00 01 00
+peek8 PARTY+0x17F 4
+echo EXPECT \w+: 1400
+peek16 PARTY+0x16 1
+echo EXPECT \w+: 1100
+peek16 PARTY+0xA2 1
+echo EXPECT \w+: 00 00 00 00 00 00 00 00
+peek8 FLAGS+0x23 8

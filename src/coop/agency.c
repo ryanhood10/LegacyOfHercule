@@ -381,6 +381,21 @@ void status_open_hook(s32 *o) {
     StatusScreen_Open(o);
 }
 
+// Items used from the pause menu's Items page. The page (0x0800463A) calls the item record's handler (+0x30) with the id,
+// and the handlers (0x0800F45A ...: capsules, Senzu, herbs) work on the active slot and on g_PlayerObject: player 1's,
+// whoever opened the menu. tools/patch_rom.py points the records of ITEM_HANDLERS here: in player 2's menu it is his.
+int item_menu_handler(int id) {
+    u32 fn = id <= 1 ? 0x0800F6E9u : id <= 4 ? 0x0800F45Bu : id <= 7 ? 0x0800F4C3u : id <= 10 ? 0x0800F52Bu : 0x0800F593u;
+    int his = ag.menu && coop.p2 && coop.p2_slot < PARTY_SLOTS;
+    PartyState *p = g_Party;
+    u8 slot = p->active_slot;
+    Entity *p1 = g_PlayerObject;
+    if (his) { p->active_slot = coop.p2_slot; g_PlayerObject = coop.p2; }
+    int r = ((int (*)(int))fn)(id);
+    if (his) { g_PlayerObject = p1; p->active_slot = slot; }
+    return r;
+}
+
 // ---- the save pad's switch screen (switch.c) ----------------------------------------------------------------------------
 int agency_menu_is_p2(void) { return ag.modal && coop.p2; }
 

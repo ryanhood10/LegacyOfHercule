@@ -233,11 +233,17 @@ PARTY_COUNT_PATCHES = [
 # shifted by the tail; a symbol name = that object instead (the switch screen's view party).
 PARTY_SHADOWS = [
     (0x45F4, 0x081D9C08, 0x8, None),    # 0x08004348 status item list: counters (+0x12B)
+    (0x4728, 0x081D9C08, 0x8, None),    # 0x0800463A status item list, use: the count it lowers (+0x12B); missed until v1.0.4
     (0x18E3C, 0x086F88C0, 0xC, None),   # 0x08018A38 journal page: seen bit (+0x11A)
     (0x195F4, 0x086FD864, 0x8, None),   # 0x08019204 bestiary list: seen bits (+0x11A)
     (0x10F10, 0x086D763C, 0x4, "switch_view"),   # switch screen 0x08010B08..0x08010BCE (src/coop/switch.c)
     (0x112AC, 0x086D763C, 0x4, "switch_view"),   # ... its update / destroy functions
 ]
+# Item records (0x086ADE24, 0x38 bytes each) whose use handler (+0x30) works on a character: they go through
+# item_menu_handler (src/coop/agency.c), which gives the item to player 2 when the pause menu is his. {handler: item ids}
+ITEM_TABLE_OFF = 0x6ADE24
+ITEM_HANDLERS = {0x0800F6E9: (0,), 0x0800F45B: (2, 3, 4), 0x0800F4C3: (5, 6, 7), 0x0800F52B: (8, 9, 10),
+                 0x0800F593: (11, 12, 13, 21)}
 PARTY_SHADOW_AT = romdata.PARTY_TABLE_AT + 0x1000   # shadow tables, 0x200 bytes each
 PARTY_SHADOW_SIZE = 0x200
 # The pause menu's area map (0x08017B2C..0x08017B36) reads the visit bit as [[pool 0x08017E40] + 0xC] + id / 8 + 0xE7.
@@ -280,6 +286,13 @@ def apply_party_patches(rom, syms, n):
     the data patch by apply_party_count_patches)."""
     shift = (n - 6) * 0x1C
     base = syms["g_party_block"]
+    for fn, ids in ITEM_HANDLERS.items():
+        for i in ids:
+            at = ITEM_TABLE_OFF + i * 0x38 + 0x30
+            cur = struct.unpack_from("<I", rom, at)[0]
+            if cur != fn:
+                sys.exit(f"item {i}: expected the use handler {fn:08x}, found {cur:08x}")
+            struct.pack_into("<I", rom, at, syms["item_menu_handler"] | 1)
     shadows = {}   # (table, word, target) -> file offset of the copy
     for pool, table, word, target in PARTY_SHADOWS:
         cur = struct.unpack_from("<I", rom, pool)[0]

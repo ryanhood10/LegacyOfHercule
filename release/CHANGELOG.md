@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.0.4 (2026-12-21)
+
+Fixes from a player's report. Your save from a save pad carries over. **Emulator savestates (quick saves) from an older
+version do not:** save at a save pad in the old version first, then update. Give the new ROM the same file name as the old
+one, so the emulator finds your save.
+
+- Fixed: capsules and Senzu beans used from the pause menu never ran out.
+- Fixed: using them also changed hidden story progress, which could skip things such as the Cooler fight or a Missing
+  Namek. Loading an older save repairs what it can: some of those may be there to do again.
+- Fixed, two players: an item used from player 2's pause menu went to player 1's character. It now goes to player 2's.
+- Fixed, two players: after a revive, enemies chased that player but never attacked, and nothing could hurt them until the
+  next area.
+
 ## v1.0.3 (2026-12-21)
 
 Crash fixes in the story, for one and two players. Your save from a save pad carries over. **Emulator savestates (quick

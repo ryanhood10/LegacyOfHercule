@@ -276,3 +276,16 @@ journal with seen bits set, a save from the real story (the fork's EEPROM starts
 - Save-menu portrait row wider than six (the menu object's 3 x 6 entity arrays).
 - The 6 x 0x1C bytes still reserved for the party inside the save-menu object and the scroll's
   rebuilt portraits (deleted through the entity list, so no leak was seen) are the only loose ends.
+
+## The use step (2026-12-21, v1.0.4)
+
+`0x0800463A` (r0 the Items page, r2 the index): A opens the "use?" box (`0x08004738`), calls the item record's handler (`0x086ADE24` + id * 0x38,
++0x30; 1 = used up, 2 = close the menu, 0 = no effect) and lowers `party + 0x12B + id` through its own pool word `0x08004728`. It is reached by a
+relative vtable only, so no decompile listed it and the move missed it until v1.0.4: with 9 slots it lowered the story-flag byte 0x23 + id
+(flags 280 + id * 8 up). Now a `PARTY_SHADOWS` row, sharing the list builder's copy (`0x080045F4`). The handlers (`0x0800F45A` strength,
+`0x0800F4C2`, `0x0800F52A`, `0x0800F592` herbs, `0x0800F6E8` Senzu) use the active slot and `g_PlayerObject`; the records point at
+`item_menu_handler` (`src/coop/agency.c`, `ITEM_HANDLERS` in `tools/patch_rom.py`), which swaps in player 2's when the menu is his.
+
+Damaged saves (`src/coop/mapvisit.c` `repair_item_flags`, at every load): the count never fell, so a count of 0 means the byte is whole. Otherwise
+296-303 are cleared when 298 (nobody's) is set or the byte is 0xF8 or more, 304-311 when one of 307-311 is, 312-359 always; 360 and 362 are set
+when flag 57 is, 361 cleared when 60 is. 280-287 (Senzu: opened walls) are left. `tools/headless/item_save.py` checks it with real loads.

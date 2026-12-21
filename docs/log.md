@@ -2,6 +2,17 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-21: infinite capsules, and enemies that chase but never hit (YouTube), both ours; v1.0.4
+
+- **Capsules never ran out.** The Items page's use step (`0x0800463A`, in no Ghidra function, so the 9-slot move missed it) lowered
+  the count at the 6-slot offset: a byte of story flags, `(0x23 + item) * 8`. A zero byte became eight set flags. Fixed by a shadow
+  pool word (`docs/party-8-slots.md` "The use step"). Loading a save repairs what is provably wrong (`mapvisit.c` `repair_item_flags`).
+- **Always player 1's.** The item handlers work on the active slot; in player 2's pause menu it is now his (`agency.c` `item_menu_handler`).
+- **Enemies chase but do not attack.** After any revive (`revive.c`, since 2026-10-20), either player: the death state zeroes the
+  resistance bytes (+0x163 / +0x164) and we cleared +0x168 (can be hit), and getting up gave neither back. The reach test
+  `0x0801BEB8` never let an enemy swing, and what did land did 0 damage, until the next map. `vulnerable()` restores both.
+- Tests: `items.txt`, `revive_hit.txt`, `item_save.py`, in `regfull.sh`.
+
 ## 2026-12-21: two crash reports on v1.0.2 (YouTube), both ours
 
 - **"Crashing after I beat Cell with Piccolo" (Gingertown).** Reproduced every time the fight is won as Super Namek (sprite 104):

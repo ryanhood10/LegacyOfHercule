@@ -126,6 +126,26 @@ static void repair_entry(CharacterEntry *c, const CharacterEntry *def, const u8 
     if (c->ep > c->max_ep) c->ep = c->max_ep;
 }
 
+// Until v1.0.4 using item n from the pause menu lowered the byte of story flags (0x23 + n) * 8 instead of the item's count
+// (the use step kept the 6-slot offset: tools/patch_rom.py PARTY_SHADOWS, 0x4728), so a zero byte became eight set flags.
+// The count never fell, so 0 there means the item was never used and its byte is whole. A byte is only judged wrong by
+// what no script does; then it is cleared: what it held can be done again (a Missing Namek, a trophy, Cooler), while a flag
+// left set would skip it for good. Bytes 0x23 (a Senzu: opened walls) stay.
+void flag_set_hook(PartyState *p, u32 id);
+void flag_clear_hook(PartyState *p, u32 id);
+static void repair_item_flags(PartyState *p) {
+    u8 *f = p->event_flags;
+    const u8 *n = p->counters;
+    if (n[2] && ((f[0x25] & 0x04) || f[0x25] >= 0xF8)) f[0x25] = 0;   // 296-303: 298 is nobody's; 0xF8+ is 299-303 at once
+    if (n[3] && (f[0x26] & 0xF8)) f[0x26] = 0;                        // 304-311: nobody uses 307 up
+    for (int i = 4; i <= 9; i++)
+        if (n[i]) f[0x23 + i] = 0;                                    // 312-359: nobody uses them
+    if (n[10]) {                                                      // 360-367 follow from the story's other flags
+        if (flag_test_hook(p, 57)) { flag_set_hook(p, 360); flag_set_hook(p, 362); }   // Piccolo has joined: Krillin's visit, the deal
+        if (flag_test_hook(p, 60)) flag_clear_hook(p, 361);           // the jungle is over (363-367: cleared as their match starts)
+    }
+}
+
 void party_repair(PartyState *p) {
     const CharacterEntry *def = party_default_entries();
     for (int s = 0; s < PARTY_SLOTS; s++) {
@@ -151,4 +171,5 @@ void party_repair(PartyState *p) {
         }
         if (c->flags & 1) repair_entry(c, &def[s], 0);
     }
+    repair_item_flags(p);
 }

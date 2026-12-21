@@ -80,6 +80,15 @@ static void game_over(void) {
     l->events[l->event_count++] = ev;
 }
 
+// What the death state takes away and never gives back (in the stock game it is the end): go_down's "can be hit" word
+// (+0x168: the hit handler ignores blows while it is 0, and an enemy next to him does not even swing, 0x0801BEB8) and the
+// state's own entry (0x0800833E) zeroes the resistance bytes (+0x163 / +0x164: a hit takes dmg * res / 128). Up to v1.0.3
+// a revived player was chased but never attacked, and could not be hurt, until the next map.
+static void vulnerable(Entity *e) {
+    *(u32 *)((u8 *)e + 0x168) = 1;
+    e->res_melee = e->res_ranged = 0x80;           // as the hurt state's exit does (0x08008330)
+}
+
 static void go_down(int k, Entity *e, u8 *hit) {
     if (hit) Player_Knockback(e, hit);
     entry(k)->hp = 0;
@@ -106,6 +115,7 @@ static void get_up(int k) {
     if (e) {
         set_tint(e, 0);
         Entity_SetAnimation(e, 0);
+        vulnerable(e);
     }
     if (rv.glow && !rv.body[!k]) { Arena_Free(rv.glow); rv.glow = 0; }
     rv.revives++;
@@ -125,6 +135,7 @@ void revive_fight_over(void) {
         rv.hold[k] = 0;
         set_tint(e, 0);
         Entity_SetAnimation(e, 0);
+        vulnerable(e);
     }
     if (rv.glow) { Arena_Free(rv.glow); rv.glow = 0; }
 }

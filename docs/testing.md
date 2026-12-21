@@ -2055,3 +2055,9 @@ build/fk --broll [--film]`, installed apart from the play ROM in `../log2/build/
 first film of the snow key crashed at frame 46 (pc e55ec002) once the autopilot made player 2 act; the same state ran clean
 on the debug ROM and after a test warp on the play ROM. Objects made on the debug ROM (player 2's panel and the like) kept its
 code addresses; the warp respawns them.
+
+## Items and the revived player (headless, 2026-12-21)
+
+In `regfull.sh`: `items.txt` (capsules from both players' pause menus: count, stat, story flags), `revive_hit.txt` (a revived player loses HP to
+the snakes of Map Test 13 again), `item_save.py ROM SAVE.sav --out DIR` (damaged and sound copies of a late save, loaded: `ITEM_SAVE=` picks it).
+To get a downed player up on the spot in a test, set the scene word `0x03001FDC` to 1 for six frames, then 0.

@@ -1,0 +1,79 @@
+# A revived player is a target again (src/coop/revive.c vulnerable): snakes beside both players (Map Test 13) take HP off both,
+# before and after each goes down and gets up (the scene word for six frames gets him up on the spot). In regfull.sh.
+#   python tools/headless/st_expect.py tools/headless/revive_hit.txt build/<dir>/log2-coop.gba build/<dir>/hl/menu.ss --out build/<dir>/hl
+load menu.ss
+p2 0
+maptest 13
+frames 300
+deref P1 0x03001FA8
+deref P2 0x0203FF08
+poke32 0x0203FD0C 0
+poke32 0x0203FD08 10
+frames 60
+echo === player 1 down
+echo EXPECT \w+: 00000000
+peek P1+0x168 1
+poke32 0x03001FDC 1
+frames 1
+poke32 0x03001FDC 1
+frames 1
+poke32 0x03001FDC 1
+frames 1
+poke32 0x03001FDC 1
+frames 1
+poke32 0x03001FDC 1
+frames 1
+poke32 0x03001FDC 1
+frames 1
+poke32 0x03001FDC 0
+frames 100
+echo EXPECT \w+: 00000000 00000000
+peek 0x0203F9FC 2
+echo === player 1 up (no body left): hittable, and both lose HP to the snakes (1000 = 0x3E8, 700 = 0x2BC)
+echo EXPECT \w+: 00000001
+peek P1+0x168 1
+poke16 PARTY+0x28 1000
+poke16 PARTY+0x98 700
+frames 600
+echo EXPECT \w+: 03[0-9a-d]\w
+peek16 PARTY+0x28 1
+echo EXPECT \w+: 02[0-9a]\w
+peek16 PARTY+0x98 1
+load menu.ss
+p2 0
+maptest 13
+frames 300
+deref P1 0x03001FA8
+deref P2 0x0203FF08
+poke32 0x0203FD0C 1
+poke32 0x0203FD08 10
+frames 60
+echo === player 2 down
+echo EXPECT \w+: 00000000
+peek P2+0x168 1
+poke32 0x03001FDC 1
+frames 1
+poke32 0x03001FDC 1
+frames 1
+poke32 0x03001FDC 1
+frames 1
+poke32 0x03001FDC 1
+frames 1
+poke32 0x03001FDC 1
+frames 1
+poke32 0x03001FDC 1
+frames 1
+poke32 0x03001FDC 0
+frames 100
+echo EXPECT \w+: 00000000 00000000
+peek 0x0203F9FC 2
+echo === player 2 up (no body left): hittable, and both lose HP to the snakes (1000 = 0x3E8, 700 = 0x2BC)
+echo EXPECT \w+: 00000001
+peek P2+0x168 1
+poke16 PARTY+0x28 1000
+poke16 PARTY+0x98 700
+frames 600
+echo EXPECT \w+: 03[0-9a-d]\w
+peek16 PARTY+0x28 1
+echo EXPECT \w+: 02[0-9a]\w
+peek16 PARTY+0x98 1

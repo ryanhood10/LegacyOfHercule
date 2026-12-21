@@ -45,10 +45,14 @@ python tools/headless/st_expect.py tools/headless/ending_select.txt "$ROM" "$OUT
 echo "## p2_join_scene" >> "$LOG"
 python tools/headless/staging_run.py tools/headless/p2_join_scene.txt "$ROM" "$OUT/menu.ss" --out "$OUT" --cols 4 2>&1   | grep -E "^==|^map zone|FAIL|rror|TIMEOUT|CRASH" >> "$LOG"
 # Resting heals, player 2's pickups, West City's arrival, the tournament in co-op, player 2's agency (docs/testing.md "Resting heals", "Player 2's pickups", "West City's arrival", "Tournament in co-op", "Player 2's agency"): self-checking
-for t in regen pickup wc_arrival corn_maze ssj_lock ssj_ring hercule_kit tny_coop p2_agency p2_cases p2_scenes balance p2_levelup tny_pools tny_xp eggbot tny_sizes ch4_eggs ch4_staging tny_bracket tny_n32 cell_staging gohan_ssj1 hercule_fly hercule_shoot summit_flight map_visits island_cell; do
+for t in regen pickup wc_arrival corn_maze ssj_lock ssj_ring hercule_kit tny_coop p2_agency p2_cases p2_scenes balance p2_levelup tny_pools tny_xp eggbot tny_sizes ch4_eggs ch4_staging tny_bracket tny_n32 cell_staging gohan_ssj1 hercule_fly hercule_shoot summit_flight map_visits island_cell items revive_hit; do
   echo "## $t" >> "$LOG"
   python tools/headless/st_expect.py tools/headless/$t.txt "$ROM" "$OUT/menu.ss" --out "$OUT" --cols 4 2>&1   | grep -E "^==|^map zone|^0[0-9a-f]{7}:|FAIL|rror|TIMEOUT|CRASH" >> "$LOG"
 done
+# Old saves whose flags the capsules damaged (docs/testing.md "Items and the revived player"): repaired on load; needs a late 9-slot save
+echo "## item_save" >> "$LOG"
+ITEM_SAVE="${ITEM_SAVE:-$(ls build/v1film/chain2/chain_2p_11_arctic.sav ../log2/build/play/legacy-of-hercule.sav 2>/dev/null | head -1)}"
+if [ -n "$ITEM_SAVE" ]; then python tools/headless/item_save.py "$ROM" "$ITEM_SAVE" --out "$OUT" >> "$LOG" 2>&1; else echo "item_save: no late save here, skipped" >> "$LOG"; fi
 # The frame budget, West City's arrival, the eviction, the plaza's sign (docs/testing.md "Frame time and OAM probe"): self-checking
 echo "## perf_budget" >> "$LOG"
 python tools/headless/perf_budget.py "$ROM" "$OUT/menu.ss" --out "$OUT" 2>&1 | grep -E "^==|^perf |FAIL|rror|TIMEOUT|CRASH" >> "$LOG"
