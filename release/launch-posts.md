@@ -16,6 +16,52 @@ posts, each pointing to itch.io.
 
 ---
 
+## The how-to-play text (added 2026-12-20)
+
+The live itch.io page and GitHub README carry a full guide (install, 1 player, 2 players, online, controls, tips,
+troubleshooting); they are newer than the drafts below. The forum posts in `LAUNCH.html` carry these shorter ones.
+
+GBAtemp and Kanzenshuu (BBCode):
+
+```
+[b]Install[/b]
+[list=1]
+[*]Download the zip and unzip it.
+[*]Open Rom Patcher JS (https://www.marcrobledo.com/RomPatcher.js/) in your browser.
+[*]Choose your own USA ROM as the ROM file and [i]legacy-of-hercule-v1.0.bps[/i] as the patch file, then press Apply patch.
+[*]Open the patched game in your emulator and start a new game. Saves from the original don't work with the mod.
+[/list]
+
+[b]1 player[/b]
+Any GBA emulator works. Press A at "How many players?".
+
+[b]2 players on one Windows PC[/b]
+[list=1]
+[*]Install mGBA 0.10 or newer and Python 3 (tick "Add python.exe to PATH").
+[*]Open the patched game in mGBA, then Tools > Scripting > File > Load script, and pick [i]p2_input.lua[/i] from the two-player folder.
+[*]Double-click [i]Player2-Windows.bat[/i] and leave its window open.
+[*]Player 2 uses an Xbox-style controller or the keyboard (I J K L to move, O = A, U = B).
+[*]Press B at "How many players?".
+[/list]
+There's a Mac helper in the zip too, but it hasn't been played through yet.
+
+[b]2 players online[/b]
+The game runs on the host's computer and the friend joins through Parsec with their own controller.
+```
+
+Reddit and Romhack Plaza (Markdown):
+
+```
+**How to play**
+
+1. Patch your own USA ROM with the .bps from the zip, using Rom Patcher JS in your browser. Start a new game.
+2. **1 player:** any GBA emulator. Press A at "How many players?".
+3. **2 players:** on a Windows PC, load the included script in mGBA, double-click the player 2 helper (needs Python 3), and press B at "How many players?". Player 2 uses a controller or the same keyboard.
+4. **Online:** the host runs the game and a friend joins through Parsec.
+
+The download page has the full steps, controls and troubleshooting. A Mac helper is included but hasn't been played through yet.
+```
+
 ## 1. itch.io
 
 **Create new project**
