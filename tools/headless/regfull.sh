@@ -51,7 +51,8 @@ for t in regen pickup wc_arrival corn_maze ssj_lock ssj_ring hercule_kit tny_coo
 done
 # Old saves whose flags the capsules damaged (docs/testing.md "Items and the revived player"): repaired on load; needs a late 9-slot save
 echo "## item_save" >> "$LOG"
-ITEM_SAVE="${ITEM_SAVE:-$(ls build/v1film/chain2/chain_2p_11_arctic.sav ../log2/build/play/legacy-of-hercule.sav 2>/dev/null | head -1)}"
+ITEM_SAVE="${ITEM_SAVE:-build/v1film/chain2/chain_2p_11_arctic.sav}"
+[ -f "$ITEM_SAVE" ] || ITEM_SAVE=""
 if [ -n "$ITEM_SAVE" ]; then python tools/headless/item_save.py "$ROM" "$ITEM_SAVE" --out "$OUT" >> "$LOG" 2>&1; else echo "item_save: no late save here, skipped" >> "$LOG"; fi
 # The frame budget, West City's arrival, the eviction, the plaza's sign (docs/testing.md "Frame time and OAM probe"): self-checking
 echo "## perf_budget" >> "$LOG"

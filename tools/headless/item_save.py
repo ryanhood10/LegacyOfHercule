@@ -19,7 +19,8 @@ def make(save, path, counts, flags):
     d = bytearray(unswap(open(save, "rb").read()))
     b = d[0x10:0x10 + BLOCK]
     for f in (57, 60):
-        assert b[FLAGS + (f >> 3)] >> (f & 7) & 1, f"flag {f} is not set in {save}: take a later save"
+        if not b[FLAGS + (f >> 3)] >> (f & 7) & 1:
+            sys.exit(f"FAIL item_save: flag {f} is not set in {save}: take a later save")
     for i in counts:
         b[COUNTERS + i] = 2
     b[FLAGS + LO:FLAGS + LO + N] = bytes(flags)
