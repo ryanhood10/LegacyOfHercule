@@ -11,7 +11,7 @@ Newest first. One entry per landed piece or decision; details live in the linked
 - **Enemies chase but do not attack.** After any revive (`revive.c`, since 2026-10-20), either player: the death state zeroes the
   resistance bytes (+0x163 / +0x164) and we cleared +0x168 (can be hit), and getting up gave neither back. The reach test
   `0x0801BEB8` never let an enemy swing, and what did land did 0 damage, until the next map. `vulnerable()` restores both.
-- Tests: `items.txt`, `revive_hit.txt`, `item_save.py`, in `regfull.sh`.
+- Tests: `items.txt`, `revive_hit.txt`, `item_save.py`, in `regfull.sh`. Published 2026-12-21 (itch.io, GitHub; ROM CRC32 `0e5241ad`).
 
 ## 2026-12-21: two crash reports on v1.0.2 (YouTube), both ours
 
