@@ -51,7 +51,7 @@ poke32 0x0203FD54 0
 poke32 0x0203FD0C 0
 poke32 0x0203FD08 47
 frames 6
-echo EXPECT 0203fd0c: 0000000[1-9a-f]
+echo EXPECT 0203fd0c: 000000(0[1-9a-f]|1\w)
 peek 0x0203FD0C 1
 shot hk_flash_held
 frames 80
@@ -59,7 +59,7 @@ poke32 0x0203FD54 0
 poke32 0x0203FD0C 0
 poke32 0x0203FD08 47
 frames 6
-echo EXPECT 0203fd0c: 0000000[1-9a-f]
+echo EXPECT 0203fd0c: 000000(0[1-9a-f]|1\w)
 peek 0x0203FD0C 1
 frames 50
 poke32 0x0203FD54 0

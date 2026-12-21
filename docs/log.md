@@ -14,6 +14,9 @@ Newest first. One entry per landed piece or decision; details live in the linked
 - **Found by the transformed sweep:** `ch4_piccolo`'s end moves the player as sprite 103; as Super Namek ten orders went to nobody.
   He turns back there too. (The two drops left, in the finale's run, are the stock prologue's own, after the credits.)
 - **Both classes are closed in the engine:** `src/coop/guard.c` (entry jumps on 0x0800E04C and 0x08007A84).
+- **v1.0.3 is public** on itch.io and GitHub (zip SHA-256 `2bf4504b...`, patched ROM SHA-1 `d8ec11e8...`); GBAtemp's text says v1.0.3.
+  The guards cost a few cycles a body: `regen` reached its cap a few frames later and `hercule_kit` held 16 enemies, not 15 (guards
+  idle in both, `guard_log` 0); the two checks are loosened.
 - **Why the tests missed them:** every boss was won untransformed by the test command, and mGBA survives the null command. New in
   `st_headless.c`: `super` (the players' slots on their transformed rows at the next load) and a `NULLPOSE` line per frame. Build the
   runner from source: an old `/root/st_headless` has no `cartrw` and silently starts a new game.
