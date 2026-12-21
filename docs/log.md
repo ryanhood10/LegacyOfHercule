@@ -8,6 +8,11 @@ Newest first. One entry per landed piece or decision; details live in the linked
 copy on macOS but succeeds on Windows, where the idle copy wrote 0 to `g_p2_remote` every frame and player 2 never
 joined (measured on mGBA 0.10.5). ROM unchanged.
 
+Published 2026-12-20 on itch.io and GitHub. Ryan's Mac retest (M2, simulated pad): everything passed, including a
+helper killed during fast-forward (dropped after 2.4 s). For the next release: the Mac launcher's retry line now reads
+"That didn't work. Trying the Mac's own Python ...", because it also prints with no internet or a full disk. Still
+needs a person: a physical controller on a Mac (and that it does not move player 1), sound, macOS's exact block text.
+
 ## 2026-12-20: v1.0.1 (two-player helper fixes from the Mac test)
 
 Ryan's Mac test (M2, macOS 26.5.2, simulated pad): `p2_input.lua` now drops a client that has been silent for 180
