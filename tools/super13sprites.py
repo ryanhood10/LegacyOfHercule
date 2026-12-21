@@ -3,9 +3,12 @@ ki-blast projectile frames and his dialogue portrait, emitted as C source compil
 Nothing from either ROM is committed: everything is derived at build time into build/gen.
 
 usage: super13sprites.py roms/log2.gba build/gen/super13_sprites_data.c --buu roms/buu.gba|none
-           [--preview-dir build/<dir>]
+           [--sheet roms/sheets/super13.png|none] [--preview-dir build/<dir>]
 
-The body (docs/sprites.md "Super Android 13"): Legendary Super Saiyan Broly from Buu's Fury (Buu record
+The body since 2026-12-21: the Super Android 13 cut from Buu's Fury, from the sheet ripped out of its prototype (64 x 64
+cells; SHEET below says which cell is which pose). Without the sheet file, the body he had until v1.0.4:
+
+The old body (docs/sprites.md "Super Android 13"): Legendary Super Saiyan Broly from Buu's Fury (Buu record
 28), a 64 px tall muscle giant twice a normal LoG2 fighter's height, converted to LoG2's record format
 with tools/buu2log2.py's converter and recoloured per body part, per frame, from geometry:
   * skin -> Super 13's blue skin ramp: the movie's royal blue (77 / 72 / 215), as the drawn portrait's, since 2026-11-13 (Ryan: the
@@ -267,6 +270,83 @@ def dress13(px, w, h, table, death=False):
 
 RAMPS = None
 
+# ---- the prototype's own Super Android 13 (docs/sprites.md "Super Android 13") --------------------------
+SHEET_TOP, SHEET_COLS = 32, 10
+SHEET_KEY = {(21, 242, 242), (21, 186, 186)}
+# his colours the plain nearest match gets wrong (it merges two greens and two browns, and turns the dark grey blue)
+SHEET_COL = {(0, 74, 0): 167, (0, 115, 0): 58, (0, 165, 0): 57, (0, 214, 0): 56, (41, 41, 41): 15, (57, 57, 57): 15,
+             (140, 74, 0): 112, (115, 57, 0): 35, (82, 49, 0): 113, (57, 33, 0): 113, (49, 16, 0): 1, (255, 214, 0): 40}
+# LoG2 group -> (down, up, side) cells; the sides face left, right is the same cell flipped. One tuple = all facings the same.
+SHEET_GROUPS = {
+    0: ((0, 1), (2, 2), (12, 12)),
+    1: ((3, 4, 5, 6), (7, 8, 10, 11), (12, 12, 13, 13)),
+    2: ((56, 45, 56, 45), (48, 48, 48, 48), (52, 52, 52, 52)),
+    3: ((56, 45, 45, 45), (48, 48, 48, 48), (52, 52, 52, 52)),
+    4: ((46, 46, 46, 46), (50, 50, 50, 50), (64, 64, 64, 64)),
+    5: ((14, 15, 16), (17, 18, 20), (21, 22, 23)),
+    6: ((24, 25, 26, 27), (28, 30, 31, 32), (33, 34, 35, 36)),
+    7: ((9, 19, 15, 46), (59, 69, 20, 2), (79, 89, 39, 49)),
+    8: ((76, 77, 78, 80), (82, 83, 84, 85), (87, 88, 88, 87)),
+    11: ((56, 45), (48, 48), (52, 52)),
+    12: (37, 38, 40, 41, 42, 43, 44, 40),
+    13: ((3, 4, 5, 6), (7, 8, 10, 11), (90, 91, 92, 93)),
+    18: ((14, 15, 15, 15, 15, 15, 15), (17, 18, 18, 18, 18, 18, 18), (21, 22, 22, 22, 22, 22, 22)),
+    20: ((56, 45, 45, 45), (48, 48, 48, 48), (52, 52, 52, 52)),
+    21: ((14, 15, 16), (17, 18, 20), (21, 22, 23)),
+    22: ((45, 47, 56), (48, 51, 60), (52, 54, 63)),
+    23: ((45, 56, 45, 56, 45, 46), (48, 50, 48, 50, 48, 50), (52, 64, 52, 64, 52, 64)),
+    24: (45, 56, 55, 47, 55, 47),
+    25: (45, 77, 83, 78, 47, 47, 46, 0),
+}
+
+
+def load_sheet(path):
+    from PIL import Image
+    im = Image.open(path).convert("RGB")
+    px, cache = im.load(), {}
+
+    def colour(c):
+        if c in SHEET_KEY:
+            return 0
+        if c not in cache:
+            cache[c] = SHEET_COL.get(c) or near(c)
+        return cache[c]
+
+    def cell(k):
+        x0, y0 = (k % SHEET_COLS) * 64, SHEET_TOP + (k // SHEET_COLS) * 64
+        return [[colour(px[x0 + x, y0 + y]) for x in range(64)] for y in range(64)]
+    return cell
+
+
+def build_sheet_record(conv, path):
+    """build_record's result from the sheet: every frame one 64 x 64 object at (-16, -48), as his old front views."""
+    cell, blobs = load_sheet(path), {}
+    header = bytearray(conv.t_header)
+    header[2] = GROUP_COUNT
+    for k in range(4):
+        header[0x0C + 16 * k:0x1C + 16 * k] = struct.pack("<iiii", *HURT_BOX)
+
+    def frame(k, d):
+        if k not in blobs:
+            raw = BL.tile_bytes(cell(k), 64, 64)
+            blobs[k] = (compress(raw), raw)
+        return (-16, -48, 64, 64, 0xC0002000 | (0x10000000 if d == 3 else 0)) + blobs[k]
+    groups = []
+    for gi in range(GROUP_COUNT):
+        spec = SHEET_GROUPS.get(gi)
+        if spec is None:
+            n = conv.t_counts[gi] if gi < len(conv.t_counts) else 0
+            if not n:
+                groups.append(None)
+                continue
+            spec = tuple(tuple(v[i % 2] for i in range(n)) for v in SHEET_GROUPS[0])
+        flat = not isinstance(spec[0], tuple)
+        groups.append([[frame(k, 0 if flat else d) for k in (spec if flat else spec[min(d, 2)])] for d in range(4)])
+    groups[BLANK_GROUP] = [[(0, 0, 8, 8, 0x00002000, compress(bytes(64)), bytes(64))] for _ in range(4)]
+    struct.pack_into("<H", header, 0, 0x1000)
+    header[3] = max(header[3], 0x18)
+    return header, groups
+
 
 class S13Converter(BL.Converter):
     """buu2log2's converter with Super 13's recolour instead of the plain nearest-colour map."""
@@ -492,6 +572,8 @@ def main():
     opt = lambda k: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else None   # noqa: E731
     buu_path = opt("--buu")
     pdir = opt("--preview-dir")
+    sheet = opt("--sheet")
+    sheet = sheet if sheet and os.path.exists(sheet) else None
     buu = open(buu_path, "rb").read() if buu_path and buu_path != "none" and os.path.exists(buu_path) else None
     sp = S.Sprites(rom)
     PAL = sp.pal
@@ -500,7 +582,7 @@ def main():
     groups = None
     if buu:
         conv = S13Converter(rom, buu, TEMPLATE)
-        header, groups = build_record(conv)
+        header, groups = build_sheet_record(conv, sheet) if sheet else build_record(conv)
         w.record(header, groups)
     else:
         w.fallback_record(rom, sp)
@@ -519,7 +601,7 @@ def main():
         preview(os.path.join(pdir, "super13_preview.png"), groups, proj, portrait, ref)
         preview(os.path.join(pdir, "super13_preview_x2.png"), groups, proj, portrait, ref, 2)
     nf = len({f[5] for g in groups if g for dirs in g for f in dirs}) if groups else 0
-    print(f"wrote {out_c}: Super 13 {'Buu record 28' if buu else 'fallback (Perfect Cell 30)'}, {nf} frame blobs, "
+    print(f"wrote {out_c}: Super 13 {'the prototype sheet' if buu and sheet else 'Buu record 28' if buu else 'fallback (Perfect Cell 30)'}, {nf} frame blobs, "
           f"{w.bytes} bytes, portrait {len(pblob)} bytes")
 
 

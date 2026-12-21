@@ -1,5 +1,10 @@
 # Changelog
 
+## Next version (not released yet)
+
+- Super Android 13 has a new look: the Super Android 13 that was cut from *Buu's Fury*, found in a prototype of that
+  game, with his own moves and his own death. He was a recoloured Broly before.
+
 ## v1.0.4 (2026-12-21)
 
 Fixes from a player's report. Your save from a save pad carries over. **Emulator savestates (quick saves) from an older

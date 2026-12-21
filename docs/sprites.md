@@ -668,6 +668,20 @@ Seen in play (headless and fork): walk in four facings, the A combo, the Kameham
 the ki pose (Burst, Ki Blast), hurt frames from 59.
 ## Super Android 13 (id 180, portrait 122; `tools/super13sprites.py`, 2026-10-19)
 
+**Since 2026-12-21 his body is the one Buu's Fury cut** (players' comments: the recoloured Broly below was not good).
+The retail Buu's Fury has only his scouter text; its prototypes (released 2024, Hidden Palace) have a full fight set.
+The sheet ripped from them (The Spriters Resource asset 225057, ripped by Jenova, sheet by TheRedHeadHenry, 640 x 736,
+the game's own colours, 64 x 64 cells from y 32, 10 a row, 94 frames) is `roms/sheets/super13.png` (ignored like the
+ROMs; Makefile `S13_SHEET`); without it the build falls back to the Broly body. `SHEET_GROUPS` maps cells to groups
+per facing (down, up, left; right = left flipped): idle 0-2 / 12, walk 3-6, 7-11, 12-13, ki thrusts 14-16, 17-20,
+21-23 (groups 5, 21), swings 24-36 (6), 9 / 19, 59 / 69, 79 / 89 (7), the spin kick 76-88 (8), the dash punch 90-93
+(13), hurt 45 / 56, 48, 52 (2, 3, 11, 20), the lift 45-47, 48-51, 52-54 and throw 56 / 60 / 63 (22), his death 37-44
+(his face torn, wires out: 12), the nova a spin through 77 / 83 / 78 (25). Every frame is one 64 x 64 object at
+(-16, -48), as Broly's front views were; the hurt box is unchanged. `SHEET_COL` fixes the colours the plain nearest
+match merges (two greens, two browns, the dark grey). No portrait exists in either game; 122 stays.
+
+The old body, kept as the fallback:
+
 The post-game boss (`docs/story.md` 4i): royal blue skin and orange hair as the movie's (since 2026-11-13; it was pale blue with white hair), huge muscles, red-brown trousers, much
 larger than a normal fighter. Neither ROM has him (`docs/sprites.md` "Buu's Fury": no Super 13; the Buu's Fury prototypes released in 2024 do, a full fight set, sheet at spriters-resource.com asset 225057), so the
 body is **Legendary Super Saiyan Broly from Buu's Fury (Buu record 28)**: a 64 px tall muscle giant (a LoG2

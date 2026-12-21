@@ -2,6 +2,13 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-21: Super Android 13's new body, the one Buu's Fury cut
+
+- Players' comments: our Super 13 (Buu's Fury Broly recoloured) was not good. The Buu's Fury prototypes have the real one;
+  his sheet (`roms/sheets/super13.png`, Makefile `S13_SHEET`) is converted by `super13sprites.py` `build_sheet_record`
+  (`docs/sprites.md` "Super Android 13"). Same moves, timing and hurt box; `super13.txt` and `arctic_summit.txt` run
+  through on it. Not released yet. Recording material for a video: `F:\DBZYoutube\SuperAndroid13`.
+
 ## 2026-12-21: infinite capsules, and enemies that chase but never hit (YouTube), both ours; v1.0.4
 
 - **Capsules never ran out.** The Items page's use step (`0x0800463A`, in no Ghidra function, so the 9-slot move missed it) lowered

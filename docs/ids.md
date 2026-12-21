@@ -187,7 +187,7 @@ sprite 72) for Roshi's gym.
 | 176 | haloed Goku (dead after the Cell Games), display row 26 | `tools/halosprites.py` | `HALO_GOKU_SPRITE` |
 | 177 | haloed Super Saiyan Goku, display row 27 | `tools/halosprites.py` | `HALO_SSJ_SPRITE` |
 | 178-179 | free (the hercule-beam session's allocation, unused) | | |
-| 180 | Super Android 13 (Buu's Fury Broly recoloured; Perfect Cell's groups as a stand-in with `BUU=0`) | `tools/super13sprites.py` | `S13_SPRITE` |
+| 180 | Super Android 13 (the cut Buu's Fury Super 13 from the prototype sheet `roms/sheets/super13.png`, `S13_SHEET`, since 2026-12-21; without the sheet Buu's Fury Broly recoloured; Perfect Cell's groups as a stand-in with `BUU=0`) | `tools/super13sprites.py` | `S13_SPRITE` |
 | 181-184 | Super 13's allocation, unused | | |
 | 235-244 | the tournament's player-layout LoG2 bodies (`tourney.h` `TS_P_*`): 235 Yamcha (156), 236 Tien (121), 237 Frieza (48), 238 Mecha Frieza (49 + 48's attacks), 239 Tao (50), 240 Android 13 (`a13_record`'s frames rebuilt), 241 Android 17 (9), 242 Android 18 (11), 243 Perfect Cell (30, 64 x 64), 244 Cooler (34, 64 x 64) | `tools/tnyplayables.py` (`TNY_ART`) | `TNY_PLAY_SPRITES` |
 | 245, 246 | the mother dinosaur, her babies: King Triceratops (127) and a triceratops (125) recoloured (`tools/dinosprites.py`, `data/story/ch4_eggs.*`); her dialogue portrait 173 ("Portraits") | | |

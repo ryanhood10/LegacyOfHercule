@@ -347,6 +347,8 @@ you played alone or with two players.
 
 - Art imported from *Dragon Ball Z: Buu's Fury* (Webfoot Technologies / Atari): the tournament's Buu's Fury fighters,
   old Hercule, Broly, the Saiyan ship, Papaya Island's maps and more.
+- Super Android 13 is the one cut from *Buu's Fury*, found in its prototype: ripped by Jenova, sheet by TheRedHeadHenry
+  (The Spriters Resource).
 - Some dialogue portraits are digitized from stills of the anime.
 - Some animation frames were drawn with PixelLab.
 - Thanks to the tools players use with it: mGBA, Rom Patcher JS (Marc Robledo), Flips, Parsec, pygame and pynput.

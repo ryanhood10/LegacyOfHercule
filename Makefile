@@ -63,6 +63,8 @@ HALO_SSJ_SPRITE ?= 177
 # S13_SPRITE / S13_PORTRAIT: Super Android 13, the post-game boss (tools/super13sprites.py: Buu's Fury Broly recoloured,
 # Perfect Cell's groups as a stand-in with BUU=0; his ki orbs; Android 16's portrait made Super 13); src/coop/super13.c
 S13_SPRITE ?= 180
+# his body: the prototype Buu's Fury sheet when present (roms/, never committed), else Broly recoloured
+S13_SHEET ?= roms/sheets/super13.png
 S13_PORTRAIT ?= 122
 # OLD_HERCULE_PORTRAIT: the future timeline's old Hercule (Buu's Fury's Hercule portrait, tools/oldherculeportrait.py)
 OLD_HERCULE_PORTRAIT ?= 126
@@ -265,8 +267,8 @@ $(BUILD)/obj/ssj2_sprites_data.o: $(BUILD)/gen/ssj2_sprites_data.c src/coop/rom.
 	$(CC) $(CFLAGS) -Isrc/coop -c $< -o $@
 
 # Super Android 13 (sprite, ki orbs, dialogue portrait) for the post-game (never committed); preview beside it
-$(BUILD)/gen/super13_sprites_data.c: tools/super13sprites.py tools/drawnportraits.py tools/portraitstills.py $(wildcard roms/stills/*.png) tools/buu2log2.py tools/buu_sprites.py tools/sprites.py tools/mapchunks.py $(ROM) $(if $(filter 1,$(BUU)),$(BUU_ROM))
-	$(PYTHON) tools/super13sprites.py $(ROM) $@ --buu $(if $(filter 1,$(BUU)),$(BUU_ROM),none) --preview-dir $(BUILD)
+$(BUILD)/gen/super13_sprites_data.c: tools/super13sprites.py tools/drawnportraits.py tools/portraitstills.py $(wildcard roms/stills/*.png) tools/buu2log2.py tools/buu_sprites.py tools/sprites.py tools/mapchunks.py $(ROM) $(if $(filter 1,$(BUU)),$(BUU_ROM)) $(wildcard $(S13_SHEET))
+	$(PYTHON) tools/super13sprites.py $(ROM) $@ --buu $(if $(filter 1,$(BUU)),$(BUU_ROM),none) --sheet $(S13_SHEET) --preview-dir $(BUILD)
 
 $(BUILD)/obj/super13_sprites_data.o: $(BUILD)/gen/super13_sprites_data.c src/coop/rom.h
 	@mkdir -p $(BUILD)/obj
