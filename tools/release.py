@@ -57,6 +57,7 @@ if [ -z "$PY" ]; then
     echo "Installing pygame (it reads the controller) with $p ..."
     "$p" -m pip install --user --force-reinstall --only-binary :all: pygame
     if works "$p"; then PY="$p"; break; fi
+    [ "$p" = python3 ] && echo "That's OK, trying the Mac's own Python ..."
   done
 fi
 if [ -z "$PY" ]; then

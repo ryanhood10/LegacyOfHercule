@@ -1,4 +1,4 @@
-# The Legacy of Hercule (v1.0.1)
+# The Legacy of Hercule (v1.0.2)
 
 A free fan mod of *Dragon Ball Z: The Legacy of Goku II* for the Game Boy Advance. It adds a second player,
 makes Hercule playable, and adds new chapters, bosses and side modes.
@@ -7,7 +7,7 @@ This zip holds a patch, not a game. You need your own copy of the original game 
 
 In the zip:
 
-- `legacy-of-hercule-v1.0.1.bps`: the patch
+- `legacy-of-hercule-v1.0.2.bps`: the patch
 - `README.md`: this manual; `CHANGELOG.md`: what changed; `CHECKSUMS.txt`: the checksums of the original game, the
   patch and the patched game
 - `two-player/`: player 2's files: `p2_input.lua` (the mGBA script), `p2_keys.py` and `Player2-Windows.bat` (Windows),
@@ -119,7 +119,8 @@ Both helpers need Python 3.
 2. Install Python 3 from python.org. In the installer, tick "Add python.exe to PATH".
 3. Open the patched game in mGBA.
 4. In mGBA: **Tools > Scripting...**, then in that window **File > Load script**, and pick `p2_input.lua`.
-   The window should say `p2_input: listening on 7777`.
+   The window should say `p2_input: listening on 7777`. Load it only once; to load it again, choose **File > Reset**
+   in that window first.
 5. Double-click `Player2-Windows.bat` (in the `two-player` folder). Or, by hand: open a Command Prompt in that folder
    (in File Explorer, type `cmd` in the address bar and press Enter), then type:
 
@@ -155,8 +156,9 @@ report it (section 11).
 6. Player 1 on the keyboard only: in **mGBA > Preferences... > Controllers** (the menu bar at the top of the
    screen), if a gamepad is chosen there, set it to
    none. Otherwise the controller moves player 1 too.
-7. **Tools > Scripting...**, then **File > Load script**, and pick `p2_input.lua`. The window should say
-   `p2_input: listening on 7777`.
+7. **Tools > Scripting...**. Click the Scripting window, then choose **File > Load script...** in the menu bar at the
+   top of the screen, and pick `p2_input.lua`. The window should say `p2_input: listening on 7777`. Load it only once;
+   to load it again, choose **File > Reset** first.
 8. In Terminal, type `bash ` (with a space), drag `Player2-Mac.command` from the `two-player` folder onto the
    window, and press Return. Don't double-click the file: macOS blocks downloaded scripts. The first time it installs
    pygame. Leave it open. It says `connected to mGBA`; press a button on the controller and it says

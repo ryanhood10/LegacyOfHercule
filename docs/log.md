@@ -2,6 +2,12 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-20: v1.0.2 built (script loaded twice)
+
+`p2_input.lua` refuses a second copy (`_G.p2_input_loaded`, cleared by File > Reset). `socket.bind` fails for the second
+copy on macOS but succeeds on Windows, where the idle copy wrote 0 to `g_p2_remote` every frame and player 2 never
+joined (measured on mGBA 0.10.5). ROM unchanged.
+
 ## 2026-12-20: v1.0.1 (two-player helper fixes from the Mac test)
 
 Ryan's Mac test (M2, macOS 26.5.2, simulated pad): `p2_input.lua` now drops a client that has been silent for 180

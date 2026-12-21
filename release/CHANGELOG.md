@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.2 (2026-12-20)
+
+A small fix for two players. The game itself has not changed, so saves and savestates carry over.
+
+- Loading `p2_input.lua` twice now shows a clear message. Before, on Windows, the second copy silently kept player 2
+  out; on a Mac it showed a confusing error. If it happens: File > Reset in the Scripting window, then load it once.
+- The Mac launcher says so when it moves on to the Mac's own Python.
+
 ## v1.0.1 (2026-12-20)
 
 Fixes for two players, mostly on a Mac. The game itself has not changed: the patched ROM is the same as v1.0's, so

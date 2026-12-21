@@ -26,7 +26,14 @@ REMOTE_ADDR = REMOTE_ADDR or readSymbol() or 0x0203FF00
 
 local latest = 0
 local connected = false
-local server = socket.bind(LISTEN, PORT)
+-- Only one copy may run: macOS refuses the port to a second one, but Windows shares it, and the idle copy would then
+-- clear player 2's buttons every frame. File > Reset clears _G, so the script loads again after it.
+local server = not _G.p2_input_loaded and socket.bind(LISTEN, PORT) or nil
+if not server then
+  console:error("p2_input: already loaded, or port " .. PORT .. " is busy. In this window choose File > Reset, then load it again.")
+  return
+end
+_G.p2_input_loaded = true
 local client = nil
 
 -- The helpers send at least 20 times a second, so silence means the helper is gone. mGBA does not always report a
