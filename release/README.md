@@ -118,8 +118,8 @@ Both helpers need Python 3.
 3. Open the patched game in mGBA.
 4. In mGBA: **Tools > Scripting...**, then in that window **File > Load script**, and pick `p2_input.lua`.
    The window should say `p2_input: listening on 7777`.
-5. Open a Command Prompt in the folder with the files (in File Explorer, type `cmd` in the address bar and press
-   Enter), then type:
+5. Double-click `Player2-Windows.bat` (in the `two-player` folder). Or, by hand: open a Command Prompt in that folder
+   (in File Explorer, type `cmd` in the address bar and press Enter), then type:
 
    ```
    python p2_keys.py
