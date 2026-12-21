@@ -89,6 +89,8 @@ R3_ARG_JUMPS = {0x080104C0}   # BossHealthBar_Create(mem, entity, lo, hi): hi ar
 
 ENTRY_JUMPS = [
     (0x0801EEFC, "input_poll_hook"),         # Input_Poll
+    (0x0800E04C, "cmd_queue_hook"),          # Cmd_Queue: a script command for a body that is not there is dropped (guard.c)
+    (0x08007A84, "body_visible_hook"),       # a body's on-screen test: a pose its record lacks becomes the idle one (guard.c)
     (0x0800233E, "status_tabs_hook"),        # pause-menu tab strip: tab images by distance, at most 8 tabs (krillin.c)
     (0x080069A4, "entity_list_update_hook"), # EntityList_Update
     (0x0800BDCC, "portrait_get_hook"),      # text portraits: speaker 1 is the story's lead when someone else plays (companion.c)

@@ -923,7 +923,6 @@ sequence ch1_trunks_talk
         WalkToPosition 128, 352, 440
         SetEntityFacing 128, 1
         WalkToPosition 0, 376, 456
-        SetEntityFacing 76, 1
         SetEntityFacing 121, 1
         SetEntityFacing 0, 1
         SetEntityFacing 23, 1
@@ -961,7 +960,6 @@ sequence ch1_trunks_talk
         SetEntityFacing 107, 2
         BeginCommandBatch
         SetEntityAnimation 0, 4
-        SetEntityAnimation 76, 4
         SetEntityAnimation 121, 4
         SetEntityAnimation 156, 4
         CommitCommandBatch

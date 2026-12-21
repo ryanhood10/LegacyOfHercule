@@ -148,13 +148,46 @@ static void aside_frame(void) {
     aside_sig = sig;
 }
 
+// A body on a pose its record lacks (a null descriptor for its facing: the draw overwrites the heap, src/coop/wrap.c), once per
+// body, pose and facing in a row: "NULLPOSE". Always on: it is a bug whether or not this run crashes.
+static void null_pose_frame(void) {
+    static unsigned last;
+    unsigned cnt = r32(0x03001124);
+    for (unsigned i = 0; i < cnt && i < 64; i++) {
+        unsigned e = r32(0x03001128 + 4 * i), rec, dirs, face;
+        if (e < 0x02000000 || e >= 0x02040000) continue;
+        rec = r32(e + 0x48); dirs = r32(e + 0x4C); face = r32(e + 0x10) & 0xFF;
+        if (rec < 0x08000000 || rec >= 0x0A000000 || dirs < rec + 0x4C || dirs >= rec + 0x4C + 16 * 32 || face > 3) continue;
+        if (r32(dirs + 4 * face) >= 0x08000000) continue;
+        unsigned sig = e ^ dirs * 7 ^ face;
+        if (sig == last) continue;
+        last = sig;
+        printf("NULLPOSE frame %lu ent %u %08x rec %08x groups %u group %u facing %u%s\n", frame_no, i, e, rec, r32(rec) >> 16 & 0xFF,
+               (dirs - rec - 0x4C) / 16, face, e == r32(0x0203FF08) ? " (player 2)" : "");
+    }
+}
+
 static void run_frames(int n) {
     for (int i = 0; i < n; i++) {
         if (p2_on) w16(0x0203FF00, 0x8000 | (p2_word & 0x3FF));
         core->runFrame(core);
         frame_no++;
         perf_frame_end();
+        null_pose_frame();
         if (aside_watch) aside_frame();
+    }
+}
+
+// super: player 1's (and player 2's) party slot on its transformed display row, when it has one, with energy to last: the next
+// map load brings him in like that, as a player who transformed before a scene is (v1.0.2 crashed at Gingertown so).
+static void go_super(void) {
+    unsigned rows = r32(0x08001954), slot[2] = { r8(0x0203F000), r32(0x0203FF08) ? r8(0x0203FF84) : 0xFF };
+    for (int i = 0; i < 2; i++) {
+        if (slot[i] > 8) continue;
+        unsigned c = 0x0203F00C + slot[i] * 0x1C, row = r8(c + 8), up = r8(rows + row * 0x14 + 4);
+        if ((r8(rows + row * 0x14) & 1) || !(r8(rows + up * 0x14) & 1)) continue;
+        w8(c + 8, up); w16(c + 4, 900); w16(c + 6, 900);
+        printf("super: player %d slot %u row %u -> %u\n", i + 1, slot[i], row, up);
     }
 }
 
@@ -518,6 +551,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(c, "deref")) { set_var(tok[1], r32(num(tok[2]))); printf("deref %s = %08x\n", tok[1], r32(num(tok[2]))); }
         else if (!strcmp(c, "keys")) core->setKeys(core, num(tok[1]));
         else if (!strcmp(c, "map")) print_map();
+        else if (!strcmp(c, "super")) go_super();
         else if (!strcmp(c, "ents")) {      // the entity list (0x03001120: count +4, items +8)
             unsigned cnt = r32(0x03001124);
             printf("entities %u\n", cnt);

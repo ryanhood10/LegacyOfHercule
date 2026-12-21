@@ -15,6 +15,9 @@ Art is generated at build time from the two ROMs; nothing from a ROM is committe
 
 ## 1. Which body has which cutscene pose (groups; a missing group is a crash)
 
+**Since v1.0.3 the engine is guarded** (`src/coop/guard.c`): a missing pose shows the idle one instead of crashing. Still do not
+ask for one: it looks wrong, and `guard_log` / the runner's `NULLPOSE` line count it as a fault.
+
 **The rule first** (`docs/cutscenes.md` 5 "Traps"): an animation whose group the record lacks reads a null descriptor,
 overwrites the heap and crashes later. A group number at or past the record's count reads whatever follows the record.
 The low animation numbers play the group of the same number: known from the code for 0 idle, 1 walk, 5 ki pose, 13

@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.0.3 (2026-12-21)
+
+Crash fixes in the story, for one and two players. Your save from a save pad carries over. **Emulator savestates (quick
+saves) from an older version do not:** load the game from its own save after updating.
+
+- Fixed: the game crashed after the first fight with Cell if Piccolo won it as Super Namek. The scene on Android 17's
+  island had the same mistake.
+- Fixed: a bad command when Goku lands on Earth, which could crash the game on some emulators.
+- The game no longer crashes when a scene asks a character for a pose they don't have, or moves someone who isn't there.
+- The Mac helper's message is clearer when it has to try the Mac's own Python.
+
 ## v1.0.2 (2026-12-20)
 
 A small fix for two players. The game itself has not changed, so saves and savestates carry over.

@@ -2,6 +2,20 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-21: two crash reports on v1.0.2 (YouTube), both ours
+
+- **"Crashing after I beat Cell with Piccolo" (Gingertown).** Reproduced every time the fight is won as Super Namek (sprite 104):
+  the scene after it makes him go Super (`SetEntityAnimation 0, 35`, ours, 2026-11-08), whose pose group 9 the record 104 lacks; a
+  null descriptor overwrote the heap. He now turns back in the scene's opening fade; `a16_island`'s power-up had the same hole
+  and checks `PushActiveCharIsTransformed`, as the other scenes did.
+- **"Crashes when Goku arrives on Earth".** Not reproduced in mGBA. The landing posed Krillin's actor 76, who has not stood there
+  since 2026-11-05: `Cmd_Queue` (0x0800E04C) walked a null entity through BIOS reads (0x150, then 0xE55EC006 on mGBA) and wrote
+  there. What BIOS reads return differs by emulator, so this is the likely cause, not a proven one. The step is gone.
+- **Both classes are closed in the engine:** `src/coop/guard.c` (entry jumps on 0x0800E04C and 0x08007A84).
+- **Why the tests missed them:** every boss was won untransformed by the test command, and mGBA survives the null command. New in
+  `st_headless.c`: `super` (the players' slots on their transformed rows at the next load) and a `NULLPOSE` line per frame. Build the
+  runner from source: an old `/root/st_headless` has no `cartrw` and silently starts a new game.
+
 ## 2026-12-20: v1.0.2 built (script loaded twice)
 
 `p2_input.lua` refuses a second copy (`_G.p2_input_loaded`, cleared by File > Reset). `socket.bind` fails for the second

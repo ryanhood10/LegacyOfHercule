@@ -366,6 +366,7 @@ sequence ch5_gingertown_end
         AddEXP 12000
         SetPlayerVisible 0
         FadeOut 60
+        SetCharacterTransformation 1, 103 ; won as Super Namek: back to base in the dark (his sprite 104 has no power-up pose, and he goes Super below)
         PanCameraToPosition 128, 168, 10
         SetEntityPositionInstant 28, 208, 224
         SetEntityPositionInstant 0, 312, 224

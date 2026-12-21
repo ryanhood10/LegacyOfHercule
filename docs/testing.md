@@ -142,6 +142,13 @@ movement, a warp to the town's save pad, a save, `reset`, the Select Game load, 
 `cartout` does not work on this libmgba (its `savedataClone` reads the wrong slot of the core struct); use `cartrw`.
 Rebuild the runner after pulling (`gcc ... tools/headless/st_headless.c`, the command at the top of the file).
 
+## Transformed players (headless, 2026-12-21)
+
+`super` puts player 1's and player 2's slots on their transformed display row (when they have one) with 900 EP, taken at the next map
+load: put it before a story warp to play the scene as someone who transformed first. The runner prints `NULLPOSE` when a listed body
+stands on a pose its record lacks, and `peek guard_log` (address in `coop.sym`) counts commands dropped and poses replaced by
+`src/coop/guard.c`: both should stay 0 in our scenes.
+
 ## Story chain (headless, 2026-12-19, `tools/headless/chain.py`)
 
 A new game played forward chapter by chapter on the play ROM (one player) and on a `FILM_BOT=1` build (two players), each stage

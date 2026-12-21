@@ -300,9 +300,15 @@ sequence a16_island_half
         PlayMusic 35                    ; Hercule cowers on a knee (he stays down until Goku comes); everyone looks at Piccolo
         SetEntityFacing 11, 2
         CoopCall 37, 1, 0, 28            ; (Ryan, 2026-11-08: "when he attacked he wasnt super anymore") he goes Super first, the stock transformation with the charge
-        CoopCall 37, 7, 0, 4             ; beside it, and fires as his own form (row 7, sprite 104); Cell's blow knocks him out of it (flag 8)
+        PushActiveCharIsTransformed      ; beside it, and fires as his own form (row 7, sprite 104); Cell's blow knocks him out of it (flag 8);
+        JumpIfFalse P1                   ; a long charge when he came as a Super Namek already (104 has no power-up pose: it crashed)
+        CoopCall 37, 7, 100, 2
+        Jump P2
+      P1:
+        CoopCall 37, 7, 0, 4
         SetEntityAnimation 0, 35
         CoopCall 37, 7, -1, 0
+      P2:
         SetCharacterTransformation 1, 104
         WhiteFlash 12
         CoopCall 37, 8, 1, 3
