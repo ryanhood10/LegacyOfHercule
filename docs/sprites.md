@@ -669,7 +669,7 @@ the ki pose (Burst, Ki Blast), hurt frames from 59.
 ## Super Android 13 (id 180, portrait 122; `tools/super13sprites.py`, 2026-10-19)
 
 The post-game boss (`docs/story.md` 4i): royal blue skin and orange hair as the movie's (since 2026-11-13; it was pale blue with white hair), huge muscles, red-brown trousers, much
-larger than a normal fighter. Neither ROM has him (`docs/sprites.md` "Buu's Fury": no Super 13), so the
+larger than a normal fighter. Neither ROM has him (`docs/sprites.md` "Buu's Fury": no Super 13; the Buu's Fury prototypes released in 2024 do, a full fight set, sheet at spriters-resource.com asset 225057), so the
 body is **Legendary Super Saiyan Broly from Buu's Fury (Buu record 28)**: a 64 px tall muscle giant (a LoG2
 fighter is about 32 px; Perfect Cell 30 about 40), frames 32x64 / 64x64, with a full fight set and the
 cutscene poses his specials need. `tools/super13sprites.py` converts it with `buu2log2`'s converter
