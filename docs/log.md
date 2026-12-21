@@ -2,6 +2,14 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-20: v1.0.1 (two-player helper fixes from the Mac test)
+
+Ryan's Mac test (M2, macOS 26.5.2, simulated pad): `p2_input.lua` now drops a client that has been silent for 180
+frames and 3 s (mGBA on macOS leaves a closed socket in CLOSE_WAIT and never reports it); the Mac launcher checks
+`pygame._sdl2.controller`, reinstalls over a broken pygame and falls back to `/usr/bin/python3`; `tools/release.py`
+marks zip entries as Unix so the mode bits count. Tested on Windows mGBA 0.10.5 (8 join / leave / silent cases). The
+ROM is unchanged (SHA-1 c950c6d7...).
+
 ## 2026-12-20: v1.0 built
 
 The release tests (`rel-tests`: `release_smoke.py`, `chain.py` playing a new game forward chapter by chapter, saving and

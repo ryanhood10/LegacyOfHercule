@@ -41,11 +41,29 @@ pause
 """
 
 COMMAND = """#!/bin/bash
-# Player 2 on a Mac: double-click (the first time: right-click > Open). Leave the window open while you play.
-cd "$(dirname "$0")"
+# Player 2 on a Mac. In Terminal: type "bash " (with a space), drag this file onto the window, press Return.
+# (macOS usually blocks a double-click on a downloaded script.) Leave the window open while you play.
+cd "$(dirname "$0")" || exit 1
 echo "First, in mGBA: Tools > Scripting..., File > Load script, pick p2_input.lua (this folder)."
-python3 -c "import pygame" 2>/dev/null || python3 -m pip install --user pygame
-python3 -u p2_pad.py "$@"
+# A half-finished install can still "import pygame", so check the part we use. Homebrew's Python refuses pip
+# installs, so the Mac's own Python is the second choice.
+works() { "$1" -c "from pygame._sdl2 import controller" >/dev/null 2>&1; }
+PY=""
+for p in python3 /usr/bin/python3; do
+  if works "$p"; then PY="$p"; break; fi
+done
+if [ -z "$PY" ]; then
+  for p in python3 /usr/bin/python3; do
+    echo "Installing pygame (it reads the controller) with $p ..."
+    "$p" -m pip install --user --force-reinstall --only-binary :all: pygame
+    if works "$p"; then PY="$p"; break; fi
+  done
+fi
+if [ -z "$PY" ]; then
+  echo "pygame did not install. Read the message above (a full disk? no Python 3?), then run this again."
+  exit 1
+fi
+"$PY" -u p2_pad.py "$@"
 """
 
 
@@ -98,8 +116,8 @@ def main():
             for fn in sorted(files):
                 full = os.path.join(dp, fn)
                 info = zipfile.ZipInfo.from_file(full, os.path.join(name, os.path.relpath(full, folder)))
-                if fn.endswith(".command"):
-                    info.external_attr = 0o100755 << 16           # executable on macOS
+                info.create_system = 3                            # Unix, or macOS ignores the mode bits below
+                info.external_attr = (0o100755 if fn.endswith(".command") else 0o100644) << 16
                 with open(full, "rb") as fh:
                     z.writestr(info, fh.read(), zipfile.ZIP_DEFLATED)
     # nothing ROM-like went in

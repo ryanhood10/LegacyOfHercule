@@ -1,4 +1,4 @@
-# The Legacy of Hercule (v1.0)
+# The Legacy of Hercule (v1.0.1)
 
 A free fan mod of *Dragon Ball Z: The Legacy of Goku II* for the Game Boy Advance. It adds a second player,
 makes Hercule playable, and adds new chapters, bosses and side modes.
@@ -7,7 +7,7 @@ This zip holds a patch, not a game. You need your own copy of the original game 
 
 In the zip:
 
-- `legacy-of-hercule-v1.0.bps`: the patch
+- `legacy-of-hercule-v1.0.1.bps`: the patch
 - `README.md`: this manual; `CHANGELOG.md`: what changed; `CHECKSUMS.txt`: the checksums of the original game, the
   patch and the patched game
 - `two-player/`: player 2's files: `p2_input.lua` (the mGBA script), `p2_keys.py` and `Player2-Windows.bat` (Windows),
@@ -84,6 +84,8 @@ legacy-of-hercule.bps     (the patch from this zip, renamed)
 
 Then open `legacy-of-hercule.gba`.
 
+Your browser may save the patched game to Downloads as `... (patched).gba`; rename it.
+
 **Give the patched game its own name** (for example `legacy-of-hercule.gba`), not the original game's name. Your
 emulator names the save file after the game, and this mod stores its save differently: **do not load a save from
 the original Legacy of Goku II.** Start a new game.
@@ -130,7 +132,7 @@ Both helpers need Python 3.
    controller to press a button becomes player 2's.
 7. Back in mGBA, load or start a game and answer **B: 2 Players**.
 
-Player 1 uses mGBA's keyboard keys, or the controller chosen in mGBA's **Settings > Controllers**. mGBA reads only
+Player 1 uses mGBA's keyboard keys, or the controller chosen in mGBA's **Tools > Settings > Controllers**. mGBA reads only
 that one controller, so the two players' controllers never mix. Player 2's keys work while mGBA has the focus.
 
 Options for `p2_keys.py`: `--swap-ab` swaps the controller's A and B (see section 6), `--pad none` turns
@@ -138,37 +140,37 @@ controllers off (keyboard only), `--pad 1` picks controller number 1.
 
 ### On a Mac
 
-Two players on a Mac is new in v1.0 and has not been played through yet. If something here does not work, please
+Two players on a Mac is new. It has been run on an M2 Mac with a simulated controller, but nobody has played through
+it with a real one yet. If something here does not work, please
 report it (section 11).
 
 1. Install mGBA (0.10 or newer) for macOS from mgba.io. If macOS blocks it the first time: right-click mGBA, then
    Open.
 2. Python 3: open Terminal and type `python3 --version`. If it offers to install the developer tools, say yes.
-3. Install pygame. In Terminal:
-
-   ```
-   python3 -m pip install --user pygame
-   ```
+3. Python also needs pygame, which reads the controller. The helper in step 8 installs it for you.
 
 4. Player 2 needs a controller (Xbox, PlayStation or Switch Pro, by USB or Bluetooth). Player 1 plays on the
    keyboard.
 5. Open the patched game in mGBA.
-6. Player 1 on the keyboard only: in **mGBA > Settings > Controllers**, if a gamepad is chosen there, set it to
+6. Player 1 on the keyboard only: in **mGBA > Preferences... > Controllers** (the menu bar at the top of the
+   screen), if a gamepad is chosen there, set it to
    none. Otherwise the controller moves player 1 too.
 7. **Tools > Scripting...**, then **File > Load script**, and pick `p2_input.lua`. The window should say
    `p2_input: listening on 7777`.
 8. In Terminal, type `bash ` (with a space), drag `Player2-Mac.command` from the `two-player` folder onto the
-   window, and press Return. It installs pygame if it is missing and starts the helper; leave it open.
-   Or, by hand: type `cd ` (with a space), drag the folder with the files onto the Terminal window, and press
-   Return. Then:
+   window, and press Return. Don't double-click the file: macOS blocks downloaded scripts. The first time it installs
+   pygame. Leave it open. It says `connected to mGBA`; press a button on the controller and it says
+   `player 2's controller: ...`.
+
+   If pygame won't install, or you use Homebrew's Python, use the Mac's own Python: type `cd ` (with a space), drag
+   the `two-player` folder onto the window, press Return, then:
 
    ```
-   python3 p2_pad.py --list
-   python3 p2_pad.py
+   /usr/bin/python3 -m pip install --user pygame
+   /usr/bin/python3 p2_pad.py
    ```
 
-   The first line should name your controller. The second keeps running: leave it open. It says
-   `connected to mGBA`; press a button on the controller and it says `player 2's controller: ...`.
+   `p2_pad.py --list` names the controllers it can see.
 9. Back in mGBA, load or start a game and answer **B: 2 Players**.
 
 **Player 2 on the same keyboard instead of a controller (optional).** Install pynput
@@ -185,7 +187,7 @@ streams the host's screen to them and sends their controller back.
 
 1. The host sets up two players as above (Windows: `p2_keys.py`).
 2. The friend connects to the host in Parsec. In Parsec, the host allows the guest's gamepad (and keyboard) input.
-3. In mGBA, the host chooses their own controller as player 1's (Settings > Controllers), or plays on the keyboard.
+3. In mGBA, the host chooses their own controller as player 1's (Tools > Settings > Controllers), or plays on the keyboard.
 4. The friend presses a button on their controller. It reaches the host as an Xbox controller, so the helper takes
    it as player 2's. The friend's I J K L keys work too.
 
@@ -209,7 +211,7 @@ The controller's buttons go by position, as on a GBA (the right-hand button is A
 start the helper with `--swap-ab`.
 
 **Player 1** uses mGBA's keys (by default arrows to move, X = A, Z = B, A = L, S = R, Enter = Start,
-Backspace = Select; change them in Settings > Controllers) or a controller.
+Backspace = Select; change them in Tools > Settings > Keyboard, or mGBA > Preferences... > Keyboard on a Mac) or a controller.
 
 **What the buttons do**
 

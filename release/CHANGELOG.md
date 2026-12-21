@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.0.1 (2026-12-20)
+
+Fixes for two players, mostly on a Mac. The game itself has not changed: the patched ROM is the same as v1.0's, so
+saves and savestates carry over. If you play alone, there is nothing to update.
+
+- Player 2 now always leaves a few seconds after their helper closes. On a Mac they stayed, still holding their last
+  buttons.
+- `Player2-Mac.command` recovers from a failed pygame install, and uses the Mac's own Python when Homebrew's refuses.
+- Clearer steps for the Mac in the manual.
+
 ## v1.0 (2026-12)
 
 The first public release. Compared with the original *Dragon Ball Z: The Legacy of Goku II* (USA):
