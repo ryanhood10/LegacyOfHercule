@@ -16,6 +16,12 @@ posts, each pointing to itch.io.
 
 ---
 
+## The USA ROM line (Ryan, 2026-12-20: every post must say it)
+
+Near the top of every post, page and video description:
+
+> **You need the USA version of the ROM.** The patch only works on *Dragon Ball Z: The Legacy of Goku II* (USA). European and other versions will not work. Bring your own copy; no ROM is included or linked.
+
 ## The how-to-play text (added 2026-12-20)
 
 The live itch.io page and GitHub README carry a full guide (install, 1 player, 2 players, online, controls, tips,
@@ -276,7 +282,7 @@ play as Hercule*. Use the same body without the technical paragraph.
 
 **Making-of video description:** add near the top.
 
-> ▶ Play it: The Legacy of Hercule v1.0 (free patch, bring your own ROM): [ITCH_URL]
+> ▶ Play it: The Legacy of Hercule v1.0 (free patch, needs your own USA version ROM): [ITCH_URL]
 
 **Pinned comment**
 
