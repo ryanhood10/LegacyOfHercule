@@ -321,6 +321,8 @@ the place.
 - Alone, characters who would be player 2 are left out of most scenes.
 - mGBA savestates (quick saves) only work with the same version of the patch. After an update, use the game's own
   save from a save pad.
+- **When you update,** give the new ROM the same name as the old one, in the same folder. The emulator finds your save by
+  that name; if your save seems gone, the names differ.
 - Player 2's helper must stay open while you play. If it closes, player 2 leaves after a few seconds; start it again
   and they come back.
 

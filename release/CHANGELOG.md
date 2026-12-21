@@ -3,7 +3,8 @@
 ## v1.0.3 (2026-12-21)
 
 Crash fixes in the story, for one and two players. Your save from a save pad carries over. **Emulator savestates (quick
-saves) from an older version do not:** load the game from its own save after updating.
+saves) from an older version do not:** save at a save pad in the old version first, then update.
+Give the new ROM the same file name as the old one, so the emulator finds your save.
 
 - Fixed: the game crashed after the first fight with Cell if Piccolo won it as Super Namek. The scene on Android 17's
   island had the same mistake.
