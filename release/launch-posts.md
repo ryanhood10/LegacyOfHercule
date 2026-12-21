@@ -247,14 +247,14 @@ chapters)*
 **r/dbz** (check its rules for fan games first), title: *I made a co-op version of The Legacy of Goku II where you can
 play as Hercule*. Use the same body without the technical paragraph.
 
-**r/GameboyAdvance**, title: *The Legacy of Goku II, now with two-player co-op (fan ROM hack, v1.0)*. Use the r/romhacking body.
+**r/GameboyAdvance**, title: *The Legacy of Goku II, now with two-player co-op (fan ROM hack, v1.0.1)*. Use the r/romhacking body.
 
 ---
 
 ## 6. Kanzenshuu
 
 **Forum:** Fan-Created Works (viewforum.php?f=6). New accounts are approved by hand, which can take days: register early.
-**Thread title:** The Legacy of Hercule: a two-player co-op hack of The Legacy of Goku II (v1.0)
+**Thread title:** The Legacy of Hercule: a two-player co-op hack of The Legacy of Goku II (v1.0.1)
 
 > I've released a fan ROM hack of *The Legacy of Goku II*. It adds same-screen co-op for two players and makes Hercule
 > playable, along with Krillin and Android 16.
