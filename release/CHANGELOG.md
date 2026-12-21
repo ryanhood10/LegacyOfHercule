@@ -8,6 +8,7 @@ saves) from an older version do not:** load the game from its own save after upd
 - Fixed: the game crashed after the first fight with Cell if Piccolo won it as Super Namek. The scene on Android 17's
   island had the same mistake.
 - Fixed: a bad command when Goku lands on Earth, which could crash the game on some emulators.
+- Fixed: Piccolo stood still through the end of the androids' highway fight if he was Super Namek, with the same bad commands.
 - The game no longer crashes when a scene asks a character for a pose they don't have, or moves someone who isn't there.
 - The Mac helper's message is clearer when it has to try the Mac's own Python.
 

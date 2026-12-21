@@ -11,6 +11,8 @@ Newest first. One entry per landed piece or decision; details live in the linked
 - **"Crashes when Goku arrives on Earth".** Not reproduced in mGBA. The landing posed Krillin's actor 76, who has not stood there
   since 2026-11-05: `Cmd_Queue` (0x0800E04C) walked a null entity through BIOS reads (0x150, then 0xE55EC006 on mGBA) and wrote
   there. What BIOS reads return differs by emulator, so this is the likely cause, not a proven one. The step is gone.
+- **Found by the transformed sweep:** `ch4_piccolo`'s end moves the player as sprite 103; as Super Namek ten orders went to nobody.
+  He turns back there too. (The two drops left, in the finale's run, are the stock prologue's own, after the credits.)
 - **Both classes are closed in the engine:** `src/coop/guard.c` (entry jumps on 0x0800E04C and 0x08007A84).
 - **Why the tests missed them:** every boss was won untransformed by the test command, and mGBA survives the null command. New in
   `st_headless.c`: `super` (the players' slots on their transformed rows at the next load) and a `NULLPOSE` line per frame. Build the

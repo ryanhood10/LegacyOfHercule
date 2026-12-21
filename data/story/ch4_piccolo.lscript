@@ -812,6 +812,7 @@ sequence ch4_road_end
         SpawnCharacterEntity 103, 252, 416
         Jump L2
       L1:
+        SetCharacterTransformation 1, 103 ; the scene moves him as sprite 103: a Super Namek (104) stood through it all
         SetEntityPositionInstant 0, 252, 416
       L2:
         BeginCommandBatch
