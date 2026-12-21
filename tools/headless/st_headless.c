@@ -7,6 +7,8 @@
 // Script lines (numbers in C syntax; ADDR may be NAME or NAME+OFFSET for a variable set by find):
 //   frames N               run N frames
 //   key MASK N             hold player 1's keys MASK for N frames, then release for 4 frames
+//   rec PATH | rec off     from now on write every frame's picture (PATH.rgb: 240x160 rgb24) and sound (PATH.pcm: s16le
+//                          stereo 48000 Hz) until `rec off`; tools/headless/st_film.py muxes them into a video
 //                          (A=1 B=2 Select=4 Start=8 Right=0x10 Left=0x20 Up=0x40 Down=0x80 R=0x100 L=0x200)
 //   p2 MASK | p2 off       player 2's pad: writes 0x8000 | MASK to g_p2_remote (0x0203FF00) every frame
 //   shot FILE              screenshot as PPM (convert with tools/headless/st_shots.py)
@@ -75,6 +77,7 @@
 #include <mgba/core/serialize.h>
 #include <mgba/core/timing.h>
 #include <mgba-util/vfs.h>
+#include <mgba/core/blip_buf.h>
 #include <ctype.h>
 #include <stdarg.h>
 #include <stdio.h>
@@ -167,6 +170,42 @@ static void null_pose_frame(void) {
     }
 }
 
+static FILE *rec_v, *rec_a;
+static void rec_frame(void) {
+    static unsigned char row[240 * 3];
+    for (unsigned y = 0; y < vh; y++) {
+        for (unsigned x = 0; x < vw && x < 240; x++) {
+            uint32_t c = video[y * vw + x];
+            row[3 * x] = c & 0xFF; row[3 * x + 1] = (c >> 8) & 0xFF; row[3 * x + 2] = (c >> 16) & 0xFF;
+        }
+        fwrite(row, 1, 3 * (vw < 240 ? vw : 240), rec_v);
+    }
+    struct blip_t *l = core->getAudioChannel(core, 0), *r = core->getAudioChannel(core, 1);
+    static short buf[4096 * 2];
+    int n;
+    while ((n = blip_samples_avail(l)) > 0) {
+        if (n > 4096) n = 4096;
+        blip_read_samples(l, buf, n, 1);
+        blip_read_samples(r, buf + 1, n, 1);
+        fwrite(buf, 4, n, rec_a);
+    }
+}
+static void rec_start(const char *path) {
+    char p[600];
+    if (rec_v) { fclose(rec_v); fclose(rec_a); rec_v = rec_a = NULL; }
+    if (!strcmp(path, "off")) { printf("rec off (frame %lu)\n", frame_no); return; }
+    snprintf(p, sizeof p, "%s.rgb", path); rec_v = fopen(p, "wb");
+    snprintf(p, sizeof p, "%s.pcm", path); rec_a = fopen(p, "wb");
+    if (!rec_v || !rec_a) { perror(path); exit(1); }
+    core->setAudioBufferSize(core, 8192);
+    double rate = core->frequency(core);
+    blip_set_rates(core->getAudioChannel(core, 0), rate, 48000);
+    blip_set_rates(core->getAudioChannel(core, 1), rate, 48000);
+    blip_clear(core->getAudioChannel(core, 0));
+    blip_clear(core->getAudioChannel(core, 1));
+    printf("rec %s (frame %lu)\n", path, frame_no);
+}
+
 static void run_frames(int n) {
     for (int i = 0; i < n; i++) {
         if (p2_on) w16(0x0203FF00, 0x8000 | (p2_word & 0x3FF));
@@ -175,6 +214,7 @@ static void run_frames(int n) {
         perf_frame_end();
         null_pose_frame();
         if (aside_watch) aside_frame();
+        if (rec_v) rec_frame();
     }
 }
 
@@ -426,6 +466,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(c, "key")) press(num(tok[1]), n > 2 ? (int)num(tok[2]) : 6);
         else if (!strcmp(c, "p2")) { if (!strcmp(tok[1], "off")) { p2_on = 0; w16(0x0203FF00, 0); } else { p2_on = 1; p2_word = num(tok[1]); } }
         else if (!strcmp(c, "shot")) shot(tok[1]);
+        else if (!strcmp(c, "rec")) rec_start(tok[1]);
         else if (!strcmp(c, "peek") || !strcmp(c, "peek8") || !strcmp(c, "peek16")) {
             unsigned a = num(tok[1]), k = n > 2 ? num(tok[2]) : 1;
             int sz = c[4] == '8' ? 1 : c[4] == '1' ? 2 : 4;

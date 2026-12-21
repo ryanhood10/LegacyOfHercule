@@ -2,6 +2,11 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-21: the headless runner records video with sound
+
+`rec PATH` / `rec off` (`tools/headless/st_headless.c`, `docs/testing.md` "Video with sound"): every frame's picture and
+sound to raw files for ffmpeg. Used for the Super 13 old-vs-new fight videos and side-by-side clips for YouTube.
+
 ## 2026-12-21: Super Android 13's new body, the one Buu's Fury cut
 
 - Players' comments: our Super 13 (Buu's Fury Broly recoloured) was not good. The Buu's Fury prototypes have the real one;

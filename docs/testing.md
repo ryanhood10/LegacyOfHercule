@@ -94,6 +94,20 @@ before the fix 20 of the 25 fail (and Ryan's crash itself: the summit's lineup S
 A real save's slots, before and after a fix that touches the load: `chamber_save.py load ROM SAVE --out DIR --base OLD_ROM` (it
 works on a copy) and compare the party blocks.
 
+## Video with sound (headless, 2026-12-21, `rec`)
+
+`rec PATH` in a runner script writes every frame from then on to `PATH.rgb` (240x160 rgb24) and its sound to `PATH.pcm`
+(s16le stereo 48000 Hz, read from mGBA's two audio channels) until `rec off`. Build a runner with it (st_headless.c
+header, e.g. `-o /root/st_rec`), then mux with ffmpeg:
+
+```
+ffmpeg -f rawvideo -pix_fmt rgb24 -s 240x160 -framerate 59.7275 -i X.rgb -f s16le -ar 48000 -ac 2 -i X.pcm -vf scale=1440:960:flags=neighbor -c:v libx264 -crf 14 -pix_fmt yuv420p -c:a aac -shortest X.mp4
+```
+
+Raw files are large (about 115 KB a frame: 3.5 min is 1.4 GB); keep them in `build/`. A watchable boss fight: an
+`A16_TEST=1` build, `poke16 0x0203FD44 1` (the autopilot), players' HP refilled every second, the boss's HP lowered
+with test command 18 to reach each phase. The Super 13 before/after videos (2026-12-21) were made so.
+
 ## Full regression (headless, `tools/headless/regfull.sh`)
 
 **Stopping a parallel run (2026-11-13):** stopping the background shell does not stop `xargs.exe`: it goes on launching tests, and a ROM
