@@ -157,7 +157,9 @@ report it (section 11).
    none. Otherwise the controller moves player 1 too.
 7. **Tools > Scripting...**, then **File > Load script**, and pick `p2_input.lua`. The window should say
    `p2_input: listening on 7777`.
-8. In Terminal, type `cd ` (with a space), drag the folder with the files onto the Terminal window, and press
+8. In Terminal, type `bash ` (with a space), drag `Player2-Mac.command` from the `two-player` folder onto the
+   window, and press Return. It installs pygame if it is missing and starts the helper; leave it open.
+   Or, by hand: type `cd ` (with a space), drag the folder with the files onto the Terminal window, and press
    Return. Then:
 
    ```

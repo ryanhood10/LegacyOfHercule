@@ -43,7 +43,13 @@ Any GBA emulator works. Press A at "How many players?".
 [*]Player 2 uses an Xbox-style controller or the keyboard (I J K L to move, O = A, U = B).
 [*]Press B at "How many players?".
 [/list]
-There's a Mac helper in the zip too, but it hasn't been played through yet.
+[b]2 players on one Mac[/b]
+[list=1]
+[*]Install mGBA 0.10 or newer. Load [i]p2_input.lua[/i] the same way.
+[*]In Terminal, type bash and a space, drag [i]Player2-Mac.command[/i] onto the window and press Return. It needs Python 3 and installs pygame the first time.
+[*]Player 1 uses the keyboard, player 2 uses a controller. Press B at "How many players?".
+[/list]
+The Mac setup is new and hasn't been played through yet, so reports are welcome.
 
 [b]2 players online[/b]
 The game runs on the host's computer and the friend joins through Parsec with their own controller.
@@ -56,10 +62,11 @@ Reddit and Romhack Plaza (Markdown):
 
 1. Patch your own USA ROM with the .bps from the zip, using Rom Patcher JS in your browser. Start a new game.
 2. **1 player:** any GBA emulator. Press A at "How many players?".
-3. **2 players:** on a Windows PC, load the included script in mGBA, double-click the player 2 helper (needs Python 3), and press B at "How many players?". Player 2 uses a controller or the same keyboard.
-4. **Online:** the host runs the game and a friend joins through Parsec.
+3. **2 players on Windows:** load the included script in mGBA, double-click the player 2 helper (needs Python 3), and press B at "How many players?". Player 2 uses a controller or the same keyboard.
+4. **2 players on a Mac:** same script, then run the included Mac helper from Terminal with "bash". Player 2 uses a controller. This is new and hasn't been played through yet.
+5. **Online:** the host runs the game and a friend joins through Parsec.
 
-The download page has the full steps, controls and troubleshooting. A Mac helper is included but hasn't been played through yet.
+The download page has the full steps, controls and troubleshooting.
 ```
 
 ## 1. itch.io
