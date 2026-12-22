@@ -417,7 +417,7 @@ sparring match names the winner's character instead), and both players are back 
   - *Trigger:* after Cell's TV announcement and Bulma's Scouter talk (flag 156, since 2026-12-21), entering Dr. Briefs' workshop
     (zone 6 area 5) plays a new scene: Dr. Briefs says 16 is repaired and the bomb is out; 16 wakes and
     picks up a signal from Gero's lab: the computer is running again. Krillin goes with him because he
-    has been down there. While the chapter runs, the lab's landing site on the world map shows a star. When Goku joins on the Lookout (the stock scene before the chapter) he says Dr. Briefs wants them in his workshop (2026-12-22), and West City's star is off during the chapter.
+    has been down there. While the chapter runs, the lab's landing site on the world map shows a star. 16 joins at the level of the party's strongest fighter (most EXP) with x1.4 HP and x1.3 strength and endurance (Krillin's level until 2026-12-22). When Goku joins on the Lookout (the stock scene before the chapter) he says Dr. Briefs wants them in his workshop (2026-12-22), and West City's star is off during the chapter.
   - *The lab:* the zone 8 lab maps in the Northern Mountains. The robot grunts are back online and the
     generators (under the waterfalls of areas 27 and 40) have to be shut down again. The stock game
     seals the cave mouth into the basement after the self-destruct, so 16 punches through the rubble,

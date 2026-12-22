@@ -21,9 +21,11 @@
 #define A16_FLAG_GEN_WEST   423     // the generator in zone 8 area 27 is shut down again
 #define A16_FLAG_GEN_EAST   424     // the generator in zone 8 area 40 is shut down again
 #define A16_FLAG_BUNKER     425     // the two Android 19s are beaten and the computer is smashed
+#define A16_FLAG_REBASED    426     // 16's entry was made on the strongest fighter (a16_fill, since 2026-12-22)
 #define A16_FLAG_SAVED      430     // 430 + slot: that slot's "available" bit before the chapter's lock (slots 0-7)
 
-// Stats: 16 joins at Krillin's level (same EXP) with Krillin's numbers scaled (stronger than Krillin:
+// Stats: 16 joins at the strongest fighter's level (most EXP; Krillin's until 2026-12-22) with that fighter's
+// numbers scaled. The comment as first written: 16 joins at Krillin's level (same EXP) with Krillin's numbers scaled (stronger than Krillin:
 // Hercule and Krillin stay the weaker fighters). Lowered as a player (Ryan, 2026-10-21: "a little weaker as
 // a player-character"; the boss, android16.c, is untouched): HP 160 -> 140, strength and endurance
 // 150 -> 130, power 110 -> 100 (growth row 7 in data/hercule.json lowered with them)

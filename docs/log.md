@@ -2,6 +2,17 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-22: Android 16 joins at the strongest fighter's level (not released yet)
+
+Ryan, playing 16's chapter alone: a snake killed 16 in two hits; "hes supposed to be extremely powerful". 16's entry
+(`a16player.c` `a16_fill`, also the island fight's) copied Krillin's level and numbers (x1.4 HP, x1.3 strength and
+endurance), and Krillin only gains levels when played: in the test save he was level 1, so 16 had 98 HP and strength 832
+beside Goku's 767 and 12,317. Ryan chose "Strongest, plus boost": 16 is now made on the party member with the most EXP
+(Goku at this point: 16 has 1,073 HP, strength 16,012, endurance 15,223), with the same percentages. Krillin stays as he
+is (the weaker fighter; with two players he is player 1 in the chapter at his own level). Flag 426 marks a 16 made this
+way; a save from inside the chapter without it is rebuilt once at the next frame (`a16_frame`; headless: a 16 poked back
+to 98 HP came back at 1,073).
+
 ## 2026-12-22: Goku names the workshop; one story star at a time (not released yet)
 
 Ryan checked the order fix in mGBA and asked for clearer direction after Goku joins. The stock "Meanwhile..." scene

@@ -125,6 +125,10 @@ It fails on v1.0.5 (the chapter started before Bulma's talk, and Goku took over 
 
 ## Full regression (headless, `tools/headless/regfull.sh`)
 
+**The runner (2026-12-22):** the script exports `ST_HEADLESS=/root/st_rec` (the runner with `cartrw` and `rec`) unless you set
+another; on the old default `/root/st_headless` every save step fails (`smoke_1p.sav: not an 8 KiB EEPROM file`, the
+chain stops after its first stage, `ws_order` cannot load).
+
 **Stopping a parallel run (2026-11-13):** stopping the background shell does not stop `xargs.exe`: it goes on launching tests, and a ROM
 rebuilt meanwhile is seen stale in WSL (a state made on one ROM then jumps to an invalid address on the other). Kill it all first:
 `taskkill //F //IM xargs.exe`, then `wsl -d Ubuntu -u root -- pkill -f st_headless`, then the cache drop, then rebuild `menu.ss`.

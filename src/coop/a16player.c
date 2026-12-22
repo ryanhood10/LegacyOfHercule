@@ -46,10 +46,23 @@ static void shake(int frames, int strength) {
 // ---- the party lock ------------------------------------------------------------------------------
 static u16 pct(u32 v, u32 p) { v = v * p / 100; return (u16)(v > 0xFFFF ? 0xFFFF : v); }
 
-// 16's entry in his slot: Krillin's level with stronger numbers, his four moves
+// the party's strongest fighter (most EXP, in the party, not 16's own slot): 16's base. Until 2026-12-22 it was
+// Krillin, who only gains levels when played: most saves reach the chapter with him near level 1, and 16 then had
+// 98 HP against the Northern Mountains' snakes (Ryan: "hes supposed to be extremely powerful")
+static const CharacterEntry *a16_base(void) {
+    PartyState *p = g_Party;
+    const CharacterEntry *best = &p->chars[KRILLIN_SLOT];
+    for (int s = 0; s < PARTY_SLOTS; s++) {
+        const CharacterEntry *c = &p->chars[s];
+        if (s != A16_SLOT && (c->flags & 1) && c->exp > best->exp) best = c;
+    }
+    return best;
+}
+
+// 16's entry in his slot: the strongest fighter's level with stronger numbers, his four moves
 static void a16_fill(void) {
     PartyState *p = g_Party;
-    const CharacterEntry *k = &p->chars[KRILLIN_SLOT];
+    const CharacterEntry *k = a16_base();
     CharacterEntry *a = &p->chars[A16_SLOT];
     memset(a, 0, sizeof *a);
     a->display_row = A16_ROW;
@@ -62,6 +75,7 @@ static void a16_fill(void) {
     a->flags = A16_FLAGS;
     static const u8 abilities[4] = { ROCKET_ABILITY, 19, 0, 2 };   // Rocket Punch, Afterimage Rush, Big Bang, Ki Blast
     for (int i = 0; i < 4; i++) a->ability_list[i] = abilities[i];
+    flag_set_hook(p, A16_FLAG_REBASED);
 }
 
 void a16_join(void) {
@@ -95,6 +109,15 @@ void a16_leave(void) {
 static u16 rescale(u32 v, u32 now, u32 was) { return pct(v, now * 100 / was); }
 void a16_frame(void) {
     CharacterEntry *a = &g_Party->chars[A16_SLOT];
+    // a save from inside the chapter made before 2026-12-22 holds 16 at Krillin's level: once, he is made again
+    // on the strongest fighter (full HP and EP, his four moves)
+    if ((a->flags & 1) && a->display_row == A16_ROW && flag_test_hook(g_Party, A16_FLAG_ACTIVE)
+            && !flag_test_hook(g_Party, A16_FLAG_DONE) && !flag_test_hook(g_Party, A16_FLAG_REBASED)) {
+        u32 flags = a->flags;
+        a16_fill();
+        a->flags = flags | A16_MOVES;
+        return;
+    }
     if (!(a->flags & 1) || a->display_row != A16_ROW || (a->flags & A16_MOVES) == A16_MOVES) return;
     if (!flag_test_hook(g_Party, A16_FLAG_ACTIVE)) return;          // a duel clone on his row: leave it
     a->flags |= A16_MOVES;

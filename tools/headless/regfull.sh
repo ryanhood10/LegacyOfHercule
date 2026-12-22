@@ -12,6 +12,9 @@
 #   with two players as well. chamber_save loads SAVE (default Ryan's play save, else the chain's post-game save; none: FAIL).
 #   The runner needs `cartrw` (st_headless.c since 2026-12-19): rebuild /root/st_headless or point ST_HEADLESS at a new one.
 cd "$(dirname "$0")/../.." || exit 1
+# the runner with `cartrw` and `rec` (/root/st_rec) unless ST_HEADLESS names another: the default /root/st_headless
+# predates cartrw, and every save step (release_smoke, the chain, ws_order) fails on it (2026-12-22)
+export ST_HEADLESS=${ST_HEADLESS:-/root/st_rec} MSYS_NO_PATHCONV=1
 DIR=${1:-build/tny}
 ROM=$DIR/log2-coop.gba; PLAY=${PLAY:-build/log2-coop.gba}; OUT=$DIR/hl; LOG=$OUT/reg.log; : > "$LOG"
 run() { echo "## $1" >> "$LOG"; python tools/headless/st_test.py "$2" "$ROM" "$OUT/menu.ss" --out "$OUT" --cols 6 2>&1 | grep -E "^==|^map zone|^0[0-9a-f]{7}:|entrec|reached|stepnz|FAIL|rror|TIMEOUT|CRASH" >> "$LOG"; }
