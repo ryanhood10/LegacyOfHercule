@@ -714,8 +714,8 @@ def parse_entries(body, rom=None):
                 cur["speaker"] = parse_int(pos[0])
                 if txt is None:
                     raise AsmError(f"line {ln}: {kind} needs a text string")
-            if kind == "jump":
-                cur["target"] = parse_int(pos[0])
+            if kind == "jump":       # jump ADDR, or jump seq:NAME (resolved while assembling, through mapedit)
+                cur["target"] = parse_arg(pos[0])
             if kind == "stop":       # stop [N]: the word that ends a segment (default: the next index)
                 cur["value"] = parse_int(pos[0]) if pos else len(entries) + 1
             entries.append(cur)
@@ -808,7 +808,7 @@ def entry_bytes(e, rom, ptr=None):
     if k in ("fmt", "fmtz"):    # an edited fmtz becomes mode 3 (plain format string, inline script)
         return struct.pack("<HBBI", nxt, 3, e["speaker"], ptr or 0) + assemble_script(e["items"]), 4, 3
     if k == "jump":
-        return struct.pack("<HBBI", nxt, 5, parse_int(e["attrs"].get("pad", "0")), e["target"]), 4, 5
+        return struct.pack("<HBBI", nxt, 5, parse_int(e["attrs"].get("pad", "0")), resolve_arg(e["target"])), 4, 5
     if k == "stock":    # the ROM's entry at @ADDR as it is, with this sequence's next index
         st = stock_entry(rom, e["addr"])
         if st is None:

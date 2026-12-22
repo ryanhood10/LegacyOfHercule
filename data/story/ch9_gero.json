@@ -15,10 +15,24 @@
       ]
     },
     {
-      "map": {"zone": 6, "area": 99},
-      "_": "the world map: the zone 8 landing (icon at 213, 13) shows the star (sub_800ACAC) while the chapter runs",
+      "map": {"zone": 6, "area": 5},
+      "_": "Bulma's Scouter talk after the broadcast: the stock scene where Goku joins, with Krillin's line naming the workshop (ch9_goku_joins)",
       "edits": [
-        {"at": "onload", "replace": [["JumpIfFalse L21", "StackTestStoryFlag 420\nStackTestStoryFlagNot 421\nAnd\nNot\nJumpIfFalse L21"]]}
+        {"at": "record:3/talk/entry:23", "replace": [["[23] jump 0x83dbdd4 @083cf7e0", "[23] jump seq:ch9_goku_joins"]]}
+      ]
+    },
+    {
+      "map": {"zone": 6, "area": 16},
+      "_": "Cell's broadcast after Bulma's Scouter talk (broly_tv entry 8, data/story/broly.json): the same scene",
+      "edits": [
+        {"at": "trigger:1/entry:8", "replace": [["[8] jump 0x83dbdd4 @083d152c", "[8] jump seq:ch9_goku_joins"]]}
+      ]
+    },
+    {
+      "map": {"zone": 6, "area": 99},
+      "_": "the world map: the zone 8 landing (icon at 213, 13) shows the star (sub_800ACAC) while the chapter runs; West City's star (193, 25: no Dragon Radar yet) is off while it runs, so the lab is the one story star (Ryan, 2026-12-22)",
+      "edits": [
+        {"at": "onload", "replace": [["JumpIfFalse L9", "StackTestStoryFlagNot 420\nStackTestStoryFlag 421\nNot\nAnd\nJumpIfFalse L9"], ["JumpIfFalse L21", "StackTestStoryFlag 420\nStackTestStoryFlagNot 421\nAnd\nNot\nJumpIfFalse L21"]]}
       ]
     },
     {

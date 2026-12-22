@@ -6,6 +6,9 @@
   Briefs' workshop, Android 16's chapter could start before Bulma's talk. Talking to her then brought Goku in and
   sent you to Kami's Lookout in the middle of the chapter. Android 16's chapter now starts after Bulma's talk,
   whichever order you do the two in.
+- When Goku joins on Kami's Lookout, he now says that Dr. Briefs wants you in his workshop at Capsule Corporation.
+- While Android 16's chapter runs, the world map shows one story star (Dr. Gero's lab). West City's star comes
+  back after the chapter, for Bulma's Dragon Radar.
 
 ## v1.0.5 (2026-12-21)
 

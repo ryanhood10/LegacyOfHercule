@@ -22,6 +22,16 @@ script ch9_ws_cond
     END
 end
 
+; ---- the stock "Meanwhile..." scene (Goku joins on the Lookout, 0x083DBDD4) with one line added ---------------
+; Cell's broadcast (zone 6 area 16, broly_tv entry 8) and Bulma's Scouter talk (zone 6 area 5, record 3 entry 23)
+; jump here in place of the stock scene (ch9_gero.json). After Krillin's Dragon Radar line he names the
+; workshop, so the players hear where the chapter starts (Ryan, 2026-12-22: "Yes, add a line")
+sequence ch9_goku_joins
+  stockseq @083dbdd4 0 28                ; the stock scene up to Krillin's "get Bulma's Dragon Radar" (indexes kept)
+  text 6 "Oh, and Dr. Briefs called.  He wants us in his workshop at Capsule Corporation.\x0bIt's about Android 16."
+  stockseq @083dbdd4 29 33               ; "Goku is now an available character!", the flights off, flag 158
+end
+
 ; the chapter runs (16 in the party, the bunker not done yet)
 script ch9_active_cond
     StackTestStoryFlag 420

@@ -2,6 +2,20 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-22: Goku names the workshop; one story star at a time (not released yet)
+
+Ryan checked the order fix in mGBA and asked for clearer direction after Goku joins. The stock "Meanwhile..." scene
+(0x083DBDD4) is now `ch9_goku_joins` (`data/story/ch9_gero.lscript`): the stock entries with one line of Goku's after
+"bring them back here": "Oh, and Dr. Briefs called. He wants us in his workshop at Capsule Corporation. It's about
+Android 16." Both ways in jump to it (Cell's broadcast, `broly_tv` entry 8; Bulma's Scouter talk, zone 6 area 5
+record 3 entry 23; `ch9_gero.json` edits). `jump` entries in lscript now take `seq:NAME` (`tools/script_asm.py`).
+The world map: West City's star (193, 25; lit after Goku joins until the Dragon Radar, which Bulma gives in the
+workshop, past the chapter's trigger) is off while the chapter runs (420 and not 421), so the lab is the one story
+star during the chapter and West City the one before it (headless, real flags). The extra stars Ryan saw came from
+the drop-in states: the story chain's save after Perfect Cell lacks stock flags a real player has (30 West City's
+arrival, 66, 68 the three-year skip, 69, 86), so West City's arrival scene played again and old stars stayed lit;
+the states now set them.
+
 ## 2026-12-21: the Gero chapter waits for Bulma's Scouter talk (bug fix, not released yet)
 
 Found by testing the wait's errands in the journal's order (`tools/headless/ws_order.py`, `docs/testing.md` "Workshop
