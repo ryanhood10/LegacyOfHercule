@@ -414,7 +414,7 @@ sparring match names the winner's character instead), and both players are back 
   `data/story/ch9_gero`, `docs/scripts.md` section 5).** Player 1 is Krillin and player 2 is Android
   16, locked for the whole chapter. It fills a gap: the game never shows 16 repaired, and he next
   stands at the Cell Games arena with his bomb removed (`docs/story-rom.md` section 8).
-  - *Trigger:* after Cell's TV announcement and the Scouter Note, entering Dr. Briefs' workshop
+  - *Trigger:* after Cell's TV announcement and Bulma's Scouter talk (flag 156, since 2026-12-21), entering Dr. Briefs' workshop
     (zone 6 area 5) plays a new scene: Dr. Briefs says 16 is repaired and the bomb is out; 16 wakes and
     picks up a signal from Gero's lab: the computer is running again. Krillin goes with him because he
     has been down there. While the chapter runs, the lab's landing site on the world map shows a star.

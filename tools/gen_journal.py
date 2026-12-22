@@ -29,7 +29,7 @@ NEW = [
     (SIDE, "+401 -402", "Defeat Broly on New Planet Vegeta"),
     (SIDE, "+400 -401", "Bring Vegeta to the ship behind Capsule Corporation"),
     (STORY, "+420 -421", "Go with Android 16 to Dr. Gero's lab and stop his computer"),
-    (STORY, "+157 -420", "See Dr. Briefs in his workshop at Capsule Corporation"),
+    (STORY, "+156 +157 -420", "See Dr. Briefs in his workshop at Capsule Corporation"),
 ]
 # Stock entries whose active test changes: quest 0 "Talk to Dende on the Lookout" (flag 195, Cell beaten) never
 # completes in the stock game; here it ends with the wishes (480), when the post-game's entries take over. Quest 1

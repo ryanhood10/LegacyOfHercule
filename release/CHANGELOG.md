@@ -1,5 +1,12 @@
 # Changelog
 
+## Next version (not released yet)
+
+- During the ten days before the Cell Games: if you watched Cell's TV announcement before talking to Bulma in Dr.
+  Briefs' workshop, Android 16's chapter could start before Bulma's talk. Talking to her then brought Goku in and
+  sent you to Kami's Lookout in the middle of the chapter. Android 16's chapter now starts after Bulma's talk,
+  whichever order you do the two in.
+
 ## v1.0.5 (2026-12-21)
 
 A new look for a boss, from players' comments. Your save from a save pad carries over. **Emulator savestates (quick

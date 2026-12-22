@@ -108,6 +108,21 @@ Raw files are large (about 115 KB a frame: 3.5 min is 1.4 GB); keep them in `bui
 `A16_TEST=1` build, `poke16 0x0203FD44 1` (the autopilot), players' HP refilled every second, the boss's HP lowered
 with test command 18 to reach each phase. The Super 13 before/after videos (2026-12-21) were made so.
 
+## Workshop order (headless, `tools/headless/ws_order.py`, 2026-12-21)
+
+The ten-day wait's two stock errands can be done in either order: Cell's TV broadcast (zone 6 area 16, flag 157) and
+Bulma's Scouter talk in Dr. Briefs' workshop (zone 6 area 5, flag 156). The second of the two runs the stock
+"Meanwhile..." scene (Goku joins as player 1, warp to the Lookout). The Gero chapter's workshop scene (flag 420) must
+come after both. `ws_order.py` plays three cases from the story chain's save after Perfect Cell: broadcast first with
+the Scouter Note in hand, broadcast first with nothing, Bulma first. It checks 156 / 158 / 420 and player 1 after each
+step. Self-checking (FAIL lines, exit 1); in `regfull.sh` when the chain's save is there.
+
+```
+python -I tools/headless/ws_order.py build/<dir>/log2-coop.gba build/<dir>t/chain1/chain_1p_07_ch7_cell.sav --out build/<dir>/ws
+```
+
+It fails on v1.0.5 (the chapter started before Bulma's talk, and Goku took over in the middle of it).
+
 ## Full regression (headless, `tools/headless/regfull.sh`)
 
 **Stopping a parallel run (2026-11-13):** stopping the background shell does not stop `xargs.exe`: it goes on launching tests, and a ROM

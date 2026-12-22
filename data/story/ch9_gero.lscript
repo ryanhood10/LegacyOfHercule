@@ -6,21 +6,18 @@
 
 ; ---- conditions ----------------------------------------------------------------------------------
 
-; the workshop scene: after the memory scene (155), Cell's TV announcement (157) and the Scouter Note
-; (the note, the part or the Scouter in hand, or the Scouter given: 156); once
+; the workshop scene: after the memory scene (155), Cell's TV announcement (157) and Bulma's Scouter talk in
+; this room (156); once. Until 2026-12-21 a Scouter item in hand (22 / 23 / 24, which most players carry from
+; West City's errand) stood in for 156: watching the TV first then started the chapter before Bulma's talk, and
+; her talk (she stands beside the scene) then ran the stock "Meanwhile..." scene, which made Goku player 1 and
+; warped to the Lookout in the middle of the chapter (docs/log.md 2026-12-21)
 script ch9_ws_cond
     StackTestStoryFlag 155
     StackTestStoryFlag 157
     And
-    StackTestStoryFlagNot 420
-    And
-    StackGetItemCount 23
-    StackGetItemCount 24
-    Not
-    StackGetItemCount 22
-    Not
     StackTestStoryFlag 156
-    Not
+    And
+    StackTestStoryFlagNot 420
     And
     END
 end

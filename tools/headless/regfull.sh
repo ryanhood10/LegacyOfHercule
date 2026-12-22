@@ -85,6 +85,10 @@ python -I tools/headless/release_smoke.py "$PLAY" roms/log2.gba --out "$DIR/smok
 if [ "${CHAIN:-1}" != 0 ]; then
   echo "## chain 1p (play ROM)" >> "$LOG"
   python -I tools/headless/chain.py 1p "$PLAY" --out "$DIR/chain1" 2>&1 | grep -E "^##|FAIL|TIMEOUT|CRASH" >> "$LOG"
+  # the TV / Bulma / workshop order into the Gero chapter (docs/testing.md "Workshop order"), from the save after Perfect Cell
+  if [ -f "$DIR/chain1/chain_1p_07_ch7_cell.sav" ]; then
+    python -I tools/headless/ws_order.py "$PLAY" "$DIR/chain1/chain_1p_07_ch7_cell.sav" --out "$DIR/ws_order" 2>&1 | grep -E "^##|FAIL|TIMEOUT|CRASH" >> "$LOG"
+  fi
 fi
 if [ -n "$FILM" ]; then
   echo "## chain 2p (FILM_BOT ROM)" >> "$LOG"

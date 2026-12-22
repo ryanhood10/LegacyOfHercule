@@ -2,6 +2,18 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-21: the Gero chapter waits for Bulma's Scouter talk (bug fix, not released yet)
+
+Found by testing the wait's errands in the journal's order (`tools/headless/ws_order.py`, `docs/testing.md` "Workshop
+order"). The workshop scene's condition (`ch9_ws_cond`) took a Scouter item in hand (22 / 23 / 24) in place of Bulma's
+Scouter talk (156). Most players carry the Scouter Note from West City's errand, and the journal lists the broadcast
+above Bulma's talk. So watching the broadcast first and walking into the workshop started the chapter (16 joins), with
+Bulma standing beside the scene and her journal line still up. Talking to her then gave the Scouter and ran the stock
+"Meanwhile..." scene: Goku joined as player 1 and the warp went to the Lookout, in the middle of the locked chapter. Now the scene
+needs 155, 157 and 156, and its journal line ("See Dr. Briefs in his workshop") shows from 156 and 157. All three
+orders end the same: Bulma's talk, Goku joins, then the workshop starts the chapter. The story chain warps to each
+trigger, so it never took this path; it is why `ws_order.py` exists.
+
 ## 2026-12-21: v1.0.5 published (Super Android 13's new look)
 
 The Buu's Fury prototype Super 13 (below), nothing else. Full regression on `build/v105t` with `PLAY=build/v105`: exit 0,
