@@ -43,11 +43,11 @@ const u32 extra_stat_count = sizeof extra_stats / sizeof extra_stats[0];
 
 // 120-124: the "Gero's computer" side chapter (data/story/ch9_gero.*)
 static const ExtraStat gero_stats[] = {
-    // 120 / 121 the bunker's two Android 19 spare bodies against Krillin and Android 16 (Cell-saga numbers,
-    // each a little above the zone 7 19's 2970 HP, 21/14/11; fork autopilot at the debug party's level 40: see
-    // docs/coop-design.md "Gero's bunker")
-    { 5, -1, 3600, -1, 23, 17, 16, 0 },
-    { 5, -1, 3600, -1, 23, 17, 16, 0 },
+    // 120 / 121 the bunker's two Android 19 spare bodies against Krillin and Android 16 (Cell-saga numbers;
+    // 3600 HP, 23/17/16 until 2026-12-22, when Ryan found them easy against the boosted 16: now near the
+    // tournament's 400 rating, Perfect Cell's, each; docs/coop-design.md "Gero's bunker")
+    { 5, -1, 5400, -1, 32, 28, 26, 0 },
+    { 5, -1, 5400, -1, 32, 28, 26, 0 },
 };
 #define GERO_STAT_COUNT (sizeof gero_stats / sizeof gero_stats[0])
 

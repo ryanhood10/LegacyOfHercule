@@ -52,6 +52,7 @@ ROM_FN(void *, Beam_Init, (void *mem, s32 *pos, int a, Entity *owner), 0x0801D84
 ROM_FN(void, Beam_Fire, (void *beam, int facing, s32 *pos), 0x08014479);
 ROM_FN(void, Beam_End, (void *beam), 0x0801451D);
 ROM_FN(void, Cmd_Queue, (u32 *batch, void *cmd, Entity *e), 0x0800E04D);
+ROM_FN(void *, Cmd_Walk, (void *mem, const s32 *xy), 0x08026621);
 ROM_FN(void *, Fx_Init, (void *mem, const s32 *pos, const void *frames, int n, int speed, int vram, int prio), 0x080135E1);
 ROM_FN(void, Pal_Blend, (int r, int g, int b, int level), 0x0800BE15);      // every colour toward r, g, b (0-255) by level / 256
 ROM_FN(void *, Pan_Init, (void *mem, const s32 *view, int speed), 0x0800DF1D);   // PanCameraToPosition's modal
@@ -1762,6 +1763,14 @@ int cine_call(s32 op, s32 b, s32 c, s32 *push) {
     case CINE_CAM: ram.cam = (u8)(b != 0); return 0;
     case CINE_HAS: *push = body_of(b) != 0; return 1;
     case CINE_HELD: *push = held_count(); return 1;
+    case CINE_WALK: {                               // the stock walk command on any body (players included)
+        if (ram.run || !(e = body_of(ram.cast[0])) || *(u32 *)((u8 *)e + 0x150)) return 0;
+        release(e);
+        s32 xy[2] = { b, c };
+        void *w = Cmd_Walk(0, xy);
+        if (w) Cmd_Queue(CMD_BATCH, w, e);          // outside a batch: the modal, until he is there
+        return 0;
+    }
     case CINE_DEMO_COND: *push = ram.armed; return 1;
     case CINE_DEMO_OFF: ram.armed = 0; return 0;
     case CINE_JOLT:

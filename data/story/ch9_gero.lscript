@@ -215,9 +215,16 @@ end
 
 sequence ch9_rubble
   [0] script                             ; the rubble goes at the first visit (the two generators before it were dropped, Ryan 2026-12-22)
-        SetPlayerVisible 0
-        PanCameraToPosition 40, 170, 2
+        PanCameraToPosition 40, 196, 2       ; the rocks at the top of the view, room below for the walk-up
+        CoopCall 37, 2, 152, 262             ; the point: the rubble in the cave mouth
+        CoopCall 37, 12, -2, -3              ; everyone looks at it
         PlayAudio 50
+        CoopCall 22, 4, 6, 0                 ; Krillin played: he walks into view beside the cave mouth first
+        JumpIfFalse a
+        CoopCall 37, 1, -16, -2
+        CoopCall 37, 18, 204, 334
+        CoopCall 37, 12, -2, -3
+      a:
         END
   [1] script                             ; Krillin played (next 2), else 3
         CoopCall 22, 4, 6, 0
@@ -239,21 +246,22 @@ sequence ch9_rubble
   [4] text 26 "ANDROID 16: Stand back." -> 6
   [5] text 73 "KRILLIN: ...Then again, nothing a little ki can't fix.\x0bStand back!" -> 6
   [6] script                             ; the rubble goes; then Krillin's quip when both are there (next 7), else 8
-        CoopCall 22, 4, 7, 0
-        JumpIfFalse K0
-        PlayAudio 26
+        CoopCall 22, 4, 7, 0                 ; whoever plays 16 walks up to the rocks and blasts them (Ryan 2026-12-22),
+        JumpIfFalse K0                       ; else Krillin
+        CoopCall 37, 1, -17, -2
         Jump K9
       K0:
-        BeginCommandBatch
-        NPCFireKiBlast 0, 152, 264, 100
-        CommitCommandBatch
+        CoopCall 37, 1, -16, -2
       K9:
-        WaitFrames 30
+        CoopCall 37, 18, 152, 322            ; the walk-up (Cine walk: player 2 too)
+        WaitFrames 10
+        CoopCall 37, 8, 3, 0                 ; the big blast into the rocks
         WhiteFlash 10
         ScreenShake 0, 30, 40
         PlayAudio 20
         SpawnDustCloud 0, 152, 264
-        DisableLayer 1
+        DisableLayer 1                       ; the rubble's tiles
+        FindEntityByType 10                  ; the boulders (decoration 10)
         SetCollisionRect 128, 272, 192, 296
         SetCollisionRect 136, 240, 168, 272
         SetStoryFlag 422
@@ -269,6 +277,7 @@ sequence ch9_rubble
         END
   [7] text 73 "KRILLIN: ...Remind me never to arm-wrestle you." -> 8
   [8] script
+        CoopCall 37, 0, 0, 0
         SetActiveEntity 0
         SetPlayerVisible 1
         END
@@ -512,7 +521,8 @@ sequence ch9_bunker_won
         Sub
         Step WalkToPosition
         DespawnEntity 72
-  [26] script
+  [26] text 36 "BULMA: Before you go, come talk to me.\x0bI've got something that'll help you find the Dragon Balls."
+  [27] script                            ; the way on (Ryan 2026-12-22: no direction after Krillin's line): Bulma's Radar
         SetActiveEntity 0
         SetPlayerVisible 1
         END

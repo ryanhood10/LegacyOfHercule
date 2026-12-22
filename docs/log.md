@@ -2,6 +2,19 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-22: 16's chapter: he walks up and blasts the rubble; harder 19s; Bulma points the way (not released yet)
+
+From Ryan's play of the new savestates. The cave rubble (zone 8 area 48): the scene's trigger now covers the
+clearing (81, 265)-(300, 520), so it starts as the players come in from the right; the players stay visible, Krillin
+(when played) walks into view beside the cave mouth, then whoever plays 16 walks up to (152, 322) and fires Cine's big
+blast into the rocks; the boulders (decoration 10) now go with the tiles (they stayed, walkable, before). The walk is
+a new Cine op, **18 walk** (`CoopCall 37, 18, x, y`: the stock walk command on body A, players included, since
+`WalkToPosition` only reaches player 1). The bunker's two 19s (stats 120 / 121): 5400 HP, 32/28/26 each (were 3600,
+23/17/16: Ryan found them easy against the boosted 16). The chapter's end: after Krillin's "16 is coming to the Cell
+Games" (and Hercule's lines with two players) Bulma says to come talk to her, she has something to find the Dragon
+Balls with (Ryan: no direction after it). F1 now starts at the workshop door (it stood Goku on a machine) and F3 at
+the clearing's entrance from area 47.
+
 ## 2026-12-22: 16's chapter: he gets up off the table; the pods open (not released yet)
 
 A pass over the chapter in both modes (Ryan: "spot areas ... where there could be bugs in 1p or 2p ... if any

@@ -54,7 +54,7 @@
       "_": "outside the lab: the rubble from the self-destruct stays gone once 16 has punched through (flag 422)",
       "onload": "script:ch9_a48_onload",
       "add_triggers": [
-        {"like": 1, "rect": [81, 265, 200, 312], "payload": "seq:ch9_rubble", "condition": "script:ch9_rubble_cond"}
+        {"like": 1, "rect": [81, 265, 300, 520], "payload": "seq:ch9_rubble", "condition": "script:ch9_rubble_cond"}
       ]
     },
     {

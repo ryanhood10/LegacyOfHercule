@@ -913,7 +913,7 @@ Story bosses are configured in `src/coop/bosses.c` (declarations and field meani
   | 114 | Android 13 in the arctic | 5 | 6000, 30/24/22; unused: the arctic encounter was removed 2026-10-18 (13 returns after Cell), the stat and its rule stay |
   | 115 | Broly | 29 | 8000, 52/54/50 |
   | 116 | Paragus | 29 | 2000, 24/22/20 |
-  | 120, 121 | the bunker's two Android 19 bodies ("Gero's computer") | 5 | 3600, 23/17/16 each |
+  | 120, 121 | the bunker's two Android 19 bodies ("Gero's computer") | 5 | 5400, 32/28/26 each (3600, 23/17/16 until 2026-12-22) |
 
   117-119 and 122-124 have no entry (the Gero chapter reserves 120-124). Take new numbers from
   `docs/ids.md`, the registry.
@@ -1057,7 +1057,7 @@ before the main extra table so the 115-139 ranges of the other side chapters mer
 renumbering); its rule is `BOSS_PAIR` with partner model 12 and partner stat **121** (the same
 numbers), so exactly one twin spawns whatever the player count, and both-down holds the first 19
 down until the second falls, when the record's defeat dialogue runs once. Numbers: 3600 HP, melee 23,
-ranged 17, defence 16 each (stock 19: 2970, 21/14/11).
+ranged 17, defence 16 each (stock 19: 2970, 21/14/11); since 2026-12-22 5400 HP, 32/28/26 each (Ryan found them easy against the boosted 16).
 
 Fork tests (slot 5, `A16_TEST=1` autopilot, Krillin and 16 at the debug party's level 40: Krillin 625 HP,
 16 about 1000; `bossfight.sh 0x08B0DEA4`, the record address of that build): 4000 HP at 28/20/18: one

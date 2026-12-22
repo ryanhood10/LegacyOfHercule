@@ -146,7 +146,7 @@ built (`docs/story-archive.md`).
 **Numbers Ryan may want to change (our tuning, not his):** Kami's boost (+3 levels and a full
 refill); the gym duos (stats 106 + 98 and 64 + 64, also fought in single-player); Broly 8000 HP
 (52/54/50), Paragus 2000 HP (24/22/20), the rage (full HP, +10 attack, +6 defence, chase x1.3), the
-win's 20000 EXP; the bunker's two 19s at 3600 HP (23/17/16 each); Android 16 as a player at Krillin's
+win's 20000 EXP; the bunker's two 19s at 5400 HP (32/28/26 each; 3600, 23/17/16 until 2026-12-22); Android 16 as a player at Krillin's
 level with 1.5x his strength and endurance; the generator scenes and the home scene's lines in the
 16 chapter.
 

@@ -139,6 +139,7 @@ op is `data/story/cine_demo.lscript` (filmed: `tools/headless/cine_demo.txt`, `d
 | 15 jolt | `CoopCall 37, 15, frames, flash` | does not block: a shake of `frames` (0 = 10), stronger with flash 0 to 3, and a white screen flash for 1 to 3 | 0 |
 | 16 has | `CoopCall 37, 16, code, 0` | **pushes** 1 when that body stands, else 0 | 0 |
 | 17 held | `CoopCall 37, 17, 0, 0` | **pushes** how many bodies are held in a pose of ours | 0 |
+| 18 walk | `CoopCall 37, 18, x, y` | A walks to (x, y) px with the stock walk command (1 px a frame, idle at the end); **players too** (`WalkToPosition` reaches only player 1). Blocking outside a batch; in a batch it walks with the batch's walks. Nothing when A is missing or already has commands (2026-12-22, `ch9_rubble`) | by distance |
 | 0 end | `CoopCall 37, 0, 0, 0` | a held charge ends (no burst), the flash, the camera's follow; every held body stands idle. Good manners at a scene's end | 0 |
 
 **Copy and paste** (inside a `script` entry; `137` Vegeta's actor, `9` Android 17's, `159` Broly's):

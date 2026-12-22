@@ -11,6 +11,10 @@
   A save made inside his chapter gets the stronger 16 when you load it.
 - Android 16's chapter no longer has the two generator scenes at the waterfalls. When you land in the
   Northern Mountains, 16 tells you where Gero's computer is and which way to go.
+- At the sealed cave in Android 16's chapter, 16 now walks up to the rocks and blasts them, and the rocks are
+  gone afterwards (they stayed on screen before, though you could walk through them).
+- The two Android 19s in Gero's bunker are tougher.
+- After Android 16's chapter, Bulma tells you to come talk to her: she has the Dragon Radar for the Dragon Balls.
 - Krillin also catches up to your strongest fighter's level when Android 16's chapter starts. He was usually
   still at level 1, and you play him in that chapter with two players and after it.
 - When Goku joins on Kami's Lookout, he now says that Dr. Briefs wants you in his workshop at Capsule Corporation.

@@ -38,6 +38,8 @@ enum {
     CINE_JOLT = 15,        // a shake of b frames (0 = 10) and a white flash of strength c (0-3), not blocking
     CINE_HAS = 16,         // -> 1 when body b stands (pushes)
     CINE_HELD = 17,        // -> how many bodies are held in a pose of ours (pushes; tests)
+    CINE_WALK = 18,        // A walks to (b, c) px at the walk's pace, blocking (in a batch: with the batch's walks); a
+                           // player too (WalkToPosition only reaches player 1)
     CINE_DEMO_OFF = 98,    // the demo's trigger is spent
     CINE_DEMO_COND = 99,   // -> 1 once test command 50 armed the demo (pushes): its trigger's condition
 };
