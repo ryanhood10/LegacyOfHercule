@@ -1,9 +1,13 @@
 # Changelog
 
-## Next version (not released yet)
+## v1.0.5 (2026-12-21)
+
+A new look for a boss, from players' comments. Your save from a save pad carries over. **Emulator savestates (quick
+saves) from an older version do not:** save at a save pad in the old version first, then update. Give the new ROM the
+same file name as the old one, so the emulator finds your save.
 
 - Super Android 13 has a new look: the Super Android 13 that was cut from *Buu's Fury*, found in a prototype of that
-  game, with his own moves and his own death. He was a recoloured Broly before.
+  game, with his own moves and his own death. He was a recoloured Broly before. His fight is unchanged.
 
 ## v1.0.4 (2026-12-21)
 

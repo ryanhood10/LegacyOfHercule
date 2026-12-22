@@ -2,6 +2,12 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-21: v1.0.5 published (Super Android 13's new look)
+
+The Buu's Fury prototype Super 13 (below), nothing else. Full regression on `build/v105t` with `PLAY=build/v105`: exit 0,
+no TIMEOUT / CRASH / FAIL, the one-player chain clean. Published on itch.io (v1.0.4 hidden) and GitHub (release `v1.0.5`;
+README, MANUAL, CHANGELOG updated). Zip SHA-256 `e81cf892...5c77a`, patched ROM CRC32 `051d9274`, SHA-1 `f7dccec8...`.
+
 ## 2026-12-21: the headless runner records video with sound
 
 `rec PATH` / `rec off` (`tools/headless/st_headless.c`, `docs/testing.md` "Video with sound"): every frame's picture and
