@@ -1,5 +1,5 @@
 {
-  "_": "Side chapter 'Gero's computer' in the ten-day wait (docs/story.md 4g): Krillin (P1) + Android 16 (P2, the last party slot, src/coop/a16player.c) back to Dr. Gero's lab: the workshop scene, the world map star, two generators, the rubble at the cave mouth, the bunker's two Android 19s (stat 120 + 121, BOSS_PAIR in src/coop/bosses.c), the Android 13 file, the birds, home as Krillin + Hercule. Flags 420-439. Scripts in ch9_gero.lscript.",
+  "_": "Side chapter 'Gero's computer' in the ten-day wait (docs/story.md 4g): Krillin (P1) + Android 16 (P2, the last party slot, src/coop/a16player.c) back to Dr. Gero's lab: the workshop scene, the world map star, the rubble at the cave mouth, the bunker's two Android 19s (stat 120 + 121, BOSS_PAIR in src/coop/bosses.c), the Android 13 file, the birds, home as Krillin + Hercule. Flags 420-439. Scripts in ch9_gero.lscript.",
   "sources": [
     "data/story/ch9_gero.lscript"
   ],
@@ -36,17 +36,10 @@
       ]
     },
     {
-      "map": {"zone": 8, "area": 27},
-      "_": "the west generator (Gero's second stage)",
+      "map": {"zone": 8, "area": 1},
+      "_": "the landing: once, walking off the pad (the rect is the clearing west of it, where every exit is): where the computer is and the way there (flag 427)",
       "add_triggers": [
-        {"like": 0, "rect": [448, 152, 505, 233], "payload": "seq:ch9_gen_west", "condition": "script:ch9_gen_west_cond"}
-      ]
-    },
-    {
-      "map": {"zone": 8, "area": 40},
-      "_": "the east generator (Gero's third stage)",
-      "add_triggers": [
-        {"like": 0, "rect": [9, 241, 56, 368], "payload": "seq:ch9_gen_east", "condition": "script:ch9_gen_east_cond"}
+        {"kind": "dialogue", "rect": [0, 0, 236, 200], "payload": "seq:ch9_landing", "condition": "script:ch9_landing_cond"}
       ]
     },
     {

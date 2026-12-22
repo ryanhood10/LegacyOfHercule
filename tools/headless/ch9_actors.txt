@@ -1,5 +1,5 @@
 # Krillin and Android 16 in "Gero's computer" (docs/story.md 4g, data/story/ch9_gero, CoopCall 22). Since Ryan, 2026-11-05: a party member nobody plays is not in the scene:
-# the one of the two nobody plays has no actor (16 only for the birds alone as Krillin, kept for the plot); before, he walked into the generator, rubble and bunker scenes as an actor (Krillin sprite 76, record
+# the one of the two nobody plays has no actor (16 only for the birds alone as Krillin, kept for the plot); before, he walked into the generator (dropped 2026-12-22), rubble and bunker scenes as an actor (Krillin sprite 76, record
 # 0x082E94B4; 16 sprite 8, record 0x081E07C4), steps back to the wall for the 19s, and stands for the birds; a played
 # character has no actor. Four pairings: co-op Krillin / 16, co-op 16 / Krillin, alone as Krillin, alone as 16.
 # From a debug-menu savestate: python tools/headless/st_test.py tools/headless/ch9_actors.txt ROM build/<dir>/hl/menu.ss --out build/<dir>/hl
@@ -17,22 +17,6 @@ poke32 FLAGS+0x14 0xFFFFFFFF
 flags +420
 poke32 0x0203FD08 11
 frames 30
-poke32 0x0203FD0C 0x1B08
-poke32 0x0203FD54 0x00BE01DC
-poke32 0x0203FD08 5
-frames 200
-echo == co-op Krillin + 16: the west generator: Krillin's actor (0), 16's actor (0)
-entrec 0x082E94B4
-entrec 0x081E07C4
-shot kc_gen
-mash 3 120
-frames 120
-mash 4 90
-frames 200
-echo == co-op Krillin + 16: after the generator: no actor (0, 0)
-entrec 0x082E94B4
-entrec 0x081E07C4
-flags +423 +424
 poke32 0x0203FD0C 0x3008
 poke32 0x0203FD54 0x0122008C
 poke32 0x0203FD08 5
@@ -102,22 +86,6 @@ poke32 0x0203FD08 11
 frames 30
 poke8 0x0203F000 7
 poke8 0x0203FF84 6
-poke32 0x0203FD0C 0x1B08
-poke32 0x0203FD54 0x00BE01DC
-poke32 0x0203FD08 5
-frames 200
-echo == co-op 16 + Krillin: the west generator: Krillin's actor (0), 16's actor (0)
-entrec 0x082E94B4
-entrec 0x081E07C4
-shot ac_gen
-mash 3 120
-frames 120
-mash 4 90
-frames 200
-echo == co-op 16 + Krillin: after the generator: no actor (0, 0)
-entrec 0x082E94B4
-entrec 0x081E07C4
-flags +423 +424
 poke32 0x0203FD0C 0x3008
 poke32 0x0203FD54 0x0122008C
 poke32 0x0203FD08 5
@@ -185,22 +153,6 @@ poke32 FLAGS+0x14 0xFFFFFFFF
 flags +420
 poke32 0x0203FD08 11
 frames 30
-poke32 0x0203FD0C 0x1B08
-poke32 0x0203FD54 0x00BE01DC
-poke32 0x0203FD08 5
-frames 200
-echo == alone as Krillin: the west generator: Krillin's actor (0), 16's actor (0)
-entrec 0x082E94B4
-entrec 0x081E07C4
-shot k1_gen
-mash 3 120
-frames 120
-mash 4 90
-frames 200
-echo == alone as Krillin: after the generator: no actor (0, 0)
-entrec 0x082E94B4
-entrec 0x081E07C4
-flags +423 +424
 poke32 0x0203FD0C 0x3008
 poke32 0x0203FD54 0x0122008C
 poke32 0x0203FD08 5
@@ -270,22 +222,6 @@ poke32 0x0203FD08 11
 frames 30
 poke8 0x0203F000 7
 poke8 0x0203FF84 7
-poke32 0x0203FD0C 0x1B08
-poke32 0x0203FD54 0x00BE01DC
-poke32 0x0203FD08 5
-frames 200
-echo == alone as 16: the west generator: Krillin's actor (0), 16's actor (0)
-entrec 0x082E94B4
-entrec 0x081E07C4
-shot a1_gen
-mash 3 120
-frames 120
-mash 4 90
-frames 200
-echo == alone as 16: after the generator: no actor (0, 0)
-entrec 0x082E94B4
-entrec 0x081E07C4
-flags +423 +424
 poke32 0x0203FD0C 0x3008
 poke32 0x0203FD54 0x0122008C
 poke32 0x0203FD08 5

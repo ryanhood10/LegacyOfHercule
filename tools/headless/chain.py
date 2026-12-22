@@ -441,7 +441,7 @@ def st07_ch7_cell(s):
 
 def st08_gero_computer(s):
     """The ten-day wait, Gero's computer (data/story/ch9_gero): Dr. Briefs' workshop (16 wakes: Krillin player 1, 16 player 2's), the
-    two generators (Gero's old stages), area 47's top exit, the rubble at the cave mouth (16 punches through), the basement to the
+    area 47's top exit (the two generators were dropped, 2026-12-22), the rubble at the cave mouth (16 punches through), the basement to the
     bunker, the two 19s won, home (flag 421)."""
     s.gap("+155 +156", "the ten-day wait's opening at Capsule Corp (the receptionist, Roshi in the atrium, Bulma and Dr. Briefs over "
           "16's memory, Bulma's Scouter)")
@@ -462,8 +462,7 @@ def st08_gero_computer(s):
     s.shot("s08_workshop")
     s.flag(420)
     s.out("echo EXPECT 0203f000: 0[67]", "peek8 0x0203F000 1")   # Krillin, or 16 alone
-    for za, xy, pre in (("0x1B08", "0x00BE01DC", "mash 3 120;frames 120;mash 4 90"), ("0x2808", "0x012C001E", "mash 3 120;frames 120;mash 4 90"),
-                        ("0x2F08", "0x003C00AC", "keys 0x40;frames 150;keys 0;frames 200"),
+    for za, xy, pre in (("0x2F08", "0x003C00AC", "keys 0x40;frames 150;keys 0;frames 200"),
                         ("0x3008", "0x0122008C", "mash 3 200;frames 100;mash 4 90;keys 0x40;frames 150;keys 0;frames 150"),
                         ("0x3D08", "0x00A50050", "keys 0x40;frames 90;keys 0;frames 150"),
                         ("0x4008", "0x00B400F0", "keys 0x40;frames 90;keys 0;frames 200")):

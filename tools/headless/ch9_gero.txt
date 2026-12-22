@@ -32,24 +32,6 @@ poke32 0x0203FD54 0x03E809C4
 poke32 0x0203FD08 5
 frames 240
 shot g06_worldmap
-# west generator (zone 8 area 27)
-poke32 0x0203FD0C 0x1B08
-poke32 0x0203FD54 0x00BE01DC
-poke32 0x0203FD08 5
-frames 200
-shot g07_gen_west
-mash 3 120
-frames 120
-mash 4 90
-# east generator (zone 8 area 40)
-poke32 0x0203FD0C 0x2808
-poke32 0x0203FD54 0x012C001E
-poke32 0x0203FD08 5
-frames 200
-mash 3 120
-frames 120
-shot g08_gen_east
-mash 4 90
 # area 47's top exit into the clearing (area 48)
 poke32 0x0203FD0C 0x2F08
 poke32 0x0203FD54 0x003C00AC

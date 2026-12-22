@@ -399,7 +399,8 @@ only while the chapter runs. West City's star (193, 25: before the Dragon Radar,
 | 63 | trigger 0 (flag 139 clear): the master computer scene | a new dialogue trigger (420 set, 425 clear): the bunker scene; record 1 = Android 19, stat 120 |
 
 Area 61's doors are unchanged (flag 138 set: to 64). Areas 27 and 40 (the generators of Gero's
-stages) get one dialogue trigger each on the stock trigger's rect. A `WarpToMapNoEntities` into 48
+stages) had one dialogue trigger each until 2026-12-22 (dropped). Area 1 (the landing) gets a dialogue trigger on
+(0,0)-(236,200), the clearing west of the pad where every exit is: 16's line on the way (flag 427). A `WarpToMapNoEntities` into 48
 also runs the on-load script (the bunker's ending lands there with the cave open).
 
 ## 9c. The arctic landing on the world map (`data/story/arctic_route.*`, 2026-10-19)

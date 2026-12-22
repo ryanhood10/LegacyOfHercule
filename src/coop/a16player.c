@@ -27,6 +27,7 @@ ROM_FN(int, ObjVram_Largest, (void *list), 0x08006D71);
 ROM_FN(void *, ProjBase_Init, (void *obj, int vram_bytes, Entity *owner), 0x08013BC1);
 ROM_FN(void, ProjBase_UpdateBox, (void *obj), 0x08013BF5);
 ROM_FN(void, Player_LaunchPoint, (s32 *xy, const Entity *e), 0x08007A27);
+ROM_FN(void, Party_LevelUp, (PartyState *p, int slot, int from, int to), 0x08003CA1);   // his own growth draws (party.c)
 #define PROJ_VTABLE    0x080259C4u              // the NPC ki blast's vtable (krillin.c): copied, slots replaced
 #define PROJ_MESSAGE   0x08013D69u
 #define SHAKE_HEAD     (*(void **)0x03000FF4)
@@ -59,6 +60,21 @@ static const CharacterEntry *a16_base(void) {
     return best;
 }
 
+// Krillin up to the strongest fighter's level with his own growth draws, quietly (no level-up box in the scene), full HP
+// and EP. He gains levels only when played, so most saves reached the chapter with him near level 1: player 1 with two
+// players and the one played after the chapter (Ryan, 2026-12-22: "Yes, level him up")
+static void krillin_catch_up(void) {
+    PartyState *p = g_Party;
+    CharacterEntry *k = &p->chars[KRILLIN_SLOT];
+    const CharacterEntry *b = a16_base();
+    int from = Character_GetLevel(k), to = Character_GetLevel(b);
+    if (to <= from) return;
+    k->exp = b->exp;
+    Party_LevelUp(p, KRILLIN_SLOT, from, to);
+    k->hp = k->max_hp;
+    k->ep = k->max_ep;
+}
+
 // 16's entry in his slot: the strongest fighter's level with stronger numbers, his four moves
 static void a16_fill(void) {
     PartyState *p = g_Party;
@@ -86,7 +102,8 @@ void a16_join(void) {
         else flag_clear_hook(p, A16_FLAG_SAVED + s);
         p->chars[s].flags &= ~2u;
     }
-    a16_fill();
+    a16_fill();                 // 16 first: on the strongest before Krillin ties him (a tie keeps Krillin as the base)
+    krillin_catch_up();
     p->chars[KRILLIN_SLOT].flags |= 3;
     flag_set_hook(p, A16_FLAG_ACTIVE);
 }
@@ -109,12 +126,13 @@ void a16_leave(void) {
 static u16 rescale(u32 v, u32 now, u32 was) { return pct(v, now * 100 / was); }
 void a16_frame(void) {
     CharacterEntry *a = &g_Party->chars[A16_SLOT];
-    // a save from inside the chapter made before 2026-12-22 holds 16 at Krillin's level: once, he is made again
-    // on the strongest fighter (full HP and EP, his four moves)
+    // a save from inside the chapter made before 2026-12-22 holds 16 at Krillin's level: once, Krillin catches up and
+    // 16 is made again on the strongest fighter (full HP and EP, his four moves)
     if ((a->flags & 1) && a->display_row == A16_ROW && flag_test_hook(g_Party, A16_FLAG_ACTIVE)
             && !flag_test_hook(g_Party, A16_FLAG_DONE) && !flag_test_hook(g_Party, A16_FLAG_REBASED)) {
         u32 flags = a->flags;
         a16_fill();
+        krillin_catch_up();
         a->flags = flags | A16_MOVES;
         return;
     }

@@ -1,6 +1,6 @@
 ; Chapter 9 side chapter "Gero's computer" (docs/story.md 4g): Krillin (player 1) and Android 16 (player 2,
 ; the last party slot: src/coop/a16player.c, CoopCall 11 / 12) go back to Dr. Gero's lab during the ten-day
-; wait. Flags 420-439: 420 running (16 joined; he stays selectable until the Cell Games), 421 over, 422 rubble punched, 423 / 424 west / east generator down,
+; wait. Flags 420-439: 420 running (16 joined; he stays selectable until the Cell Games), 421 over, 422 rubble punched, 423 / 424 west / east generator down (unused since 2026-12-22: the generators were dropped), 427 the landing's line said,
 ; 425 bunker done, 430 + slot the selectable bits saved by the lock.
 ; Opcode 0x05 (lscript "Not") is the VM's logical OR (decompiled 0x08008FE6; docs/scripts.md 2.1).
 
@@ -40,20 +40,13 @@ script ch9_active_cond
     END
 end
 
-script ch9_gen_west_cond
+script ch9_landing_cond
     StackTestStoryFlag 420
     StackTestStoryFlagNot 421
     And
-    StackTestStoryFlagNot 423
+    StackTestStoryFlagNot 422
     And
-    END
-end
-
-script ch9_gen_east_cond
-    StackTestStoryFlag 420
-    StackTestStoryFlagNot 421
-    And
-    StackTestStoryFlagNot 424
+    StackTestStoryFlagNot 427
     And
     END
 end
@@ -186,120 +179,25 @@ sequence ch9_workshop
         END
 end
 
-; ---- zone 8 areas 27 and 40: Gero's generators under the waterfalls -------------------------------
-; 16's lines are his when someone plays him, else player 1's (alone as Krillin, who traded at a save pad)
-
-sequence ch9_gen_west
-  [0] script
+; ---- zone 8 area 1: the landing. Once, walking off the pad: where the computer is and the way there (Ryan, 2026-12-22:
+; "i got to geros lab and nothing happened"; the route: west out of this clearing, then north to the lab's gate, area 16,
+; through the lab, area 47, to the clearing behind it, area 48). 16's line is his when someone plays him, else player 1's
+sequence ch9_landing
+  [0] script                             ; 16 played (next 1), else player 1 says it (2)
         SetPlayerVisible 0
-        PanCameraToPosition 270, 10, 3
-        PlayAudio 50
-        END
-  [1] text 0 "@^Under the waterfall, one of Dr. Gero's generators is humming again."
-  [2] script                             ; 16 played (next 3), else player 1 says it (4)
+        SetStoryFlag 427
         CoopCall 22, 4, 7, 0
         JumpIfFalse a
-        PushByte 3
+        PushByte 1
         END
       a:
-        PushByte 4
+        PushByte 2
         END
-  [3] text 26 "ANDROID 16: This generator feeds the bunker's defenses.  Stand back." -> 5
-  [4] fmt 250 "%s: This generator feeds the bunker's defenses.  Stand back." -> 5
+  [1] text 26 "ANDROID 16: Gero's computer is in a bunker under his lab.\x0bThe lab is west of here, then north through the mountains.\x0bThe blast sealed the cave behind it.  I will open it." -> 3
+  [2] fmt 250 "%s: Gero's computer is in a bunker under his lab.\x0bThe lab is west of here, then north through the mountains.\x0bThe blast sealed the cave behind it.  We'll open it." -> 3
         PushActiveCharNameUpper
         END
-  [5] script
-        PlayAudio 26
-        WaitFrames 20
-        WhiteFlash 10
-        ScreenShake 0, 20, 30
-        PlayAudio 20
-        WaitFrames 40
-        SetStoryFlag 423
-        StackTestStoryFlag 424
-        JumpIfFalse one
-        CoopCall 22, 4, 7, 0
-        JumpIfFalse b2
-        PushByte 8
-        END
-      b2:
-        PushByte 9
-        END
-      one:
-        CoopCall 22, 4, 7, 0
-        JumpIfFalse o2
-        PushByte 6
-        END
-      o2:
-        PushByte 7
-        END
-  [6] text 26 "ANDROID 16: One generator is down.\x0bThe other is under the waterfall east of the mountain pass." -> 10
-  [7] fmt 250 "%s: One generator is down.\x0bThe other is under the waterfall east of the mountain pass." -> 10
-        PushActiveCharNameUpper
-        END
-  [8] text 26 "ANDROID 16: Both generators are down.  Now, the lab." -> 10
-  [9] fmt 250 "%s: Both generators are down.  Now, the lab." -> 10
-        PushActiveCharNameUpper
-        END
-  [10] script
-        SetActiveEntity 0
-        SetPlayerVisible 1
-        END
-end
-
-sequence ch9_gen_east
-  [0] script
-        SetPlayerVisible 0
-        PanCameraToPosition 80, 60, 3
-        PlayAudio 50
-        END
-  [1] text 0 "@^Under the waterfall, one of Dr. Gero's generators is humming again."
-  [2] script                             ; 16 played (next 3), else player 1 says it (4)
-        CoopCall 22, 4, 7, 0
-        JumpIfFalse a
-        PushByte 3
-        END
-      a:
-        PushByte 4
-        END
-  [3] text 26 "ANDROID 16: This generator feeds the bunker's defenses.  Stand back." -> 5
-  [4] fmt 250 "%s: This generator feeds the bunker's defenses.  Stand back." -> 5
-        PushActiveCharNameUpper
-        END
-  [5] script
-        PlayAudio 26
-        WaitFrames 20
-        WhiteFlash 10
-        ScreenShake 0, 20, 30
-        PlayAudio 20
-        WaitFrames 40
-        SetStoryFlag 424
-        StackTestStoryFlag 423
-        JumpIfFalse one
-        CoopCall 22, 4, 7, 0
-        JumpIfFalse b2
-        PushByte 8
-        END
-      b2:
-        PushByte 9
-        END
-      one:
-        CoopCall 22, 4, 7, 0
-        JumpIfFalse o2
-        PushByte 6
-        END
-      o2:
-        PushByte 7
-        END
-  [6] text 26 "ANDROID 16: One generator is down.\x0bThe other is under the waterfall west of the mountain pass." -> 10
-  [7] fmt 250 "%s: One generator is down.\x0bThe other is under the waterfall west of the mountain pass." -> 10
-        PushActiveCharNameUpper
-        END
-  [8] text 26 "ANDROID 16: Both generators are down.  Now, the lab." -> 10
-  [9] fmt 250 "%s: Both generators are down.  Now, the lab." -> 10
-        PushActiveCharNameUpper
-        END
-  [10] script
+  [3] script
         SetActiveEntity 0
         SetPlayerVisible 1
         END
@@ -308,18 +206,10 @@ end
 ; ---- zone 8 area 48: the sealed cave mouth -----------------------------------------------------------
 
 sequence ch9_rubble
-  [0] script                             ; both generators down: the rubble goes (next 1), else the generators first (8)
+  [0] script                             ; the rubble goes at the first visit (the two generators before it were dropped, Ryan 2026-12-22)
         SetPlayerVisible 0
         PanCameraToPosition 40, 170, 2
         PlayAudio 50
-        StackTestStoryFlag 423
-        StackTestStoryFlag 424
-        And
-        JumpIfFalse L1
-        PushByte 1
-        END
-      L1:
-        PushByte 8
         END
   [1] script                             ; Krillin played (next 2), else 3
         CoopCall 22, 4, 6, 0
@@ -340,7 +230,7 @@ sequence ch9_rubble
         END
   [4] text 26 "ANDROID 16: Stand back." -> 6
   [5] text 73 "KRILLIN: ...Then again, nothing a little ki can't fix.\x0bStand back!" -> 6
-  [6] script                             ; the rubble goes; then Krillin's quip when both are there (next 7), else 12
+  [6] script                             ; the rubble goes; then Krillin's quip when both are there (next 7), else 8
         CoopCall 22, 4, 7, 0
         JumpIfFalse K0
         PlayAudio 26
@@ -367,34 +257,12 @@ sequence ch9_rubble
         PushByte 7
         END
       L1:
-        PushByte 12
+        PushByte 8
         END
-  [7] text 73 "KRILLIN: ...Remind me never to arm-wrestle you." -> 12
-  [8] script                             ; the generators first: Krillin played (next 9), else 10
-        CoopCall 22, 4, 6, 0
-        JumpIfFalse a
-        PushByte 9
-        END
-      a:
-        PushByte 10
-        END
-  [9] text 73 "KRILLIN: Aw, no...  The cave collapsed when the lab blew up."
-  [10] script                            ; 16 played (next 11), else player 1 says it (14)
-        CoopCall 22, 4, 7, 0
-        JumpIfFalse a
-        PushByte 11
-        END
-      a:
-        PushByte 14
-        END
-  [11] text 26 "ANDROID 16: The rubble is not the problem.\x0bTwo of Gero's generators feed the bunker's defenses again:\x0bone under the waterfall west of the mountain pass, one under the waterfall to the east.\x0bWe shut them down first."
-  [12] script
+  [7] text 73 "KRILLIN: ...Remind me never to arm-wrestle you." -> 8
+  [8] script
         SetActiveEntity 0
         SetPlayerVisible 1
-        END
-  stop
-  [14] fmt 250 "%s: The rubble is not the problem.\x0bTwo of Gero's generators feed the bunker's defenses again:\x0bone under the waterfall west of the mountain pass, one under the waterfall to the east.\x0bWe shut them down first." -> 12
-        PushActiveCharNameUpper
         END
 end
 

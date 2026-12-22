@@ -9,6 +9,10 @@
 - Android 16 now joins at the level of your strongest fighter, with his own boost on top. Before, he copied
   Krillin's level, which stays low unless you play Krillin, so 16 could be weaker than the enemies of his chapter.
   A save made inside his chapter gets the stronger 16 when you load it.
+- Android 16's chapter no longer has the two generator scenes at the waterfalls. When you land in the
+  Northern Mountains, 16 tells you where Gero's computer is and which way to go.
+- Krillin also catches up to your strongest fighter's level when Android 16's chapter starts. He was usually
+  still at level 1, and you play him in that chapter with two players and after it.
 - When Goku joins on Kami's Lookout, he now says that Dr. Briefs wants you in his workshop at Capsule Corporation.
 - While Android 16's chapter runs, the world map shows one story star (Dr. Gero's lab). West City's star comes
   back after the chapter, for Bulma's Dragon Radar.

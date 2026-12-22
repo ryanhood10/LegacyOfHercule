@@ -2,6 +2,29 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-22: 16's chapter: no generators, a line at the landing (not released yet)
+
+Ryan: the two waterfall scenes where 16 shuts down a generator: "Remove the whole step". The scenes, their triggers
+(zone 8 areas 27 and 40) and the rubble's "generators first" branch are gone: the rubble at the cave mouth clears at
+the first visit (flags 423 / 424 unused). Ryan then: "i got to geros lab and nothing happened". On the first walk off
+the landing pad (zone 8 area 1, a dialogue trigger on the clearing west of the pad, flag 427) 16 says (Claude's
+lines): "Gero's computer is in a bunker under his lab. The lab is west of here, then north through the mountains.
+The blast sealed the cave behind it. I will open it." (player 1 says it, ending "We'll open it.", when nobody plays
+16). The route from the landing (BFS over the exits): 1 -> 7 -> 8 -> 9 -> 12 -> 13 -> 14 -> 16 (the lab's gate) ->
+47 -> 48. Headless: the line shows on walking west, 427 set, the rubble scene sets 422. The chain's stage 08,
+`ch9_gero.txt` and `ch9_actors.txt` no longer visit the generators.
+
+## 2026-12-22: Krillin catches up when 16's chapter starts (not released yet)
+
+Checked how 16's chapter ends (headless, the chain's save after it): Krillin lands beside Bulma, the journal's story
+quests are "Get the Dragon Radar from Bulma" and "Collect the seven Dragon Balls", the lab's star is gone and West
+City's is the one story star; with the Radar the Dragon Balls' stars show. Krillin was still level 1 (70 HP, strength
+2): player 1 for the chapter with two players, and the one played after it. Ryan: "Yes, level him up". At the
+chapter's start (`a16_join`, and the once-only rebuild of an older save inside the chapter) Krillin's EXP is raised to
+the strongest fighter's and the stock level-up (`Party_LevelUp` 0x08003CA1, his own growth draws) runs quietly, no box,
+then full HP and EP. 16 is made first, so he still copies the strongest (a tie would make Krillin his base). Headless:
+Krillin 503 HP, strength 12,822; 16 1,073 HP as before.
+
 ## 2026-12-22: Android 16 joins at the strongest fighter's level (not released yet)
 
 Ryan, playing 16's chapter alone: a snake killed 16 in two hits; "hes supposed to be extremely powerful". 16's entry

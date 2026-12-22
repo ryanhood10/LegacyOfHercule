@@ -1135,7 +1135,7 @@ python tools/headless/st_test.py tools/headless/ch9_gero.txt build/gero/log2-coo
 `tools/headless/ch9_gero.txt` Map Tests the workshop with the wait's flags (151, 155-157), plays the
 scene, checks the party (active slot 6, `coop.p2_slot` 7), sets flags 0-191, then warps (COOP_CMD_WARP)
 to each beat and lets its trigger fire: the world map near the zone 8 landing (the star on the
-minimap), the two generators, area 47's top exit, the rubble, the doors 61 -> 64 -> 63, the bunker; it
+minimap), area 47's top exit (the generators were dropped 2026-12-22), the rubble, the doors 61 -> 64 -> 63, the bunker; it
 wins the fight with `COOP_CMD_STORY_WIN`, then the 13 file, the birds and home (active 6, player 2 slot
 5, flags 420-425 set). Savestates `g_ws.ss`, `g_fight.ss`, `g_home.ss` land beside the shots.
 
@@ -1150,7 +1150,7 @@ state saved after the party switch sometimes left every boss idle.
 **Krillin and 16 as actors** (`tools/headless/ch9_actors.txt`, 2026-11-01): four pairings (co-op Krillin / 16,
 co-op 16 / Krillin, alone as Krillin, alone as 16), each Map Testing area 48 (entry 250) with flags 0-191 and 420
 and `COOP_CMD_A16_PARTY`, then a pairing's slots (`poke8 0x0203F000`, `coop.p2_slot` 0x0203FF84). It warps to the
-west generator, the rubble and the bunker and counts the actors with `entrec` (Krillin's NPC set 76 = record
+rubble and the bunker (the west generator until 2026-12-22) and counts the actors with `entrec` (Krillin's NPC set 76 = record
 0x082E94B4, 16's actor sprite 8 = 0x081E07C4; a played Krillin or 16 has other sprites, 161 / 175): the one of the
 two nobody plays stands in each scene (16 alone in the generator scenes, which have no Krillin lines), none after
 each scene, both by the wall during the 19s' fight; the birds count the other one of the two beside player 1, who
