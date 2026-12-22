@@ -137,10 +137,18 @@ sequence ch9_workshop
         END
   [1] text 48 "DR. BRIEFS: Ah, there you are!  Good news: Android 16 is all fixed up.\x0bAnd that nasty bomb Dr. Gero hid inside him?  Gone.  I took it out myself!"
   [2] text 36 "BULMA: He hasn't moved since we closed him up, though.\x0bDad, are you sure you connected everything?"
-  [3] script                             ; 16 stirs on the table
+  [3] script                             ; 16 stirs, sits up and steps down off the table (his body there was decorations 6 / 7)
         WaitFrames 40
         PlayAudio 62
-        WaitFrames 50
+        WaitFrames 40
+        FindEntityByType 6
+        FindEntityByType 7
+        SpawnCharacterEntity 8, 360, 146
+        SetEntityFacing 8, 0
+        WaitFrames 20
+        WalkToPosition 8, 360, 168
+        SetEntityFacing 8, 0
+        WaitFrames 20
         END
   [4] text 26 "ANDROID 16: ...Systems online."
   [5] text 26 "ANDROID 16: I am receiving a signal.\x0bIt comes from Dr. Gero's laboratory in the Northern Mountains.\x0bHis computer is running again."
@@ -306,8 +314,14 @@ sequence ch9_bunker
         PushByte 8
         END
   [7] text 26 "ANDROID 16: Do not let them grab you.  I will do the punching."
-  [8] script
+  [8] script                             ; the pods open: a hum, a flash, the floor shakes as the two 19s step out
+        PlayAudio 62
+        WaitFrames 30
+        WhiteFlash 10
+        ScreenShake 0, 20, 30
         TriggerMapEvent 1
+        PlayAudio 20
+        WaitFrames 30
         SetPlayerVisible 1
         DrawBossHealthBar 12
         PlayMusic 35

@@ -2,6 +2,16 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-22: 16's chapter: he gets up off the table; the pods open (not released yet)
+
+A pass over the chapter in both modes (Ryan: "spot areas ... where there could be bugs in 1p or 2p ... if any
+cutscenes, make them amazing"): `ch9_gero.txt` co-op and alone, the chain's stage 08, the ending's journal and
+world map (see the entry below) all as they should be. Two scenes were still: in the workshop 16 only "stirred"
+(a sound) on the table and spoke lying down; now after the sound his body (decorations 6 / 7) goes and his actor
+(sprite 8) sits up on the table and steps down in front of it, facing the room, for his lines (the warp at the
+scene's end clears him as before). In the bunker the two 19s appeared on the text box's close; now a hum, a white
+flash and a shake, and they step out on it. Headless, both modes: the shots show 16 standing by the empty table.
+
 ## 2026-12-22: 16's chapter: no generators, a line at the landing (not released yet)
 
 Ryan: the two waterfall scenes where 16 shuts down a generator: "Remove the whole step". The scenes, their triggers
