@@ -1074,7 +1074,7 @@ to (96, 160), hold Up, press A, `waitmap 15 2`. "Round 1" shows about 220 frames
   input polls (game-loop iterations: against `g_FrameCounter`, which ticks in VBlank, they count lag),
   +0x1C the round's four records.
 - `poke32 0x0203FD08 13` (`COOP_CMD_WAVE_CLEAR`): every standing enemy dies the regular death (EXP to
-  player 1); `poke32 0x0203FD0C N` then `poke32 0x0203FD08 14` (`COOP_CMD_WAVE_SKIP`): the next round
+  player 1), except the bunker's Android 13 (so a run can clear his robot rounds: `0203E9DC` + 5 = the round); `poke32 0x0203FD0C N` then `poke32 0x0203FD08 14` (`COOP_CMD_WAVE_SKIP`): the next round
   announced is N (11 = completed). Refill the players between rounds (`poke16 0x0203F00C 999`, slot 1
   at 0x0203F028, Hercule 0x0203F098): an idle pair dies by round 5. Level-up dialogs need extra A.
 - Leaving: warp to (308, 230) in the chamber and hold Up (the door rect (272, 200)-(344, 216)).

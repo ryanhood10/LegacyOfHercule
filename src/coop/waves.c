@@ -14,6 +14,7 @@
 //   WS_FIGHT    the round's enemies are on the map; when none is left standing -> WS_CLEAR
 //   WS_DONE     past round 10: the sequence said "Training completed!"; nothing more happens
 #include "coop.h"
+#include "bosses.h"
 
 #define WAVE_ZONE   15
 #define WAVE_AREA   2
@@ -162,11 +163,15 @@ void wave_spawn(void) {
 
 // Test command (COOP_CMD_WAVE_CLEAR): every standing enemy on the map dies the regular death (EXP to
 // player 1, popup, removal; one blow through OnHit left fliers and dodgers standing).
+Entity *enemy_of_stat(int stat);   // enemies.c
+
 void wave_clear_all(void) {
     EntityList *l = g_EntityList;
+    Entity *a13 = enemy_of_stat(BUNKER13_STAT);
     for (int i = l->count - 1; i >= 0; i--) {
         Entity *e = l->items[i];
         if (!e || !(e->vtable == (u32 *)ENEMY_VTABLE || e->vtable == coop2.enemy_vtable) || e->hp <= 0) continue;
+        if (e == a13) continue;           // the bunker's 13 stands: only his robots fall (bunker tests)
         e->hp = 0;
         EntityList_Broadcast(g_SceneTable[1], 0xF, e);
         Enemy_RegularDeath(ENEMY_CLASS_REGULAR, e);

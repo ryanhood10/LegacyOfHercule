@@ -220,6 +220,7 @@ void vm_coop_call(s32 *st) {
     case 36: { s32 v; if (popo_call(a, b, c, &v)) vm_push(st, v); break; }      // its hidden room and Mr. Popo (popo.c)
     case 37: { s32 v = 0; if (cine_call(a, b, c, &v)) vm_push(st, v); break; }  // the cinematic helpers (cine.c)
     case 38: { s32 v; if (trophy_call(a, b, c, &v)) vm_push(st, v); break; }   // the trophy hall (trophy.c)
+    case 39: { s32 v = bunker_call(a); if (a == 2) vm_push(st, v); break; }   // 13's robots in Gero's bunker (bunker.c)
     case 17:
         if (a == 1) vm_push(st, s13_call(1, 0, 0));
         else s13_call(a, b, c);
@@ -259,6 +260,7 @@ void coop_call_tick(void) {
         run_sequence_soon(coop2.call_end_seq);
     }
     waves_tick();
+    bunker_tick();
     chamber_tick();
     trophy_tick();
     cine_tick();

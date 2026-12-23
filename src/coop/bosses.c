@@ -43,11 +43,12 @@ const u32 extra_stat_count = sizeof extra_stats / sizeof extra_stats[0];
 
 // 120-124: the "Gero's computer" side chapter (data/story/ch9_gero.*)
 static const ExtraStat gero_stats[] = {
-    // 120 / 121 the bunker's two Android 19 spare bodies against Krillin and Android 16 (Cell-saga numbers;
-    // 3600 HP, 23/17/16 until 2026-12-22, when Ryan found them easy against the boosted 16: now near the
-    // tournament's 400 rating, Perfect Cell's, each; docs/coop-design.md "Gero's bunker")
-    { 5, -1, 5400, -1, 32, 28, 26, 0 },
-    { 5, -1, 5400, -1, 32, 28, 26, 0 },
+    // 120 Android 13 in the bunker (Ryan, 2026-12-22: "much stronger than he ever was but still in his base form", in place of
+    // the two Android 19 spare bodies, 5400 HP and 32/28/26 each): 19's AI set and class (as 13's stats 110 / 112), more HP
+    // than the two 19s had together alone, harder hits than a 19; one boss with two players too (the rule below: 180 % HP)
+    { 5, -1, 9000, -1, 38, 32, 30, 0 },
+    // 121 the robots he calls in, three rounds of four (bunker.c): the lab's own robot, stat 66, with a no-twin rule
+    { 66, -1, 0, -1, 0, 0, 0, 0 },
 };
 #define GERO_STAT_COUNT (sizeof gero_stats / sizeof gero_stats[0])
 
@@ -107,10 +108,10 @@ static const BossRule rules[] = {
     // makes Broly rage once (full HP, stronger, faster; enemies.c)
     { BROLY_STAT, 0, BOSS_PAIR, PARAGUS_SPRITE, PARAGUS_STAT, 0, 0, 0 },
     { PARAGUS_STAT, 0, BOSS_PAIR | BOSS_PARTNER_ONLY | BOSS_RAGE, 0, 0, 0, 0, 0 },
-    // Gero's bunker: two Android 19 spare bodies at once, single-player too (Ryan: two 19s on screen, no more
-    // in co-op): the record's 19 is a BOSS_PAIR whose twin is the second 19; both-down, one defeat dialogue
-    { BUNKER19_STAT,  0, BOSS_PAIR, 12, BUNKER19B_STAT, 0, 0, 0 },
-    { BUNKER19B_STAT, 0, BOSS_PAIR | BOSS_PARTNER_ONLY, 0, 0, 0, 0, 0 },
+    // Gero's bunker: one Android 13 (Ryan, 2026-12-22: "even if it was 2p we could just make him stronger instead of
+    // duplicating. no twin rule"): with two players the lone boss's HP (hp_pct: 180 %); his robots never twin either
+    { BUNKER13_STAT, 0, BOSS_NO_TWIN, 0, 0, 100, 0, 0 },
+    { BUNKER_ROBOT_STAT, 0, BOSS_NO_TWIN, 0, 0, 0, 0, 0 },
     // The Cell Games (docs/story.md 4h): one Perfect Cell per fight until the end (stats 21-24 alone, the
     // Juniors (26) alone in their solo fights), then two Perfect Cells in the final fight (stat 25 always a
     // pair with the copy 140, single-player too; both-down)

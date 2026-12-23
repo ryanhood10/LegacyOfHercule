@@ -77,18 +77,23 @@ keys 0
 frames 200
 map
 shot g11_bunker
-mash 1 90
-shot g12_assembly
-mash 5 90
+mash 3 90
+shot g12_a13
+mash 11 90
 frames 120
-shot g13_two_19s
+shot g13_fight
+# the first robot round (bunker.c: about 4 s into the fight): 13's call, the flash, four robots
+frames 300
+shot g13b_robots
+peek8 0x0203E9DC 8
 save g_fight.ss
-# COOP_CMD_STORY_WIN: both 19s down
+# COOP_CMD_STORY_WIN: 13 down (his robots leave), his blast, the flash, he is gone
 poke32 0x0203FD08 7
 frames 400
 mash 2 90
-shot g14_file13
-mash 4 90
+frames 200
+shot g14_a13_gone
+mash 5 90
 mash 1 500
 shot g15_birds
 mash 2 90

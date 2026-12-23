@@ -913,7 +913,7 @@ Story bosses are configured in `src/coop/bosses.c` (declarations and field meani
   | 114 | Android 13 in the arctic | 5 | 6000, 30/24/22; unused: the arctic encounter was removed 2026-10-18 (13 returns after Cell), the stat and its rule stay |
   | 115 | Broly | 29 | 8000, 52/54/50 |
   | 116 | Paragus | 29 | 2000, 24/22/20 |
-  | 120, 121 | the bunker's two Android 19 bodies ("Gero's computer") | 5 | 5400, 32/28/26 each (3600, 23/17/16 until 2026-12-22) |
+  | 120, 121 | the bunker's Android 13 and his robots ("Gero's computer"; the two Android 19 bodies until 2026-12-22) | 5, 66 | 13: 9000, 38/32/30; robots: stock |
 
   117-119 and 122-124 have no entry (the Gero chapter reserves 120-124). Take new numbers from
   `docs/ids.md`, the registry.
@@ -935,7 +935,7 @@ Story bosses are configured in `src/coop/bosses.c` (declarations and field meani
   | 114 (arctic 13) | `BOSS_NO_TWIN`, ends at 50 % (no map spawns it now) |
   | 78, 79 (Perfect Cell) | `BOSS_NO_TWIN`, ends at 50 % |
   | 115 (Broly) + 116 (Paragus) | `BOSS_PAIR`, partner Paragus (`PARAGUS_SPRITE` 170, stat 116); 116 has `BOSS_RAGE` |
-  | 120 + 121 (bunker 19s) | `BOSS_PAIR`, partner model 12 (19), stat 121 |
+  | 120 (bunker 13), 121 (his robots) | `BOSS_NO_TWIN` each; 120 with hp_pct 100 (180% HP in co-op); the 19s' `BOSS_PAIR` until 2026-12-22 |
 
   Any other boss (Imperfect Cell 60, Semi-Perfect Cell 76, ...) gets the default co-op twin: a
   same-model duplicate with the original's stat. A partner model needs every pose group the boss's AI
@@ -1050,6 +1050,17 @@ headless, Broly at 3000 HP when Paragus fell went back to 8000 with 62/64/56; a 
   at `0x0203FB00`, `cmd` +0x208, `cmd_arg` +0x20C.
 
 ## Gero's bunker and Android 16 as a player (2026-10-19, merged 2026-10-19)
+
+**Android 13 and his robots (2026-12-22; the two 19s below are the history).** The record (map 257, record 1)
+is stat 120 on sprite 165, one boss with `BOSS_NO_TWIN` (180% HP in co-op). `src/coop/bunker.c` runs his
+robots: `CoopCall 39, 0` at the fight's start; about 4 s in, 13 calls the first round (yellow rings at his
+feet and at four spots, sound 55, then a white flash, sound 23, and four records of stat 121 / sprite 78 on
+the map heap with the stock wander behaviour, `enemy_spawn_hook` + `EntityList_Add`, as `chamber.c`'s crew);
+2 s after a round is cleared the next, three in all; nothing while a scene runs; none once 13 is down; leaving
+the map ends it. His defeat scene's white cut calls `CoopCall 39, 1`: the robots still standing, his body and
+the boss bars leave (message 0xF, then a list remove), and his actor (165) stands in his place. OBJ VRAM with
+both players, 13 and four robots: the largest free run 20.7 KB (the text box needs 0x3800). Test: the
+`COOP_CMD_WAVE_CLEAR` test command spares 13, so a run can clear the rounds (`docs/testing.md`).
 
 **Two Android 19s.** Ryan wants two 19s on screen, in co-op and alone. The bunker's record (map 257,
 record 1) has stat **120** (19's stat 5 with overrides, in `gero_stats[]` of `bosses.c`, looked up

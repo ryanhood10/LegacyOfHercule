@@ -13,11 +13,11 @@
   Northern Mountains, 16 tells you where Gero's computer is and which way to go.
 - At the sealed cave in Android 16's chapter, 16 now walks up to the rocks and blasts them, and the rocks are
   gone afterwards (they stayed on screen before, though you could walk through them).
-- The two Android 19s in Gero's bunker are tougher.
+- Gero's bunker in Android 16's chapter has a new boss: Android 13 is there in place of the two Android 19s. He is
+  much stronger than before and calls in three rounds of four robots during the fight. You can fight the robots or
+  ignore them. When he is beaten he knocks you down with a big blast and escapes.
 - At the end of Android 16's chapter, Bulma gives you the Dragon Radar and tells you to find the seven Dragon Balls
   and bring them to Dende on Kami's Lookout.
-- The computer's messages in Gero's bunker are easier to read, and the Android 13 file now shows as the computer's
-  text instead of in Android 16's box.
 - Fixed: a piece of a text box showed at the right edge of the screen while Android 16 watched the birds.
 - Krillin also catches up to your strongest fighter's level when Android 16's chapter starts. He was usually
   still at level 1, and you play him in that chapter with two players and after it.

@@ -2,6 +2,18 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-22: 16's chapter: Android 13 in Gero's bunker, with his robots (not released yet)
+
+Ryan's plan (done 2026-12-22): 13 replaces the two Android 19s. He is at the computer, tells Krillin and 16 that his
+last stage is to take in two androids and that Cell got 17 and 18 first; one base-form 13, much stronger (stat 120,
+9000 HP, 38/32/30, `BOSS_NO_TWIN`: "make him stronger instead of duplicating"); "3 rounds of 4 robots total" called
+"with an animation and a flash" (`src/coop/bunker.c`, CoopCall 39, stat 121 = the lab robot, `.cine.bk`); beaten, "a
+huge blast (both players if there is 2 or just 1 if 1)", the players down, 13 gone in a flash; Krillin / 16 on where
+he went and Cell first; the computer smashed. The 19 captions and the 13 file caption are gone. Checked headless in
+all four lineups (co-op, 16 as player 1, alone as 16, alone as Krillin): the chapter ends at home with the usual
+flags; the three rounds (the wave-clear test command now spares 13), OBJ VRAM 20.7 KB largest free with four robots.
+`ch9_gero.txt` waits for the first round. Ideas: `docs/coop-design.md` "Gero's bunker", `docs/story.md` 4g.
+
 ## 2026-12-22: 16's chapter: Bulma hands over the Dragon Radar in the closing scene; every lineup checked (not released yet)
 
 Ryan: "can we just receive [it] in this cutscene?" (after the earlier fix he walked up, got the Radar, and had no idea

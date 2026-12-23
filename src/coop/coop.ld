@@ -108,6 +108,7 @@ SECTIONS
     .cineram (NOLOAD) : {
         KEEP(*(.cine))       /* cine.c: the cast, the hold state, the held charge, the tests' counters (<= 0x100) */
         KEEP(*(.cine.mv))    /* mapvisit.c: the map-visit bits (0x28, after cine.c's 0x84; partyram is full) */
+        KEEP(*(.cine.bk))    /* bunker.c: Android 13's robot rounds in Gero's bunker (0x18; partyram and comboram are full) */
     } > cineram
 
     .bss (NOLOAD) : {

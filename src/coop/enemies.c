@@ -827,3 +827,34 @@ BossBar *bossbar_create_hook(void *mem, Entity *e, int lo, int hi) {
     }
     return bar;
 }
+
+// The first standing enemy of a stat on the map (bunker.c: Android 13 among his robots), or 0
+Entity *enemy_of_stat(int stat) {
+    EntityList *l = g_EntityList;
+    for (int i = 0; i < l->count; i++) {
+        Entity *e = l->items[i];
+        if (is_enemy(e) && !is_a16(e) && !is_s13(e) && !tny_moves_base(e) && e->hp > 0 && record_of_const(e)->stat_index == stat) return e;
+    }
+    return 0;
+}
+
+// Every enemy of a stat leaves the map quietly, standing or down (bunker.c: the beaten 13's body before his actor stands up)
+void enemies_of_stat_remove(int stat) {
+    EntityList *l = g_EntityList;
+    for (int i = l->count - 1; i >= 0; i--) {
+        Entity *e = l->items[i];
+        if (!is_enemy(e) || is_a16(e) || is_s13(e) || tny_moves_base(e) || record_of_const(e)->stat_index != stat) continue;
+        EntityList_Broadcast(g_SceneTable[1], 0xF, e);
+        EntityList_Remove(g_SceneTable[1], e, 0);
+    }
+}
+
+// Every boss bar leaves the screen at once (bunker.c: the beaten 13's bar; his body was taken away, so the stock
+// death never takes it, and alone no co-op bar slides it out)
+void boss_bars_remove(void) {
+    EntityList *l = BAR_LIST;
+    for (int i = l->count - 1; i >= 0; i--) {
+        BossBar *b = l->items[i];
+        if (b->vtable == coop2.bar_vtable || b->vtable == (u32 *)BOSSBAR_VTABLE) EntityList_Remove(BAR_LIST, b, -8);
+    }
+}

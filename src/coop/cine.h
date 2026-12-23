@@ -47,4 +47,7 @@ enum {
 int  cine_call(s32 op, s32 b, s32 c, s32 *push);   // CoopCall 37: 1 when a value is pushed
 void cine_tick(void);                               // every input poll (nothing while no charge is held, no flash decays)
 void cine_test(u32 arg, u32 arg2);                  // test command 50 (docs/ids.md)
+void cine_flash_screen(int level, int frames);      // a white screen flash of strength level (0-255) fading over frames
+void cine_fx_at(int kind, s32 x, s32 y);            // one stock effect at a map spot: 0 white ring, 1 star, 2 dust, 3 yellow rings
+void cine_sound(int id);                            // a sound effect (the SFX table's id)
 void camera_aim(s32 cx, s32 cy);                    // camera.c: one step of the follow camera toward a centre (px)

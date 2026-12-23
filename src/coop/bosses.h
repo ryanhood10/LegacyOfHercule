@@ -111,8 +111,8 @@ typedef struct BossRule {
 #define DOJO_SPEED_PCT 115
 #define ISLAND_STAT_BASE 125     // the island's Cell (data/story/a16_island.*; 126-139 unused)
 #define GERO_STAT_BASE 120
-#define BUNKER19_STAT 120   // the bunker's Android 19 spare body A (the record), BOSS_PAIR with B
-#define BUNKER19B_STAT 121  // spare body B (the pair's twin)
+#define BUNKER13_STAT 120   // the bunker's Android 13 (the record, sprite A13_SPRITE): one boss, BOSS_NO_TWIN (2026-12-22)
+#define BUNKER_ROBOT_STAT 121  // the robots 13 calls in (bunker.c): the lab's robot (stat 66), BOSS_NO_TWIN
 
 extern const ExtraStat extra_stats[];
 extern const u32 extra_stat_count;

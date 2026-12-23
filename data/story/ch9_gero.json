@@ -67,9 +67,9 @@
     },
     {
       "map": {"zone": 8, "area": 63},
-      "_": "the bunker: two Android 19 spare bodies (record 1, stat 120: BOSS_PAIR with a second 19, stat 121)",
+      "_": "the bunker: Android 13 (record 1, stat 120, sprite 165: one boss, BOSS_NO_TWIN; his robots, stat 121, from bunker.c). Two Android 19s (stats 120 + 121) until 2026-12-22",
       "add_records": [
-        {"kind": "enemy", "stat": 120, "sprite": 12, "x": 172, "y": 236, "facing": 0, "condition": "never", "action": "seq:ch9_bunker_won"}
+        {"kind": "enemy", "stat": 120, "sprite": 165, "x": 172, "y": 236, "facing": 0, "condition": "never", "action": "seq:ch9_bunker_won"}
       ],
       "add_triggers": [
         {"like": 0, "rect": [145, 273, 256, 368], "payload": "seq:ch9_bunker", "condition": "script:ch9_active_cond"}

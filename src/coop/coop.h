@@ -190,6 +190,8 @@ void wave_spawn(void);
 void wave_clear_all(void);
 void wave_skip_to(int round);
 void waves_tick(void);
+int bunker_call(int op);     // CoopCall 39: Android 13's robots in Gero's bunker (bunker.c)
+void bunker_tick(void);
 
 // Tuning (regular enemies while player 2 is present; bosses keep their stats and get a twin). Normal's numbers: the
 // live ones are per difficulty in difficulty.h (HP, damage, speed); these stay as the reference.

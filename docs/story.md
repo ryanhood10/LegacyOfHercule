@@ -111,7 +111,8 @@ looked at:
 - Hercule and Krillin stay weaker than the Z fighters (growth in `data/hercule.json`,
   `docs/hercule.md`).
 - Android 13 is held back until after Cell: he returns after the Dragon Ball wish revives everyone,
-  17 and 18 included (4g). His earlier appearances (beside 19, beside Gero, in the lab) stay.
+  17 and 18 included (4g). His earlier appearances (beside 19, beside Gero, in the lab) stay, and since
+  2026-12-22 he is the boss of Gero's bunker in 16's chapter, where he escapes (4g).
 
 **Chapters.** All built and tested headless (`docs/testing.md`); specs in `data/story/`.
 
@@ -129,7 +130,7 @@ looked at:
 | 8 | Roshi's dojo sparring, players 1 v 1 (4g) | the two players | `wait_spar` | merged 2026-10-19 |
 | 8 | Time Chamber training waves, ten rounds (4g), **retired 2026-11-05**: the Time Chamber mode replaces them (`docs/time-chamber.md`: the open area, six rooms, Mr. Popo; the trophy hall behind the same door, 14) | any | `wait_chamber`, `chamber`, `chamber_popo`, `trophy` | waves merged 2026-10-19; the mode merged 2026-11-05 |
 | 8 | Broly side chapter (4g) | Vegeta / Trunks on arrival, any of the trip's five | `broly` | merged 2026-10-19 |
-| 8 | "Gero's computer": Krillin + 16 back to the lab, two 19s, ends as Krillin + Hercule (4g) | Krillin / Android 16 | `ch9_gero` | merged 2026-10-19 |
+| 8 | "Gero's computer": Krillin + 16 back to the lab, Android 13 and his robots (two 19s until 2026-12-22), ends as Krillin + Hercule (4g) | Krillin / Android 16 | `ch9_gero` | merged 2026-10-19 |
 | 9 | The Cell Games: solo fights, the Cell Juniors, Goku names Hercule, the beam struggle, Super Saiyan 2 Gohan joins (4h) | per fight, each player alone (4h) | `cell_games` | built 2026-10-19 |
 | 10 | Post-game on the Lookout: the wishes, the arctic explosion, the finale, the Buu's Fury question, the ending (4i) | any | `postgame` | built 2026-10-19 |
 | 10 | The arctic route: the world-map landing and its star, the climb, the ridge pad (4i) | any | `arctic_route` | built 2026-10-19 |
@@ -146,7 +147,7 @@ built (`docs/story-archive.md`).
 **Numbers Ryan may want to change (our tuning, not his):** Kami's boost (+3 levels and a full
 refill); the gym duos (stats 106 + 98 and 64 + 64, also fought in single-player); Broly 8000 HP
 (52/54/50), Paragus 2000 HP (24/22/20), the rage (full HP, +10 attack, +6 defence, chase x1.3), the
-win's 20000 EXP; the bunker's two 19s at 5400 HP (32/28/26 each; 3600, 23/17/16 until 2026-12-22); Android 16 as a player at Krillin's
+win's 20000 EXP; the bunker's Android 13 at 9000 HP (38/32/30; 180% HP in co-op) and his three rounds of four robots (the stock lab robot); Android 16 as a player at Krillin's
 level with 1.5x his strength and endurance; the generator scenes and the home scene's lines in the
 16 chapter.
 
@@ -425,11 +426,17 @@ sparring match names the winner's character instead), and both players are back 
     whole step"); flags 423 / 424 are unused. The stock game
     seals the cave mouth into the basement after the self-destruct, so 16 punches through the rubble,
     and the basement door leads to the computer room again (investigation in `docs/story-archive.md`).
-  - *The bunker boss:* the computer is finishing spare Android 19 bodies; the players fight **two
-    Android 19s at once** (Ryan; stats 120 and 121 on 19's sprite 12, a pair). 16 is a puncher, so his
-    first fight as a player suits a brawl.
-  - *Easter egg:* before they smash the computer, one file on it names Android 13 as unfinished: a
-    hint at the post-Cell story, without bringing 13 in.
+  - *The bunker boss (Ryan, 2026-12-22, replacing the two Android 19s):* **Android 13, base form**, is
+    at the computer reading the Doc's files. He tells them his last stage is to take in two other
+    androids, and that Cell got 17 and 18 first ("Shame. I coulda been somethin' special"): the hint at
+    Super 13 after the wish. One 13, much stronger than before (stat 120: 9000 HP, 38/32/30), no twin
+    in co-op ("we could just make him stronger instead of duplicating"). During the fight he calls in
+    **three rounds of four robots** (the lab's own robot; a ring, a hum, a white flash, then four at the
+    walls and the door; the next round after one is cleared; `bunker.c`, CoopCall 39); the players may
+    ignore them. Beaten, he gets up, hits the players with a big blast that downs them (one or both),
+    and is gone in a flash. Krillin and 16 wonder where he went, but Cell comes first; they smash the
+    computer so he cannot come back to it. This revises "held back until after Cell" above: base 13
+    appears once here; Super 13 is still the post-game.
   - *The way home:* on the way out 16 stops to watch the birds, and tells Krillin he will go to the
     Cell Games (this is why he stands at the arena later).
   - *End:* warp back to Capsule Corp; the players become Krillin (player 1) and Hercule (player 2),

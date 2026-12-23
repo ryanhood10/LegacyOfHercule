@@ -1927,3 +1927,12 @@ void cine_test(u32 arg, u32 arg2) {
     ram.pend_c = (s16)(arg2 >> 16);
     ram.pend = 1;
 }
+
+// ---- for other modules (bunker.c's robot rounds): the moves' own flash, effect and sound, outside any move ---------------
+void cine_flash_screen(int level, int frames) { ram_init(); flash(0, level, frames); }
+void cine_fx_at(int kind, s32 x, s32 y) {
+    ram_init();
+    static const void *const tabs[] = { FX_RING, FX_STAR, FX_DUST, FX_RINGS };
+    fx_make(tabs[kind & 3], 4, x, y, 0x4000);
+}
+void cine_sound(int id) { sfx(id); }

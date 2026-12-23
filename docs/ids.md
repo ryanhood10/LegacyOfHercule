@@ -147,7 +147,7 @@ sprite 72) for Roshi's gym.
 | 116 | Paragus (`BOSS_RAGE`) | 29 | Broly chapter |
 | 117 / 118 | the mother dinosaur at the generator's eggs (`bosses.c`, `BOSS_NO_TWIN`; `data/story/ch4_eggs.*`), to half her health / the half left | 101 | zone 8 area 50 |
 | 119 | the mother dinosaur's babies (`bosses.c`: a stat 94's numbers on stat 54's class and AI set) | 54 | zone 8 area 50 |
-| 120 / 121 | the bunker's two Android 19s (`gero_stats[]`) | 5 | Gero's computer |
+| 120 / 121 | the bunker's Android 13 (120: sprite 165, 9000 HP, 38/32/30, `BOSS_NO_TWIN`, 180% HP in co-op) and his robots (121: the lab's robot, stat 66, sprite 78, `BOSS_NO_TWIN`; `bunker.c`) (`gero_stats[]`; the two Android 19s until 2026-12-22) | 5 / 66 | Gero's computer |
 | 122-124 | reserved for Gero's computer, unused | | |
 | 125 | the island's Cell, fought by 16 and Piccolo before 16's blows (`island_stats[]`, a rule: to half his health, `BOSS_NO_TWIN`) | 60 | zone 11 area 6 |
 | 126-139 | allocated to the Lookout session, unused | | |
@@ -309,7 +309,8 @@ entries moves); `partyram` holds 0x9B0 of 0xB00 bytes at 9 slots, and a 16-slot 
 | 35 | Chamber (op, a, b) [-> value]: the Time Chamber's rooms, the gate's six, the drops (`chamber.c`, `data/story/chamber.lscript`) | Time Chamber |
 | 38 | Trophy (op, a, b) [-> value]: the Time Chamber's trophy hall (`trophy.c` `trophy_call`, `data/story/trophy.lscript`): 0 the hall's on-load (the statues of the trophies found), 1 A at statue `a` (`b` = `seq:th_won`), 2 `th_won`'s route (1 / 3 / 5 a first win's capsule, 7 nothing), 3 the capsule (the first win paid) | trophy hall |
 | 37 | Cine (op, b, c) [-> value]: the cinematic helpers (`cine.c`, `cine.h`'s ops; every op with its arguments and an example in `docs/cutscenes.md` section 5 "Cine"): 0 end, 1 cast, 2 point, 3 / 4 dash, 5 strike (flag 8: out of his Super Saiyan form), 6 exchange, 7 charge (held, level + 4: beside a transformation's own power-up), 8 blast, 9 beam struggle, 10 rise / kneel / fall, 11 / 12 looks, 13 camera follow, 14 pan, 15 jolt, 16 -> has, 17 -> held; 98 / 99 the demo's trigger | every staged fight (2026-11-06, `nb-cine`) |
-| 39+ | free | |
+| 39 | Bunker (op): Android 13's robots in Gero's bunker (`bunker.c` `bunker_call`, `ch9_bunker` / `ch9_bunker_won`): 0 the rounds begin (three of four robots, the first about 4 s into the fight, the next 2 s after one is cleared, each called with rings, a hum and a white flash; none after 13 falls), 1 the robots still standing, the beaten 13's body and the boss bars leave, 2 -> the rounds called (2026-12-22) | Gero's computer |
+| 40+ | free | |
 | 36 | Popo (op, a, b) [-> value]: the Time Chamber's hidden room, Mr. Popo's scenes and fight, the loop, a room's prize (`popo.c`, `data/story/chamber_popo.lscript`, `ch_lever`) | Time Chamber |
 
 Full argument notes: `docs/scripts.md` 2.2b and the header of `vmcall.c`.
@@ -330,7 +331,7 @@ Full argument notes: `docs/scripts.md` 2.2b and the header of `vmcall.c`.
 | 10 | DOWN | player `arg` (0 / 1) goes down as from a lethal hit (`revive.c`) |
 | 11 | A16_PARTY | Krillin player 1, Android 16 player 2 |
 | 12 | free | |
-| 13 | WAVE_CLEAR | every standing enemy dies |
+| 13 | WAVE_CLEAR | every standing enemy dies (the bunker's Android 13 stands) |
 | 14 | WAVE_SKIP | the next announced round is `arg` |
 | 15 | SOLO | solo mode `arg` (Cell Games) |
 | 16 | WIN_STAT | the fight of stat `arg` wins itself once it stands and player 1 is free (tests write `cg_state + 5` directly: the command only runs between scenes) |
@@ -464,6 +465,7 @@ places: `krillinsprites.py` asserts the index.
 | 0x0203F91C | 0x2C | `.party.s13` `s13` (Super Android 13: live boss, debug counters, force, state, tuning; `super13.h` `S13Global`); moves when the sections before it grow |
 | 0x0203F000-0x0203FB00 | 0xB00 of 0xB00 | `partyram` is full (2026-11-06: the `.party*` sections use it all; new state goes elsewhere) |
 | 0x0203E900 | 0x84 of 0x100 | `cineram` (`coop.ld`, NOLOAD; 2026-11-06): `.cine`, the cinematic helpers' state (`cine.c` `CineRam`, magic 0xC14E0001: the cast, the point, the hold control state and its vtable copy, the held charge, the tests' counters; offsets at test command 50). **The heap cap ends here** (`tools/patch_rom.py` `WORD_PATCHES`: 0xF83E words), `__coop_ram_start` too |
+| 0x0203E9DC | 0x18 | `.cine.bk` `bunker` (`bunker.c` `BkState`, magic 0xB0C13013: state +4 (0 off, 1 wait, 2 calling, 3 fight, 4 done), round +5, timer +6, spawned +7, the four robots +8; 2026-12-22, after `.cine.mv` and guard's 0xC: `cineram` has 0xC left) |
 | 0x0203E984 | 0x28 | `g_map_visits` (`mapvisit.c`, `.cine.mv` after `.cine` in `cineram`; 2026-11-06): the map-visit bits, 297 maps (id = bit), out of the party entries (`docs/party-8-slots.md` "The map-visit bank"); the pause map reads it through the shadow word at file 0xA0201C |
 | 0x0203EA00 | 0x200 region | `comboram` (team combos, `tny_combo.h`, NOLOAD): `.combo.meter` 0x0203EA00 (0x80, the meter), `.combo.cap` 0x0203EA80 (0x30, the caption), `.combo.run` 0x0203EAB0 (0x88 of 0x140, the runner: test command 33); then `.combo.rg`, `.combo.pf`, `.combo.ag`, `.combo.ch`, `.combo.st` (0xC, the tournament scenes' staging counts for tests, `tny_engine.c`, 2026-11-05: 0x1C0 of 0x200 used); the heap cap ends here since 2026-10-31; offsets at test command 32 |
 | 0x0203EC00 | 0x228 of 0x240 | `.tny.eng` the tournament engine (`tny_engine.c` `TnyEng`, NOLOAD, magic 0x7E6E0003): phase +4, kind +6, result +7, picks +12, the fight's frames +0x16, opponents +0x2C, challengers +0x57 (count +0x59), bracket +0x6C (72 bytes: seats +0x70, 32 of them; winners +0x90; p1_seat / p2_seat +0xB0; `docs/tournament.md` 26), pop-ups queued / shown +0xEC (the queue: `.tny.eq`), the tests' wait bytes +0xFC / +0xFD, the winners' celebration +0x115 (its frame, 0xFF none) / +0x116 (started for this fight's end; `docs/tournament.md` 28, in the old padding), the held poses +0x11C, the announcer +0x14C, presentation stage +0x150, final form +0x153, the curtain +0x154, the announcer's walk +0x155 (1 on, 2 off; frames +0x156, target +0x158 / +0x15A), the last ring reload's frames +0x157, the last warp's spot +0x15C / +0x15E, walks off / on done +0x160 / +0x161, test mark x +0x162, walks started +0x164 (2026-11-01, `docs/tournament.md` 24.4 / 24.5), the record as last read +0x168 (`extra` +0x38: bit 0 Super Buu's final form beaten), the line +0x1B4 (speaker +0x1B7, text +0x1B8); then `.tny.ui`, `.tny.mv`, `.tny.gr`, `.tny.hp`, `.tny.talk`, `.tny.cap`, `.tny.cp`, `.tny.eq` (0x10, the pop-up queue), `.tny.us` (0x10, the bracket's first seats as last drawn) (`coop.map`): 0x3F8 of `tourneyram`'s 0x400 used, **8 bytes left** (`comboram` has 0x80) |

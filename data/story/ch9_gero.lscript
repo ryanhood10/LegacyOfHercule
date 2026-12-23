@@ -283,11 +283,17 @@ sequence ch9_rubble
         END
 end
 
-; ---- zone 8 area 63: the bunker. Two Android 19s, the file on 13, the computer smashed -------------
+; ---- zone 8 area 63: the bunker. Android 13 at the computer, his robots, his escape, the computer smashed --------------
+; (Ryan, 2026-12-22: 13 in place of the two Android 19s; "reveal that he can absorb androids here. and that its a shame he
+; never got to reach his potential with cell getting to 17 and 18 before him"; at the end "a huge blast (both players if there
+; is 2 or just 1 if 1), and him dissappear with a flash ... it downs me or both of us. andriod 13 escapes"; one 13 with two
+; players too, no twin; three rounds of four robots, bunker.c). His actor (165) stands where the record (stat 120) spawns.
 
 sequence ch9_bunker
-  [0] script                             ; 16 played (next 1), else player 1 says it (2)
+  [0] script                             ; 13 at the computer, his back to the door; 16 played (next 1), else player 1 says it (2)
         SetPlayerVisible 0
+        SpawnCharacterEntity 165, 172, 236
+        SetEntityFacing 165, 1
         WalkToPosition 0, 216, 280
         PanCameraToPosition 64, 96, 2
         PlayAudio 50
@@ -302,101 +308,124 @@ sequence ch9_bunker
   [2] fmt 250 "%s: Dr. Gero's computer.  It survived." -> 3
         PushActiveCharNameUpper
         END
-  [3] text 0 "@^ANDROID 19, BODY A:  ASSEMBLY COMPLETE.\x0bANDROID 19, BODY B:  ASSEMBLY COMPLETE.\x0bACTIVATING..."
-  [4] script                             ; Krillin played (next 5), else 6
+  [3] script                             ; he turns round; the view comes down to him (above the text box); everyone looks at him
+        SetEntityFacing 165, 0
+        PanCameraToPosition 64, 168, 2
+        CoopCall 37, 12, 165, -3
+        WaitFrames 12
+        END
+  [4] text 169 "ANDROID 13: Well, well.  Didn't think anybody'd come pokin' around down here."
+  [5] script                             ; Krillin played (next 6), else 7
         CoopCall 22, 4, 6, 0
         JumpIfFalse a
-        PushByte 5
-        END
-      a:
         PushByte 6
         END
-  [5] text 73 "KRILLIN: TWO of them?!  Aw man, not those energy-sucking creeps!"
-  [6] script                             ; 16's word to Krillin when both are there (next 7), else the fight (8)
-        CoopCall 22, 4, 6, 0
-        CoopCall 22, 4, 7, 0
-        And
-        JumpIfFalse a
+      a:
         PushByte 7
         END
-      a:
-        PushByte 8
+  [6] text 73 "KRILLIN: Android 13?!  What are YOU doing here?"
+  [7] text 169 "ANDROID 13: Readin' the Doc's files.  Turns out I ain't finished.\x0bMy last stage: I take in two other androids...\x0band I get a whole lot stronger."
+  [8] script                             ; 16 played (next 9), else 10
+        CoopCall 22, 4, 7, 0
+        JumpIfFalse a
+        PushByte 9
         END
-  [7] text 26 "ANDROID 16: Do not let them grab you.  I will do the punching."
-  [8] script                             ; the pods open: a hum, a flash, the floor shakes as the two 19s step out
-        PlayAudio 62
-        WaitFrames 30
+      a:
+        PushByte 10
+        END
+  [9] text 26 "ANDROID 16: 17 and 18."
+  [10] text 169 "ANDROID 13: That was the plan.  Then that bug Cell got to 'em first.\x0bShame.  I coulda been somethin' special."
+  [11] text 169 "ANDROID 13: Still...  I'm stronger than I ever was.\x0bLet's see what you got!"
+  [12] script                            ; the fight: his actor gives way to the record in a flash; the robot rounds begin
+        CoopCall 37, 0, 0, 0
+        DespawnEntity 165
         WhiteFlash 10
         ScreenShake 0, 20, 30
         TriggerMapEvent 1
         PlayAudio 20
-        WaitFrames 30
+        WaitFrames 20
         SetPlayerVisible 1
-        DrawBossHealthBar 12
+        DrawBossHealthBar 165
         PlayMusic 35
+        CoopCall 39, 0, 0, 0
         SetActiveEntity 0
         END
 end
 
-; both 19s are down (the record's defeat action runs when the last of the pair falls)
+; 13 is down (the record's defeat action): a white cut, his blast, the flash, he is gone
 sequence ch9_bunker_won
-  [0] script                             ; Krillin played (next 1), else 2
+  [0] script                             ; the robots still standing leave; everyone on a mark; 13 stands again
         SetPlayerVisible 0
+        CoopCall 39, 1, 0, 0
         StopMusic
-        WaitFrames 60
-        PanCameraToPosition 64, 96, 2
-        CoopCall 22, 4, 6, 0
-        JumpIfFalse a
-        PushByte 1
+        WhiteFlash 10
+        SetEntityPositionInstant 0, 200, 292
+        SetEntityFacing 0, 1
+        CoopCall 9, 1, 232, 292
+        SpawnCharacterEntity 165, 216, 236
+        SetEntityFacing 165, 0
+        PanCameraToPosition 96, 180, 4
+        WaitFrames 40
         END
-      a:
-        PushByte 2
-        END
-  [1] text 73 "KRILLIN: Phew...  Okay.  Let's wreck this thing before it builds a third one."
-  [2] script                             ; 16 played (next 3), else player 1 reads the file (4)
-        CoopCall 22, 4, 7, 0
+  [1] text 169 "ANDROID 13: Heh...  Not bad.\x0bBut I ain't done yet!"
+  [2] script                             ; the big blast: at both players (they fall), or at player 1 alone (thrown); the flash takes him
+        CoopCall 5, 0, 0, 0
+        JumpIfFalse S
+        CoopCall 37, 2, 216, 292
+        CoopCall 37, 1, 165, -2
+        CoopCall 37, 8, 3, 0
+        CoopCall 37, 1, 0, -1
+        CoopCall 37, 10, 1, 2
+        CoopCall 37, 10, 0, 2
+        Jump G
+      S:
+        CoopCall 37, 2, 200, 292          ; alone: the same blast at player 1, who falls where he stands
+        CoopCall 37, 1, 165, -2
+        CoopCall 37, 8, 3, 0
+        CoopCall 37, 1, 0, 0
+        CoopCall 37, 10, 0, 2
+      G:
+        WaitFrames 20
+        WhiteFlash 20
+        ScreenShake 0, 20, 30
+        PlayAudio 20
+        DespawnEntity 165
+        WaitFrames 120
+        CoopCall 37, 1, 0, -1
+        CoopCall 37, 10, 0, 0
+        CoopCall 37, 10, 1, 0
+        WaitFrames 20
+        CoopCall 22, 4, 6, 0              ; Krillin played (next 3), else 4
         JumpIfFalse a
         PushByte 3
         END
       a:
         PushByte 4
         END
-  [3] text 26 "ANDROID 16: Wait.  There is one more file." -> 32
-  [4] fmt 250 "%s: Wait.  There is one more file." -> 32
-        PushActiveCharNameUpper
-        END
-  [5] script                             ; both there: Krillin asks (6), 16 answers (7); 16 alone: 7; Krillin alone: 8
-        CoopCall 22, 4, 6, 0
+  [3] text 73 "KRILLIN: Ugh...  Where'd he go?!"
+  [4] script                             ; 16 played (next 5), else 6
         CoopCall 22, 4, 7, 0
-        And
         JumpIfFalse a
+        PushByte 5
+        END
+      a:
         PushByte 6
         END
-      a:
-        CoopCall 22, 4, 7, 0
-        JumpIfFalse b
+  [5] text 26 "ANDROID 16: His signal is gone.  I cannot track him."
+  [6] script                             ; Krillin played (next 7), else 16's own (9)
+        CoopCall 22, 4, 6, 0
+        JumpIfFalse a
         PushByte 7
         END
-      b:
-        PushByte 8
-        END
-  [6] text 73 "KRILLIN: Android 13?  Gero was building ANOTHER one?"
-  [7] text 26 "ANDROID 16: At his final stage, he absorbs two other androids.\x0bThe rest of the file has been erased." -> 9
-  [8] fmt 250 "%s: At his final stage, he absorbs two other androids.\x0bThe rest of the file has been erased." -> 9
-        PushActiveCharNameUpper
-        END
-  [9] script                             ; Krillin's "Smash it!" when both are there (next 10), else 11
-        CoopCall 22, 4, 6, 0
-        CoopCall 22, 4, 7, 0
-        And
-        JumpIfFalse a
-        PushByte 10
-        END
       a:
-        PushByte 11
+        PushByte 9
         END
-  [10] text 73 "KRILLIN: I don't like the sound of that.  Smash it!"
+  [7] text 73 "KRILLIN: Great.  One more thing to worry about.\x0b...But Cell comes first.  He's way stronger than 13 ever was."
+  [8] text 73 "KRILLIN: Let's wreck this computer so he can't come back to it." -> 11
+  [9] text 26 "ANDROID 16: Cell is the greater danger.  13 can wait.\x0bThis computer must be destroyed, so he cannot come back to it." -> 11
+  stop
   [11] script                            ; the smash; outside player 1 on his own spot, the other of the two as an actor only when player 2 plays him
+        CoopCall 37, 0, 0, 0
         SetStoryFlag 425                  ; (player 2 has no entity after the warp); alone as Krillin 16 stands there (kept for the plot: his decision)
         BeginCommandBatch
         NPCFireKiBlast 0, 184, 192, 100
@@ -453,7 +482,7 @@ sequence ch9_bunker_won
       B4:
         PushByte 13                               ; 16 alone: nobody to ask him
         END
-  [12] text 73 "KRILLIN: Well, that's the last of Gero's toys.  ...16?  What are you looking at?"
+  [12] text 73 "KRILLIN: Well, at least that computer's gone.  ...16?  What are you looking at?"
   [13] text 26 "ANDROID 16: The birds.\x0bDr. Gero built me to destroy Goku.  He did not build me to watch birds.\x0b...I like them."
   [14] script                            ; Krillin there (next 15: his question, 16 turns to him), else 17
         CoopCall 22, 4, 6, 0
@@ -535,6 +564,4 @@ sequence ch9_bunker_won
         SetActiveEntity 0
         SetPlayerVisible 1
         END
-  stop                                   ; the end of the scene: the file caption below is reached only from 3 / 4
-  [32] text 0 "@^FILE:  ANDROID 13.\x0bSTATUS:  UNFINISHED.\x0bFINAL STAGE PAUSED." -> 5
 end
