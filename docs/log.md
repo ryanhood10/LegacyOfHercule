@@ -2,6 +2,20 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-22: 16's chapter: the bunker's lines cleaned up; the birds scene's stray box piece (not released yet)
+
+From Ryan's play ("clean up the dialogue in f4"; his F7: a piece of a text box at the right edge of the birds
+scene). `ch9_bunker` entry 3: the assembly captions read "ANDROID 19, BODY A:  ASSEMBLY COMPLETE." (the old wording
+wrapped "A." onto a line of its own). `ch9_bunker_won`: the Android 13 file is a caption box (new entry 29, after a
+`stop` that ends the scene at 27, reached from 3 / 4) instead of a page of 16's box that read as 13 talking:
+"FILE:  ANDROID 13." / "STATUS:  UNFINISHED." / "FINAL STAGE PAUSED."; Krillin's answer no longer cites a meeting
+with 13 that the game no longer has ("Android 13?  Gero was building ANOTHER one?"); 16: "At his final stage, he
+absorbs two other androids. / The rest of the file has been erased."; Krillin's "...I don't" lost its dots. The stray
+piece: the clearing's breakable rock (decoration 7, at the view's right edge) kept drawing after the first text box
+took its OBJ VRAM, so the box's own tiles showed there; the scene now hides decorations 7-9 after the warp (back at
+the next load). Lesson: a new entry after a sequence's last entry runs after it unless a `stop` comes first (the first
+try replayed the birds scene after Bulma's line alone). `ch9_gero` passes in both modes, ending at the workshop.
+
 ## 2026-12-22: 16's chapter: he walks up and blasts the rubble; harder 19s; Bulma points the way (not released yet)
 
 From Ryan's play of the new savestates. The cave rubble (zone 8 area 48): the scene's trigger now covers the

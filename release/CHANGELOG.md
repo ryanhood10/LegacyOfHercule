@@ -15,6 +15,9 @@
   gone afterwards (they stayed on screen before, though you could walk through them).
 - The two Android 19s in Gero's bunker are tougher.
 - After Android 16's chapter, Bulma tells you to come talk to her: she has the Dragon Radar for the Dragon Balls.
+- The computer's messages in Gero's bunker are easier to read, and the Android 13 file now shows as the computer's
+  text instead of in Android 16's box.
+- Fixed: a piece of a text box showed at the right edge of the screen while Android 16 watched the birds.
 - Krillin also catches up to your strongest fighter's level when Android 16's chapter starts. He was usually
   still at level 1, and you play him in that chapter with two players and after it.
 - When Goku joins on Kami's Lookout, he now says that Dr. Briefs wants you in his workshop at Capsule Corporation.

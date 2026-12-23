@@ -302,7 +302,7 @@ sequence ch9_bunker
   [2] fmt 250 "%s: Dr. Gero's computer.  It survived." -> 3
         PushActiveCharNameUpper
         END
-  [3] text 0 "@^ASSEMBLY COMPLETE:  UNIT 19, SPARE BODY A.\x0bASSEMBLY COMPLETE:  UNIT 19, SPARE BODY B.\x0bACTIVATING..."
+  [3] text 0 "@^ANDROID 19, BODY A:  ASSEMBLY COMPLETE.\x0bANDROID 19, BODY B:  ASSEMBLY COMPLETE.\x0bACTIVATING..."
   [4] script                             ; Krillin played (next 5), else 6
         CoopCall 22, 4, 6, 0
         JumpIfFalse a
@@ -361,8 +361,8 @@ sequence ch9_bunker_won
       a:
         PushByte 4
         END
-  [3] text 26 "ANDROID 16: Wait.  There is one more file.\x0bANDROID 13:  UNFINISHED.  FINAL STAGE ON HOLD." -> 5
-  [4] fmt 250 "%s: Wait.  There is one more file.\x0bANDROID 13:  UNFINISHED.  FINAL STAGE ON HOLD." -> 5
+  [3] text 26 "ANDROID 16: Wait.  There is one more file." -> 29
+  [4] fmt 250 "%s: Wait.  There is one more file." -> 29
         PushActiveCharNameUpper
         END
   [5] script                             ; both there: Krillin asks (6), 16 answers (7); 16 alone: 7; Krillin alone: 8
@@ -380,9 +380,9 @@ sequence ch9_bunker_won
       b:
         PushByte 8
         END
-  [6] text 73 "KRILLIN: Android 13?  The guy who's been hanging around with Gero?  Unfinished?\x0bFrom what Piccolo said, he sounded pretty finished to me!"
-  [7] text 26 "ANDROID 16: The file names his final stage: he takes in two other androids.\x0bThe rest has been erased." -> 9
-  [8] fmt 250 "%s: The file names his final stage: he takes in two other androids.\x0bThe rest has been erased." -> 9
+  [6] text 73 "KRILLIN: Android 13?  Gero was building ANOTHER one?"
+  [7] text 26 "ANDROID 16: At his final stage, he absorbs two other androids.\x0bThe rest of the file has been erased." -> 9
+  [8] fmt 250 "%s: At his final stage, he absorbs two other androids.\x0bThe rest of the file has been erased." -> 9
         PushActiveCharNameUpper
         END
   [9] script                             ; Krillin's "Smash it!" when both are there (next 10), else 11
@@ -395,7 +395,7 @@ sequence ch9_bunker_won
       a:
         PushByte 11
         END
-  [10] text 73 "KRILLIN: ...I don't like the sound of that.  Smash it!"
+  [10] text 73 "KRILLIN: I don't like the sound of that.  Smash it!"
   [11] script                            ; the smash; outside player 1 on his own spot, the other of the two as an actor only when player 2 plays him
         SetStoryFlag 425                  ; (player 2 has no entity after the warp); alone as Krillin 16 stands there (kept for the plot: his decision)
         BeginCommandBatch
@@ -421,6 +421,9 @@ sequence ch9_bunker_won
         SpawnCharacterEntity 8, 196, 326
         SetEntityFacing 8, 1
       B2:
+        FindEntityByType 7                        ; the breakable rocks at the view's right edge: the first text box took their
+        FindEntityByType 8                        ; OBJ VRAM and rock 7 drew a piece of the box (Ryan's F7, 2026-12-22); back at the next load
+        FindEntityByType 9
         SetPlayerVisible 0
         PanCameraToPosition 56, 240, 10
         WhiteFadeOut 30
@@ -526,4 +529,6 @@ sequence ch9_bunker_won
         SetActiveEntity 0
         SetPlayerVisible 1
         END
+  stop                                   ; the end of the scene: the file caption below is reached only from 3 / 4
+  [29] text 0 "@^FILE:  ANDROID 13.\x0bSTATUS:  UNFINISHED.\x0bFINAL STAGE PAUSED." -> 5
 end
