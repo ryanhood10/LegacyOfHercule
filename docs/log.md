@@ -2,6 +2,16 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-22: 16's chapter: Bulma hands over the Dragon Radar in the closing scene; every lineup checked (not released yet)
+
+Ryan: "can we just receive [it] in this cutscene?" (after the earlier fix he walked up, got the Radar, and had no idea
+what was next). `ch9_bunker_won` 26-30: Bulma gives the Radar (`PickUpItem 45`, "@^You received the Dragon Radar!") and
+says where to go: "The Dragon Balls show up on your minimaps. / Find all seven and bring them to Dende on Kami's
+Lookout." (Dende's count is what sets flag 191, the Cell Games' landing.) Her own talk then skips the Radar offer (it
+asks for no item 45). The file caption is now entry 32. Ryan also asked for every lineup: the chapter passes alone as
+16, alone as Krillin (he says 16's lines and blasts the rubble himself), co-op Krillin + 16, and co-op with 16 as player
+1; `regfull.sh` now runs the last two as `ch9_gero_1k` / `ch9_gero_sw` (the lineup poked after the workshop scene).
+
 ## 2026-12-22: 16's chapter: the bunker's lines cleaned up; the birds scene's stray box piece (not released yet)
 
 From Ryan's play ("clean up the dialogue in f4"; his F7: a piece of a text box at the right edge of the birds

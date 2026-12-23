@@ -134,7 +134,7 @@ rebuilt meanwhile is seen stale in WSL (a state made on one ROM then jumps to an
 `taskkill //F //IM xargs.exe`, then `wsl -d Ubuntu -u root -- pkill -f st_headless`, then the cache drop, then rebuild `menu.ss`.
 
 Every chapter and tournament script on a `DEBUG_MENU=1` build, co-op as written plus `arctic_summit`, `postgame` and
-`ch9_gero` again with player 2 off, then the prologue on the play ROM (`build/log2-coop.gba`, or `PLAY=<rom>`
+`ch9_gero` again with player 2 off (and `ch9_gero_1k` alone as Krillin, `ch9_gero_sw` co-op with 16 as player 1), then the prologue on the play ROM (`build/log2-coop.gba`, or `PLAY=<rom>`
 for a private one, e.g. `make BUILD=build/<dir>/play` then `PLAY=build/<dir>/play/log2-coop.gba bash ...`). About
 15 minutes; run it in the background.
 

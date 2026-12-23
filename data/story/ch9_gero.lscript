@@ -361,8 +361,8 @@ sequence ch9_bunker_won
       a:
         PushByte 4
         END
-  [3] text 26 "ANDROID 16: Wait.  There is one more file." -> 29
-  [4] fmt 250 "%s: Wait.  There is one more file." -> 29
+  [3] text 26 "ANDROID 16: Wait.  There is one more file." -> 32
+  [4] fmt 250 "%s: Wait.  There is one more file." -> 32
         PushActiveCharNameUpper
         END
   [5] script                             ; both there: Krillin asks (6), 16 answers (7); 16 alone: 7; Krillin alone: 8
@@ -524,11 +524,17 @@ sequence ch9_bunker_won
         Sub
         Step WalkToPosition
         DespawnEntity 72
-  [26] text 36 "BULMA: Before you go, come talk to me.\x0bI've got something that'll help you find the Dragon Balls."
-  [27] script                            ; the way on (Ryan 2026-12-22: no direction after Krillin's line): Bulma's Radar
+  [26] text 36 "BULMA: Before you go, take this: the Dragon Radar!\x0bIt picks up the Dragon Balls."
+  [27] script                            ; the way on, in the scene (Ryan 2026-12-22: "can we just receive it in this cutscene?"):
+        PickUpItem 45                     ; the Radar, as Bulma's own talk gives it (her talk then skips the offer: it needs no item 45)
+        PlayAudio 62
+        END
+  [28] text 0 "@^You received the Dragon Radar!"
+  [29] text 36 "BULMA: The Dragon Balls show up on your minimaps.\x0bFind all seven and bring them to Dende on Kami's Lookout."
+  [30] script
         SetActiveEntity 0
         SetPlayerVisible 1
         END
   stop                                   ; the end of the scene: the file caption below is reached only from 3 / 4
-  [29] text 0 "@^FILE:  ANDROID 13.\x0bSTATUS:  UNFINISHED.\x0bFINAL STAGE PAUSED." -> 5
+  [32] text 0 "@^FILE:  ANDROID 13.\x0bSTATUS:  UNFINISHED.\x0bFINAL STAGE PAUSED." -> 5
 end

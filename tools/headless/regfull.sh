@@ -29,6 +29,11 @@ for t in arctic_summit postgame ch9_gero; do
   sed -e 's/^p2 0$/p2 off/' -e '/^p2 [^o]/d' tools/headless/$t.txt > "$OUT/${t}_1p.txt"
   run ${t}_1p "$OUT/${t}_1p.txt"
 done
+# 16's chapter in the other lineups (Ryan, 2026-12-22): alone as Krillin, and two players with 16 as player 1
+sed -e 's/^p2 0$/p2 off/' -e '/^p2 [^o]/d' -e '/^save g_ws.ss/a poke8 0x0203F000 6' tools/headless/ch9_gero.txt > "$OUT/ch9_gero_1k.txt"
+run ch9_gero_1k "$OUT/ch9_gero_1k.txt"
+sed -e '/^save g_ws.ss/a poke8 0x0203F000 7\npoke8 0x0203FF84 6' tools/headless/ch9_gero.txt > "$OUT/ch9_gero_sw.txt"
+run ch9_gero_sw "$OUT/ch9_gero_sw.txt"
 # Super Saiyan Hercule (docs/testing.md "Super Saiyan Hercule"): self-checking, st_expect.py prints FAIL on a mismatch
 echo "## ssj_hercule" >> "$LOG"
 python tools/headless/st_expect.py tools/headless/ssj_hercule.txt "$ROM" "$OUT/menu.ss" --out "$OUT" --cols 6 2>&1   | grep -E "^==|^map zone|^0[0-9a-f]{7}:|FAIL|rror|TIMEOUT|CRASH" >> "$LOG"
