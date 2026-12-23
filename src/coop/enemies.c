@@ -828,12 +828,13 @@ BossBar *bossbar_create_hook(void *mem, Entity *e, int lo, int hi) {
     return bar;
 }
 
-// The first standing enemy of a stat on the map (bunker.c: Android 13 among his robots), or 0
+// The first standing enemy of a stat on the map (bunker.c: Android 13 among his robots), or 0. Only co-op copies carry
+// their record behind the entity (record_of_const); the extra stats (110+) always are one
 Entity *enemy_of_stat(int stat) {
     EntityList *l = g_EntityList;
     for (int i = 0; i < l->count; i++) {
         Entity *e = l->items[i];
-        if (is_enemy(e) && !is_a16(e) && !is_s13(e) && !tny_moves_base(e) && e->hp > 0 && record_of_const(e)->stat_index == stat) return e;
+        if (e && e->vtable == coop2.enemy_vtable && e->hp > 0 && record_of_const(e)->stat_index == stat) return e;
     }
     return 0;
 }
@@ -843,7 +844,7 @@ void enemies_of_stat_remove(int stat) {
     EntityList *l = g_EntityList;
     for (int i = l->count - 1; i >= 0; i--) {
         Entity *e = l->items[i];
-        if (!is_enemy(e) || is_a16(e) || is_s13(e) || tny_moves_base(e) || record_of_const(e)->stat_index != stat) continue;
+        if (!e || e->vtable != coop2.enemy_vtable || record_of_const(e)->stat_index != stat) continue;
         EntityList_Broadcast(g_SceneTable[1], 0xF, e);
         EntityList_Remove(g_SceneTable[1], e, 0);
     }

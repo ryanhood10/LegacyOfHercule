@@ -65,11 +65,14 @@ static void state_check(void) {
     memset(&bunker, 0, sizeof bunker);
     bunker.magic = BK_MAGIC;
 }
+// A robot slot still holds its robot: in the list and a co-op enemy (a freed robot's address may come back as another
+// object, an item drop or an EXP popup, before its slot is looked at)
+static int is_bot(const Entity *e) { return e && in_list(e) && e->vtable == coop2.enemy_vtable; }
 static int bots_standing(void) {
     int n = 0;
     for (int i = 0; i < BK_BOTS; i++) {
         Entity *e = bunker.bots[i];
-        if (e && in_list(e) && e->hp > 0) n++;
+        if (is_bot(e) && e->hp > 0) n++;
         else bunker.bots[i] = 0;
     }
     return n;
@@ -123,7 +126,7 @@ int bunker_call(int op) {
         for (int i = 0; i < BK_BOTS; i++) {
             Entity *e = bunker.bots[i];
             bunker.bots[i] = 0;
-            if (!e || !in_list(e)) continue;
+            if (!is_bot(e)) continue;
             EntityList_Broadcast(g_SceneTable[1], 0xF, e);
             EntityList_Remove(g_SceneTable[1], e, 0);
         }

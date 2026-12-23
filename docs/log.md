@@ -2,6 +2,18 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-22: a bug sweep of the 16-chapter work (not released yet)
+
+Ryan: "lets do one last sweep for bugs on all our recent updates". An independent read of the diff since v1.0.5 found no
+crash; two hardenings landed: `bunker.c`'s robot slots also need a co-op enemy (a freed robot's address could come back
+as an item drop before its slot is looked at), and `enemy_of_stat` / `enemies_of_stat_remove` read the stat only from
+co-op copies (a stock enemy has no record behind it). Checked headless: both players down in 13's fight -> the revive
+countdown -> game over to the last save, the rounds off; leaving by the bunker door mid-fight ends the rounds and the
+scene starts over on return; walking out of the start trigger and back in fires nothing (once per load); Goku's join
+scene's stock entries 29-33 push no indexes (the inserted line is safe); all four lineups, the three rounds, 13's body
+and bar gone at his defeat. A crash seen while testing (a jump to 0xE55EC002) was a savestate from before a rebuild,
+like the robot-spawn crash of the 13 build's first tests.
+
 ## 2026-12-22: the Dragon Balls' one barrier opens to anyone at 25; Rocket Punch facing north (not released yet)
 
 Ryan, after 13's fight: Rocket Punch "doesnt have the sprite for facing norht"; and the Dragon Ball quests: "i dont want
