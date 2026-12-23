@@ -1078,6 +1078,12 @@ Fork tests (slot 5, `A16_TEST=1` autopilot, Krillin and 16 at the debug party's 
 started from a savestate taken right after the party switch sometimes stalled with every boss idle
 (the stock 19 + 13 pair too), never from a fresh boot: a test-state artefact, not seen headless.
 
+**Rocket Punch facing up (2026-12-22, Ryan: "doesnt have the sprite for facing north").** Sprite 8 (16's stock
+set) has no back view, so group 13's up facing had used the down frames: he faced the camera firing north. Now
+`tools/a16sprites.py` `rocket_punch` builds it from the back views of his own attack groups (17's frames with 16's
+head): group 7's stance, then group 8's arm thrust up with the forearm and fist cut off, the swing arc and the
+other hand removed.
+
 **Rocket Punch (ability 22).** A projectile of the ROM's class (like Krillin's disc) with the boss's fist
 frames, 5 px per frame for 40 frames, one hit on the first enemy it touches, then the fire explosion
 hits every other enemy within 20 px. Its attack must be the **melee kind** (`{0x0400, 0x500}`):

@@ -187,6 +187,9 @@ decoration it labels, found by message 6), u8 colour, u8 level, u8 character (pa
 Colour and character pairs in the stock maps: 6 Gohan (0), 4 Piccolo (1), 3 Vegeta (2), 7 Trunks (3),
 39 Goku (4), 5 Hercule (5), 2 anyone (255).
 
+A story spec changes a stock barrier with mapedit's `items` (`condition`), `triggers` (the refusal's `condition`, `payload`)
+and `gates` (the label) fields; a label with slot 255 or colour 2 draws a "?" instead of its number, and colour 8 (no character's) draws it in yellow; the Snowy Highlands one (zone 13 area 5) is the example (`data/story/dragon_balls.json`).
+
 **A working barrier** (zone 8 area 28, the "Only Vegeta" cave) is five pieces: the decoration (the
 force field, id 0, its rect blocked in the walk collision); the gate (the number); an **item**
 (MapEntry +0x18, count +5) `{u32 condition, u8 decoration id, u8 1, u8 3, u8 0, handler 0x0800F9A3,

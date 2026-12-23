@@ -2,6 +2,18 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-22: the Dragon Balls' one barrier opens to anyone at 25; Rocket Punch facing north (not released yet)
+
+Ryan, after 13's fight: Rocket Punch "doesnt have the sprite for facing norht"; and the Dragon Ball quests: "i dont want
+them level gated too high like the game originally has them". The seven balls (items 29-35) from the map data: only the
+Snowy Highlands one had a barrier on its way, Goku level 40 (no scene past it, only enemies); now anyone at level 25
+("Open it to anyone", "lower level too"; `data/story/dragon_balls.*`, mapedit's new item `condition` and `gates` fields).
+Its open script was shared with zone 8 area 15's barrier, so it gets its own. The label: slot 255 or colour 2 draws "?",
+so 25 is yellow (colour 8) on Hercule's slot. Checked headless: level 2 is refused ("You must be level 25 ...") and
+blocked, level 34 opens it and walks into area 6. The punch facing up is a back view (`tools/a16sprites.py`), checked
+headless at Capsule Corp. The full regression ran clean except `ch9_actors`, still timed for the 19s' scene: its
+bunker presses fixed, all four lineups pass.
+
 ## 2026-12-22: 16's chapter: Android 13 in Gero's bunker, with his robots (not released yet)
 
 Ryan's plan (done 2026-12-22): 13 replaces the two Android 19s. He is at the computer, tells Krillin and 16 that his

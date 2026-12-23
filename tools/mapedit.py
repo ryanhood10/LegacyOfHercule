@@ -19,7 +19,10 @@ A spec (docs/scripts.md has the reference and examples):
                        {"kind": "exit", "rect": [..], "exit": [DIR, ZONE, AREA, VAR, X, Y], "condition": COND}],
       "records": {"1": {"stat": 109, "sprite": 160, "action": "seq:NAME"},
                   "3": {"sprite": 9}, "5": "disable"},
-      "items": {"0": {"script": "seq:NAME"}},     what a broken item (a door, a rock) runs
+      "items": {"0": {"script": "seq:NAME", "condition": COND}},   what a broken item (a door, a rock) runs; when it
+                                                 is there (a barrier's: tested at the map's load)
+      "gates": {"0": {"char": 5, "color": 8, "level": 25}},   a level gate's label (docs/maps.md 7: the party
+                                                 slot, the colour, the number; slot 255 or colour 2 draws "?")
       "add_records": [{"kind": "actor", "sprite": 76, "x": 400, "y": 300, "facing": 2, "condition": COND},
                       {"like": 4, "sprite": 72, "talk": "seq:NAME"}],
       "edits": [{"at": "trigger:3/entry:15", "replace": [["SetStoryFlag 145", "SetStoryFlag 146"]]}],
@@ -211,6 +214,8 @@ class MapEditor:
             self.add_record(me, r, tag)
         for i, ch in m.get("items", {}).items():
             self.edit_item(me, int(i), ch, tag)
+        for g, ch in m.get("gates", {}).items():
+            self.edit_gate(me, int(g), ch, tag)
         if m.get("add_decorations"):
             self.add_decorations(me, m["add_decorations"], tag)
         for e in m.get("edits", []):
@@ -362,8 +367,23 @@ class MapEditor:
         for k, v in ch.items():
             if k == "script":
                 self.write(item + 12, struct.pack("<I", self.ref(v)), f"{tag} item {i} script {v}")
+            elif k == "condition":
+                self.write(item, struct.pack("<I", self.condition(v)), f"{tag} item {i} condition {v}")
             elif k != "_":
                 raise AsmError(f"item {i}: unknown field {k!r}")
+
+    def edit_gate(self, me, g, ch, tag):
+        """A level gate (MapEntry +0x20, count +7; 8 bytes: u16 x, u16 y, u8 barrier, u8 colour, u8 level, u8 party
+        slot or 255 = anyone, docs/maps.md 7): the label only; the barrier's item and dialogue trigger hold the rule."""
+        count = self.rom[off(me) + 7]
+        if not 0 <= g < count:
+            raise AsmError(f"gate {g}: the map has {count}")
+        rec = self.w32(me + 0x20) + 8 * g
+        for k, v in ch.items():
+            if k in ("color", "level", "char"):
+                self.write(rec + {"color": 5, "level": 6, "char": 7}[k], bytes([num(v)]), f"{tag} gate {g} {k} {v}")
+            elif k != "_":
+                raise AsmError(f"gate {g}: unknown field {k!r}")
 
     def edit_record(self, me, r, ch, tag):
         rec = self.record(me, r)

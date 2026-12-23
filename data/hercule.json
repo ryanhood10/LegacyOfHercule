@@ -290,6 +290,7 @@
     "data/story/papaya_route.json",
     "data/story/krillin_route.json",
     "data/story/postgame.json",
-    "data/story/player_lines.json"
+    "data/story/player_lines.json",
+    "data/story/dragon_balls.json"
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "_": "The Dragon Ball hunt (docs/story.md 4g, 2026-12-22): the one barrier on a ball's way, Snowy Highlands zone 13 area 5's 'Only Goku' level 40, opens to anyone at level 25. Its item 2 (the barrier, tested at the map's load), trigger 0 (the refusal on A, tested at the load too) and gate 0 (the label).",
+  "sources": [
+    "data/story/dragon_balls.lscript"
+  ],
+  "maps": [
+    {
+      "map": {"zone": 13, "area": 5},
+      "items": {"2": {"condition": "script:db_snow_open"}},
+      "triggers": {"0": {"condition": "script:db_snow_refuse", "payload": "seq:db_snow_msg"}},
+      "gates": {"0": {"_": "the label: 25 in yellow (colour 8, no character's); the slot is Hercule's (5, always in the party): slot 255 or colour 2 draws a '?' instead of the number", "char": 5, "color": 8, "level": 25}}
+    }
+  ]
+}

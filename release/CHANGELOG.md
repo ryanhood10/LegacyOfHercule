@@ -19,6 +19,9 @@
 - At the end of Android 16's chapter, Bulma gives you the Dragon Radar and tells you to find the seven Dragon Balls
   and bring them to Dende on Kami's Lookout.
 - Fixed: a piece of a text box showed at the right edge of the screen while Android 16 watched the birds.
+- Android 16's Rocket Punch now shows him from behind when he fires it north. Before, he faced the camera.
+- The barrier on the way to the Dragon Ball in the Snowy Highlands now lets anyone through at level 25. It
+  needed Goku at level 40 before.
 - Krillin also catches up to your strongest fighter's level when Android 16's chapter starts. He was usually
   still at level 1, and you play him in that chapter with two players and after it.
 - When Goku joins on Kami's Lookout, he now says that Dr. Briefs wants you in his workshop at Capsule Corporation.

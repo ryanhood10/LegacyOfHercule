@@ -390,7 +390,7 @@ def main():
                 dirs.append(frames)
             groups.append(("new", dirs))
         elif gi == ROCKET_GROUP:
-            groups.append(("new", rocket_punch(sp, g16, c16)))
+            groups.append(("new", rocket_punch(sp, g16, c16, groups[7][1][1], groups[8][1][1])))
         else:
             groups.append(None if not any(g17[gi]) else ("rom", g17[gi]))
 
@@ -446,10 +446,14 @@ def main():
           f"{sum(len(v) for v in proj.values())} projectile frames")
 
 
-def rocket_punch(sp, g16, c16):
-    """Group 13: 16's punch with the forearm detached. Down/up: the wind-up frame, then the same
+def rocket_punch(sp, g16, c16, up7, up8):
+    """Group 13: 16's punch with the forearm detached. Down: the wind-up frame, then the same
     frame without the raised fist (socket at the elbow). Left/right: wind-up, then the straight
-    punch with the fist and half the forearm cut off and the white swing arc removed."""
+    punch with the fist and half the forearm cut off and the white swing arc removed. Up (2026-12-22;
+    until then the down frames, so he faced the camera firing north): sprite 8 has no back view, so
+    the back views of his own attack groups (17's frames with 16's head, `up7` / `up8` = their up
+    facing): the stance of group 7 (frame 0), then group 8's arm thrust straight up (frame 1) with the
+    forearm and fist cut off, the swing arc and the other swinging hand removed."""
     def frame(d, fi):
         xo, yo, w, h, attr, _ = sp.descriptor(g16[6][d], fi)
         _, _, px = sp.frame_pixels(g16[6][d], fi)
@@ -471,10 +475,16 @@ def rocket_punch(sp, g16, c16):
     px = left1[5]
     px = [[0 if v == 2 else v for v in row] for row in px]          # the swing arc
     left1[5] = cut(px, 0, 8, 12, 17, {(13, 8): 1, (14, 8): 15, (15, 8): 13, (16, 8): 1})
+    up0 = up7[0]
+    up1 = list(up8[1])
+    px = [[0 if v == 2 else v for v in row] for row in up1[5]]       # the swing arc (white)
+    px = cut(px, 22, 27, 2, 11, {})                                  # the other hand, swung out to the side
+    up1[5] = cut(px, 17, 22, 0, 3, {(4, 19): 15, (4, 20): 13, (3, 19): 1, (3, 20): 1})
+    up = [tuple(up0), tuple(up1), tuple(up1)]
     down = [tuple(down0), tuple(down_stump), tuple(down_stump)]
     left = [tuple(left0), tuple(left1), tuple(left1)]
     right = [(xo, yo, w, h, attr | HFLIP, px) for (xo, yo, w, h, attr, px) in left]
-    return [down, down, left, right]
+    return [down, up, left, right]
 
 
 def write_c(path, header, groups, proj, pheader=None, pgroups=None):

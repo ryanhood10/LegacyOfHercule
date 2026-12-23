@@ -364,6 +364,13 @@ sparring match names the winner's character instead), and both players are back 
 
 ## 4g. The ten-day wait, revised (Ryan, 2026-10-18 and 2026-10-19)
 
+- **The Dragon Ball hunt (Ryan, 2026-12-22):** "i dont want them level gated too high like the game originally
+  has them." The seven balls (map data): Northern Wastelands, Warlord's Domain, Northern Mountains (12 rooms in) and
+  Outside Gingertown, Tropical Islands, Snowy Highlands are chests; Mr. Vodka's mansion (East District 439) is the
+  General Tao scene. Only the Snowy Highlands ball had a barrier on its way (Goku, level 40); it now opens for anyone
+  at level 25 ("Open it to anyone", "lower level too"; `data/story/dragon_balls.*`). The other barriers near the
+  balls guard side areas.
+
 - **Android 13 is held back until after Cell.** He absorbs 17 and 18 to become Super 13, so his
   return comes after the Dragon Ball wish brings everyone (17 and 18 included) back to life. The
   arctic encounter built in chapter 8 came out of the wait; his earlier appearances (beside 19,

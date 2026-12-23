@@ -1,0 +1,31 @@
+; The Dragon Ball hunt, adjusted (docs/story.md 4g). Ryan, 2026-12-22: "i dont want them level gated too high like the
+; game originally has them". Of the seven balls only the Snowy Highlands one (zone 13 area 8, item 33, flag 186) sat
+; behind a barrier: "Only Goku", level 40, at the door from area 5 to area 6. Now anyone at level 25 opens it ("Open it
+; to anyone", "lower level too"). Its flag (285), the decoration and the on-load that keeps it open stay the stock ones.
+
+; the barrier opens for player 1 at level 25 or more (tested when the map loads; stock: player 1 is Goku at 40 or more,
+; a script it shares with the Northern Mountains' side clearing, zone 8 area 15, which keeps it)
+script db_snow_open
+    PushActiveCharIndex
+    StackGetCharLevel
+    PushByte 25
+    CmpGe
+    END
+end
+
+; the refusal only while player 1 is below 25 and the barrier stands
+script db_snow_refuse
+    PushActiveCharIndex
+    StackGetCharLevel
+    PushByte 25
+    CmpLt
+    StackTestStoryFlagNot 285
+    And
+    END
+end
+
+sequence db_snow_msg
+  script
+        PlayAudio 28
+  text 0 "@^You must be level 25 to pass through this barrier."
+end
