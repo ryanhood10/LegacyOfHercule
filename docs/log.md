@@ -2,6 +2,14 @@
 
 Newest first. One entry per landed piece or decision; details live in the linked docs.
 
+## 2026-12-23: v1.0.6 published (Android 16's chapter reworked)
+
+Android 13 in Gero's bunker, the Dragon Radar ending, the Snowy Highlands barrier at 25, 16's level and the rest of the
+16-chapter work (CHANGELOG). Full regression on `build/v106t` with `PLAY=build/v106`: exit 0, no TIMEOUT / CRASH / FAIL.
+Published on GitHub (release `v1.0.6`, public repo commit `fde23bb`: README, MANUAL, CHANGELOG), itch.io (v1.0.5
+hidden) and, for the first time, eldrinstudios.com (download, current version and changelog; `F:\EldrinStudiosSite`,
+`npm run deploy`). Zip SHA-256 `056a7f27...b633d`, patched ROM CRC32 `d690d190`, SHA-1 `4a6e9cf0...`.
+
 ## 2026-12-22: a bug sweep of the 16-chapter work (not released yet)
 
 Ryan: "lets do one last sweep for bugs on all our recent updates". An independent read of the diff since v1.0.5 found no

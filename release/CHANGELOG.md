@@ -1,6 +1,11 @@
 # Changelog
 
-## Next version (not released yet)
+## v1.0.6 (2026-12-22)
+
+Android 16's chapter, reworked: a new boss in Gero's bunker, Bulma's Dragon Radar at the end, and a lower barrier on
+the Dragon Ball hunt. Your save from a save pad carries over, including one made inside 16's chapter. **Emulator
+savestates (quick saves) from an older version do not:** save at a save pad in the old version first, then update.
+Give the new ROM the same file name as the old one, so the emulator finds your save.
 
 - During the ten days before the Cell Games: if you watched Cell's TV announcement before talking to Bulma in Dr.
   Briefs' workshop, Android 16's chapter could start before Bulma's talk. Talking to her then brought Goku in and
